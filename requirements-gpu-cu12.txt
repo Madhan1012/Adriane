@@ -1,0 +1,6 @@
+# Optional NVIDIA CUDA 12 GPU acceleration for Phase 0c scripts
+# Requires NVIDIA driver compatible with CUDA 12.x and Linux x86_64.
+# Install with: python -m pip install --extra-index-url=https://pypi.nvidia.com -r requirements-gpu-cu12.txt
+-r requirements.txt
+cupy-cuda12x[ctk]>=14.2,<15
+pylibcugraph-cu12>=26.10,<27

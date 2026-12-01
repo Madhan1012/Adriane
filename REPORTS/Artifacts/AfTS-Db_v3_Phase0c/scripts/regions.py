@@ -1,12 +1,17 @@
-"""0c-2: land-border adjacency, named candidate regions and connected-group enumeration."""
+"""0c-2: land-border adjacency, named candidate regions and connected-group enumeration.
+
+Backends for the scoring step (the expensive part):
+  * GPU (CuPy, batched block-diagonal connected components) - used automatically if CuPy
+    and a CUDA device are available. Force with USE_GPU=1 / disable with USE_GPU=0.
+  * CPU (fork-based multiprocessing, data shared copy-on-write) - fallback.
+"""
 
 from __future__ import annotations
 
-from collections import Counter, defaultdict
-from itertools import combinations
-
 import multiprocessing as mp
 import os
+from collections import Counter, defaultdict
+from itertools import combinations
 
 import numpy as np
 import pandas as pd
@@ -29,6 +34,13 @@ CANDIDATES = {
     "West Africa": ("NGA", "BEN", "TGO", "GHA", "CIV", "BFA", "NER"),
 }
 ENUM_CAP = 1_000_000
+GPU_BATCH_EDGE_BUDGET = 20_000_000  # edges per GPU batch; lower this if you hit OOM on 16 GB
+METRIC_FIELDS = [
+    "country_count", "airports", "seaports", "iww_ports", "hubs_total", "open_rail_km",
+    "secondary_above_road_km", "freight_transfer_links", "hubs_in_largest_component",
+    "hub_fraction_in_largest", "hub_pairs_total", "hub_pairs_mutually_reachable",
+    "hub_pair_reachability_pct",
+]
 
 
 def pair_key(a: str, b: str) -> tuple[str, str]:
@@ -146,120 +158,236 @@ def build_rail_km(prep: dict[str, np.ndarray]) -> tuple[dict[str, float], dict[t
     return dict(rail_km_by_country), dict(rail_km_by_pair)
 
 
-_WORKER_STATE: dict = {}
+# ----------------------------------------------------------------------------------------
+# Shared context (built once; workers inherit it through fork, no per-worker reload)
+# ----------------------------------------------------------------------------------------
+_CTX: dict = {}
 
 
-def init_worker() -> None:
-    prep = load_prepared()
-    _WORKER_STATE["prep"] = prep
-    _WORKER_STATE["buckets"] = build_edge_buckets(prep)
-    _WORKER_STATE["rail_country"], _WORKER_STATE["rail_pair"] = build_rail_km(prep)
-
-
-def score_group(group: tuple[str, ...]) -> dict:
-    return make_group_metrics(
-        group,
-        _WORKER_STATE["prep"],
-        _WORKER_STATE["buckets"],
-        _WORKER_STATE["rail_country"],
-        _WORKER_STATE["rail_pair"],
-    )
-
-
-def make_group_metrics(
-    countries,
-    prep: dict[str, np.ndarray],
-    edge_buckets: dict[tuple[str, str], dict[str, np.ndarray]],
-    rail_km_by_country: dict[str, float],
-    rail_km_by_pair: dict[tuple[str, str], float],
-) -> dict:
-    cset = set(countries)
+def build_context(prep: dict[str, np.ndarray]) -> dict:
     hub_country = prep["hub_country"].astype(str)
     hub_type = prep["hub_type"].astype(str)
-    hub_sel = np.array([c in cset for c in hub_country])
-    hub_idx = prep["hub_idx"].astype(np.int64)[hub_sel]
-    airports = int(np.sum(hub_sel & (hub_type == "airport")))
-    seaports = int(np.sum(hub_sel & (hub_type == "seaport")))
-    iww_ports = int(np.sum(hub_sel & (hub_type == "iww_port")))
+    hub_idx = prep["hub_idx"].astype(np.int64)
+    buckets = build_edge_buckets(prep)
+    rail_c, rail_p = build_rail_km(prep)
 
-    keys = [(c, c) for c in sorted(cset)]
-    keys += [pair_key(a, b) for a, b in combinations(sorted(cset), 2)]
-    r_parts, c_parts, km_parts, mode_parts = [], [], [], []
-    for key in keys:
-        bucket = edge_buckets.get(key)
-        if bucket is None or len(bucket["r"]) == 0:
-            continue
-        r_parts.append(bucket["r"])
-        c_parts.append(bucket["c"])
-        km_parts.append(bucket["km"])
-        mode_parts.append(bucket["mode"])
-    if r_parts:
-        r = np.concatenate(r_parts)
-        c = np.concatenate(c_parts)
-        km = np.concatenate(km_parts)
-        mode = np.concatenate(mode_parts)
-    else:
-        r = np.array([], dtype=np.int64)
-        c = np.array([], dtype=np.int64)
-        km = np.array([], dtype=float)
-        mode = np.array([], dtype=int)
-
-    open_rail_km = float(km[mode == 3].sum())
-    road_km = float(km[mode == 4].sum())
-    transfers = int(np.sum(mode == 5))
-
-    if len(r):
-        used, inverse = np.unique(np.concatenate([r, c]), return_inverse=True)
-        n = len(used)
-        half = len(inverse) // 2
-        sym_r = np.concatenate([inverse[:half], inverse[half:]])
-        sym_c = np.concatenate([inverse[half:], inverse[:half]])
-        matrix = coo_matrix(
-            (np.ones(len(sym_r), dtype=np.int8), (sym_r, sym_c)),
-            shape=(n, n),
-        ).tocsr()
-        matrix.setdiag(0)
-        matrix.eliminate_zeros()
-        _, labels = connected_components(matrix, directed=False, return_labels=True)
-        hub_pos = np.searchsorted(used, hub_idx)
-        valid = hub_pos < n
-        valid &= used[np.minimum(hub_pos, n - 1)] == hub_idx
-        hub_labels = labels[hub_pos[valid]]
-        component_counts = np.bincount(labels)
-        largest_label = int(np.argmax(component_counts))
-        hub_counts = np.bincount(hub_labels, minlength=len(component_counts))
-        hubs_in_largest = int(hub_counts[largest_label]) if largest_label < len(hub_counts) else 0
-        reachable = int(sum(int(v) * (int(v) - 1) // 2 for v in hub_counts))
-    else:
-        hubs_in_largest = 0
-        reachable = 0
-
-    rail_total = sum(rail_km_by_country.get(x, 0.0) for x in sorted(cset))
-    for a, b in combinations(sorted(cset), 2):
-        rail_total += rail_km_by_pair.get(pair_key(a, b), 0.0)
-    hubs_total = airports + seaports + iww_ports
+    countries = np.unique(hub_country)
+    hubs_by_country = {c: hub_idx[hub_country == c] for c in countries}
+    type_counts = {
+        c: {
+            t: int(np.sum((hub_country == c) & (hub_type == t)))
+            for t in ("airport", "seaport", "iww_port")
+        }
+        for c in countries
+    }
+    bucket_stats = {
+        k: (float(v["km"][v["mode"] == 4].sum()), int(np.sum(v["mode"] == 5)))
+        for k, v in buckets.items()
+    }
+    bucket_len = {k: len(v["r"]) for k, v in buckets.items()}
+    n_nodes = int(max(prep["vd_r"].max(), prep["vd_c"].max(), hub_idx.max())) + 1
     return {
-        "countries": "; ".join(sorted(cset)),
-        "country_count": len(cset),
-        "airports": airports,
-        "seaports": seaports,
-        "iww_ports": iww_ports,
-        "hubs_total": hubs_total,
-        "open_rail_km": round(rail_total, 3),
-        "secondary_above_road_km": round(road_km, 3),
-        "freight_transfer_links": transfers,
-        "hubs_in_largest_component": hubs_in_largest,
-        "hub_fraction_in_largest": float(hubs_in_largest / hubs_total) if hubs_total else 0.0,
-        "hub_pairs_total": int(len(hub_idx) * (len(hub_idx) - 1) // 2),
-        "hub_pairs_mutually_reachable": reachable,
-        "hub_pair_reachability_pct": float(
-            reachable / (len(hub_idx) * (len(hub_idx) - 1) / 2) * 100
-        )
-        if len(hub_idx) > 1
-        else 0.0,
+        "buckets": buckets,
+        "bucket_stats": bucket_stats,
+        "bucket_len": bucket_len,
+        "rail_country": rail_c,
+        "rail_pair": rail_p,
+        "hubs_by_country": hubs_by_country,
+        "type_counts": type_counts,
+        "n_nodes": n_nodes,
     }
 
 
+def group_base(countries, ctx: dict) -> dict:
+    """Everything except connected components (cheap, pure-Python/numpy on small dicts)."""
+    cs = sorted(set(countries))
+    keys = [(c, c) for c in cs] + [pair_key(a, b) for a, b in combinations(cs, 2)]
+    airports = sum(ctx["type_counts"].get(c, {}).get("airport", 0) for c in cs)
+    seaports = sum(ctx["type_counts"].get(c, {}).get("seaport", 0) for c in cs)
+    iww = sum(ctx["type_counts"].get(c, {}).get("iww_port", 0) for c in cs)
+    parts = [ctx["hubs_by_country"][c] for c in cs if c in ctx["hubs_by_country"]]
+    hub_idx = np.concatenate(parts) if parts else np.array([], dtype=np.int64)
+    road_km = 0.0
+    transfers = 0
+    for k in keys:
+        s = ctx["bucket_stats"].get(k)
+        if s:
+            road_km += s[0]
+            transfers += s[1]
+    rail_total = sum(ctx["rail_country"].get(c, 0.0) for c in cs)
+    for a, b in combinations(cs, 2):
+        rail_total += ctx["rail_pair"].get(pair_key(a, b), 0.0)
+    return {
+        "cs": cs, "keys": keys, "hub_idx": hub_idx,
+        "airports": airports, "seaports": seaports, "iww_ports": iww,
+        "road_km": road_km, "transfers": transfers, "rail_total": rail_total,
+    }
+
+
+def assemble_row(base: dict, hubs_in_largest: int, reachable: int) -> dict:
+    hubs_total = base["airports"] + base["seaports"] + base["iww_ports"]
+    n_hub = len(base["hub_idx"])
+    pairs_total = n_hub * (n_hub - 1) // 2
+    return {
+        "countries": "; ".join(base["cs"]),
+        "country_count": len(base["cs"]),
+        "airports": base["airports"],
+        "seaports": base["seaports"],
+        "iww_ports": base["iww_ports"],
+        "hubs_total": hubs_total,
+        "open_rail_km": round(base["rail_total"], 3),
+        "secondary_above_road_km": round(base["road_km"], 3),
+        "freight_transfer_links": base["transfers"],
+        "hubs_in_largest_component": int(hubs_in_largest),
+        "hub_fraction_in_largest": float(hubs_in_largest / hubs_total) if hubs_total else 0.0,
+        "hub_pairs_total": int(pairs_total),
+        "hub_pairs_mutually_reachable": int(reachable),
+        "hub_pair_reachability_pct": float(reachable / pairs_total * 100) if n_hub > 1 else 0.0,
+    }
+
+
+# ----------------------------------------------------------------------------------------
+# CPU backend
+# ----------------------------------------------------------------------------------------
+def components_cpu(base: dict, ctx: dict) -> tuple[int, int]:
+    r_parts, c_parts = [], []
+    for key in base["keys"]:
+        b = ctx["buckets"].get(key)
+        if b is None or len(b["r"]) == 0:
+            continue
+        r_parts.append(b["r"])
+        c_parts.append(b["c"])
+    if not r_parts:
+        return 0, 0
+    r = np.concatenate(r_parts)
+    c = np.concatenate(c_parts)
+    hub_idx = base["hub_idx"]
+    used, inverse = np.unique(np.concatenate([r, c]), return_inverse=True)
+    inverse = inverse.ravel()
+    n = len(used)
+    half = len(inverse) // 2
+    matrix = coo_matrix(
+        (np.ones(half, dtype=np.int8), (inverse[:half], inverse[half:])), shape=(n, n)
+    ).tocsr()
+    _, labels = connected_components(matrix, directed=False, return_labels=True)
+    hub_pos = np.searchsorted(used, hub_idx)
+    valid = hub_pos < n
+    valid &= used[np.minimum(hub_pos, n - 1)] == hub_idx
+    hub_labels = labels[hub_pos[valid]]
+    component_counts = np.bincount(labels)
+    largest_label = int(np.argmax(component_counts))
+    hub_counts = np.bincount(hub_labels, minlength=len(component_counts))
+    hubs_in_largest = int(hub_counts[largest_label]) if largest_label < len(hub_counts) else 0
+    reachable = int(sum(int(v) * (int(v) - 1) // 2 for v in hub_counts))
+    return hubs_in_largest, reachable
+
+
+def score_group_cpu(group: tuple[str, ...]) -> dict:
+    base = group_base(group, _CTX)
+    hl, reach = components_cpu(base, _CTX)
+    return assemble_row(base, hl, reach)
+
+
+# ----------------------------------------------------------------------------------------
+# GPU backend: many groups -> one block-diagonal graph -> one connected_components call
+# ----------------------------------------------------------------------------------------
+def score_batch_gpu(groups: list[tuple[str, ...]], ctx: dict) -> list[dict]:
+    import cupy as cp
+    from cupyx.scipy.sparse import coo_matrix as gcoo
+    from cupyx.scipy.sparse.csgraph import connected_components as gcc
+
+    B = len(groups)
+    N = ctx["n_nodes"]
+    bases = [group_base(g, ctx) for g in groups]
+    r_parts, c_parts, g_parts, h_parts, hg_parts = [], [], [], [], []
+    for gi, base in enumerate(bases):
+        for key in base["keys"]:
+            b = ctx["buckets"].get(key)
+            if b is None or len(b["r"]) == 0:
+                continue
+            r_parts.append(b["r"])
+            c_parts.append(b["c"])
+            g_parts.append(np.full(len(b["r"]), gi, dtype=np.int64))
+        h_parts.append(base["hub_idx"])
+        hg_parts.append(np.full(len(base["hub_idx"]), gi, dtype=np.int64))
+
+    hubs_largest = np.zeros(B, dtype=np.int64)
+    reachable = np.zeros(B, dtype=np.int64)
+    if r_parts:
+        off = cp.asarray(np.concatenate(g_parts)) * N          # group offset keeps groups disjoint
+        kr = cp.asarray(np.concatenate(r_parts)) + off
+        kc = cp.asarray(np.concatenate(c_parts)) + off
+        used, inv = cp.unique(cp.concatenate([kr, kc]), return_inverse=True)
+        inv = inv.ravel()
+        n, half = int(used.size), int(kr.size)
+        m = gcoo(
+            (cp.ones(half, dtype=cp.float32), (inv[:half], inv[half:])), shape=(n, n)
+        ).tocsr()
+        ncomp, labels = gcc(m, directed=False, return_labels=True)
+        labels = labels.astype(cp.int64)
+
+        comp_group = cp.zeros(ncomp, dtype=cp.int64)
+        comp_group[labels] = used // N
+        comp_size = cp.bincount(labels, minlength=ncomp)
+
+        hub_keys = cp.asarray(np.concatenate(h_parts)) + cp.asarray(np.concatenate(hg_parts)) * N
+        pos = cp.searchsorted(used, hub_keys)
+        pos_c = cp.minimum(pos, n - 1)
+        valid = (pos < n) & (used[pos_c] == hub_keys)
+        hub_counts = cp.bincount(labels[pos_c[valid]], minlength=ncomp)
+        pairs = hub_counts * (hub_counts - 1) // 2
+
+        cg = cp.asnumpy(comp_group)
+        cs_ = cp.asnumpy(comp_size)
+        hc = cp.asnumpy(hub_counts)
+        pr = cp.asnumpy(pairs)
+        reachable = np.bincount(cg, weights=pr, minlength=B).astype(np.int64)
+        order = np.lexsort((-cs_, cg))                          # per group: biggest component first
+        gs = cg[order]
+        first = np.r_[True, gs[1:] != gs[:-1]]
+        hubs_largest[gs[first]] = hc[order[first]]
+
+        del kr, kc, used, inv, m, labels, comp_group, comp_size, hub_keys, pos, pos_c, valid
+        cp.get_default_memory_pool().free_all_blocks()
+
+    return [assemble_row(b, int(hubs_largest[i]), int(reachable[i])) for i, b in enumerate(bases)]
+
+
+def score_all_gpu(groups: list[tuple[str, ...]], ctx: dict) -> list[dict]:
+    out: list[dict] = []
+    batch: list[tuple[str, ...]] = []
+    edges = 0
+    for g in groups:
+        e = sum(ctx["bucket_len"].get(k, 0) for k in [(c, c) for c in g] + [pair_key(a, b) for a, b in combinations(g, 2)])
+        if batch and edges + e > GPU_BATCH_EDGE_BUDGET:
+            out.extend(score_batch_gpu(batch, ctx))
+            batch, edges = [], 0
+        batch.append(g)
+        edges += e
+    if batch:
+        out.extend(score_batch_gpu(batch, ctx))
+    return out
+
+
+def gpu_available() -> bool:
+    flag = os.environ.get("USE_GPU", "auto").lower()
+    if flag in ("0", "false", "no"):
+        return False
+    try:
+        import cupy as cp
+
+        ok = cp.cuda.runtime.getDeviceCount() > 0
+        if ok:
+            print("GPU:", cp.cuda.runtime.getDeviceProperties(0)["name"].decode())
+        return ok
+    except Exception as exc:  # no cupy / no driver / unsupported arch
+        if flag in ("1", "true", "yes"):
+            raise
+        print("GPU unavailable, using CPU:", exc)
+        return False
+
+
+# ----------------------------------------------------------------------------------------
 def connected_group_generator(start: int, current: frozenset[int], candidates: set[int], adj_index: dict[int, list[int]]):
     if len(current) >= 4:
         yield current
@@ -272,6 +400,7 @@ def connected_group_generator(start: int, current: frozenset[int], candidates: s
 
 
 def main() -> None:
+    global _CTX
     adjacency_frame, adjacency = build_adjacency()
     write_csv(
         "country_adjacency.csv",
@@ -287,8 +416,8 @@ def main() -> None:
     )
 
     prep = load_prepared()
-    edge_buckets = build_edge_buckets(prep)
-    rail_km_by_country, rail_km_by_pair = build_rail_km(prep)
+    _CTX = build_context(prep)
+    rail_km_by_country, rail_km_by_pair = _CTX["rail_country"], _CTX["rail_pair"]
 
     def rail_total_for(group) -> float:
         return sum(rail_km_by_country.get(c, 0.0) for c in group) + sum(
@@ -311,7 +440,9 @@ def main() -> None:
 
     candidate_rows = []
     for name, group in CANDIDATES.items():
-        metrics = make_group_metrics(group, prep, edge_buckets, rail_km_by_country, rail_km_by_pair)
+        base = group_base(group, _CTX)
+        hl, reach = components_cpu(base, _CTX)
+        metrics = assemble_row(base, hl, reach)
         metrics.update(
             {
                 "region": name,
@@ -323,24 +454,7 @@ def main() -> None:
     write_csv(
         "candidate_region_metrics.csv",
         candidate_rows,
-        [
-            "region",
-            "countries",
-            "land_contiguous",
-            "country_count",
-            "airports",
-            "seaports",
-            "iww_ports",
-            "hubs_total",
-            "open_rail_km",
-            "secondary_above_road_km",
-            "freight_transfer_links",
-            "hubs_in_largest_component",
-            "hub_fraction_in_largest",
-            "hub_pairs_total",
-            "hub_pairs_mutually_reachable",
-            "hub_pair_reachability_pct",
-        ],
+        ["region", "countries", "land_contiguous", *[f for f in METRIC_FIELDS]],
     )
 
     countries = sorted(adjacency)
@@ -378,9 +492,15 @@ def main() -> None:
                 filtered_info.append((hubs_total, group))
 
     groups_only = [group for _, group in filtered_info]
-    processes = min(16, os.cpu_count() or 1)
-    with mp.Pool(processes=processes, initializer=init_worker) as pool:
-        scored = list(pool.imap_unordered(score_group, groups_only, chunksize=100))
+    use_gpu = gpu_available()
+    if use_gpu:
+        backend = "gpu (cupy, batched block-diagonal connected components)"
+        scored = score_all_gpu(groups_only, _CTX)
+    else:
+        processes = min(16, os.cpu_count() or 1)
+        backend = f"cpu ({processes} forked worker processes)"
+        with mp.get_context("fork").Pool(processes=processes) as pool:
+            scored = list(pool.imap_unordered(score_group_cpu, groups_only, chunksize=100))
     metrics_evaluated = len(scored)
     scored.sort(key=lambda row: (-row["hubs_in_largest_component"], row["countries"]))
     top10 = []
@@ -392,24 +512,7 @@ def main() -> None:
     write_csv(
         "top_connected_groups.csv",
         top10,
-        [
-            "rank",
-            "countries",
-            "country_count",
-            "land_contiguous",
-            "airports",
-            "seaports",
-            "iww_ports",
-            "hubs_total",
-            "open_rail_km",
-            "secondary_above_road_km",
-            "freight_transfer_links",
-            "hubs_in_largest_component",
-            "hub_fraction_in_largest",
-            "hub_pairs_total",
-            "hub_pairs_mutually_reachable",
-            "hub_pair_reachability_pct",
-        ],
+        ["rank", "countries", "country_count", "land_contiguous", *METRIC_FIELDS[1:]],
     )
     write_json(
         "regions_summary.json",
@@ -430,13 +533,14 @@ def main() -> None:
                     "enumeration_capped": capped,
                     "groups_passing_filter": len(filtered_info),
                     "groups_scored_for_top10": metrics_evaluated,
-                    "top10_ranking": f"exact score computed for every passing group using {min(16, os.cpu_count() or 1)} worker processes; sort by hubs in largest component descending, then country tuple ascending",
+                    "top10_ranking": f"exact score computed for every passing group using {backend}; sort by hubs in largest component descending, then country tuple ascending",
                     "filter": "at least 1 seaport, 1 IWW port, 1 airport and 500 km of open rail in V-D",
                 },
                 "top10": top10,
             }
         ),
     )
+    print("backend", backend)
     print("adjacency pairs", len(adjacency_frame))
     print("enumerated", enumerated, "capped", capped, "passing", len(filtered_info), "scored", metrics_evaluated)
 

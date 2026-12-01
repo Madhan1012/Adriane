@@ -30,10 +30,14 @@ reports/generated/
 # Notebooks
 .ipynb_checkpoints/
 
-# Local env
+# Local env / secrets
 .env
 .env.*
+*.env
 
-# Ariadne Phase 0c generated artifacts (scripts and AGENT handoff stay tracked)
+# Ariadne Phase 0c generated artifacts (scripts and handoff stay tracked)
 REPORTS/Artifacts/AfTS-Db_v3_Phase0c/results/
 REPORTS/Artifacts/AfTS-Db_v3_Phase0c/*.npz
+
+# Local temp
+.tmp/

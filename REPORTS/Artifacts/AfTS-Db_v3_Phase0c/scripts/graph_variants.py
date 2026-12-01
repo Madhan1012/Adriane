@@ -3,11 +3,21 @@
 from __future__ import annotations
 
 import json
+import os
 
 import numpy as np
 import pandas as pd
 from scipy.sparse import coo_matrix
-from scipy.sparse.csgraph import connected_components
+from scipy.sparse.csgraph import connected_components as cpu_connected_components
+
+try:
+    import cupy as cp
+    import cupyx.scipy.sparse as csp
+    from cupyx.scipy.sparse.csgraph import connected_components as gpu_connected_components
+except Exception:
+    cp = None
+    csp = None
+    gpu_connected_components = None
 
 from common import (
     ARTIFACT_DIR,
@@ -30,8 +40,35 @@ MODES = ["airport", "maritime", "iww", "rail", "road", "multimodal"]
 NODE_MODES = ["airport", "maritime", "iww", "rail", "road"]
 
 
+def _gpu_available() -> bool:
+    return (
+        os.environ.get("PHASE0C_DISABLE_GPU", "").lower() not in {"1", "true", "yes"}
+        and cp is not None
+        and csp is not None
+        and gpu_connected_components is not None
+        and cp.cuda.runtime.getDeviceCount() > 0
+    )
+
+
+def _connected_components(matrix, n_nodes: int):
+    if _gpu_available():
+        try:
+            gpu_matrix = csp.csr_matrix(matrix)
+            n_components, labels_gpu = gpu_connected_components(
+                gpu_matrix, directed=False, return_labels=True
+            )
+            labels = cp.asnumpy(labels_gpu).astype(np.int64, copy=False)
+            del labels_gpu, gpu_matrix
+            cp.get_default_memory_pool().free_all_blocks()
+            return int(n_components), labels, "gpu"
+        except Exception as exc:
+            print(f"GPU connected_components failed, falling back to CPU: {type(exc).__name__}: {exc}")
+    n_components, labels = cpu_connected_components(matrix, directed=False, return_labels=True)
+    return int(n_components), np.asarray(labels, dtype=np.int64), "cpu"
+
+
 def component_metrics(matrix, hub_idx: np.ndarray, n_nodes: int) -> dict:
-    n_components, labels = connected_components(matrix, directed=False, return_labels=True)
+    n_components, labels, backend = _connected_components(matrix, n_nodes)
     sizes = np.bincount(labels)
     largest_label = int(np.argmax(sizes))
     hub_labels = labels[hub_idx]
@@ -52,6 +89,7 @@ def component_metrics(matrix, hub_idx: np.ndarray, n_nodes: int) -> dict:
         "hub_pairs_total": total_pairs,
         "hub_pairs_mutually_reachable": reachable,
         "hub_pairs_mutually_reachable_pct": float(reachable / total_pairs * 100) if total_pairs else 0.0,
+        "backend": backend,
         "_labels": labels,
     }
 
@@ -223,7 +261,7 @@ def main() -> None:
         }
         saved_labels[name] = metrics.pop("_labels")
         variant_results[name] = metrics
-        print(name, metrics["largest_component_node_fraction"], metrics["hubs_in_largest_component"])
+        print(name, metrics["largest_component_node_fraction"], metrics["hubs_in_largest_component"], metrics.get("backend"))
 
     phase0b = json.loads((PHASE0B_RESULTS / "assembled_graph_summary.json").read_text(encoding="utf-8"))
     va = variant_results["V-A"]
@@ -298,6 +336,11 @@ def main() -> None:
                 "v_a_reproduction": reproduction,
                 "variants": variant_results,
                 "v_d_hubs_outside_largest_component": outside_rows,
+                "gpu": {
+                    "requested": os.environ.get("PHASE0C_DISABLE_GPU", "").lower() not in {"1", "true", "yes"},
+                    "cupy_available": cp is not None,
+                    "device_count": int(cp.cuda.runtime.getDeviceCount()) if cp is not None else 0,
+                },
             }
         ),
     )

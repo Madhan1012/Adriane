@@ -2,12 +2,25 @@
 
 from __future__ import annotations
 
+import os
 from itertools import combinations
 
 import numpy as np
 import pandas as pd
 from scipy.sparse import coo_matrix
-from scipy.sparse.csgraph import dijkstra
+from scipy.sparse.csgraph import connected_components as cpu_connected_components
+from scipy.sparse.csgraph import dijkstra as cpu_dijkstra
+
+try:
+    import cupy as cp
+    import cupyx.scipy.sparse as csp
+    from cupyx.scipy.sparse.csgraph import connected_components as gpu_connected_components
+    from cupyx.scipy.sparse.csgraph import dijkstra as gpu_dijkstra
+except Exception:
+    cp = None
+    csp = None
+    gpu_connected_components = None
+    gpu_dijkstra = None
 
 from common import (
     ARTIFACT_DIR,
@@ -37,6 +50,46 @@ def coordinate_map(file_name: str, layer: str, crs_to_4326: bool) -> dict[str, t
         if np.isfinite(lon) and np.isfinite(lat):
             result[node_id] = (lat, lon)
     return result
+
+
+def _gpu_available() -> bool:
+    return (
+        os.environ.get("PHASE0C_DISABLE_GPU", "").lower() not in {"1", "true", "yes"}
+        and cp is not None
+        and csp is not None
+        and gpu_connected_components is not None
+        and gpu_dijkstra is not None
+        and cp.cuda.runtime.getDeviceCount() > 0
+    )
+
+
+def _connected_components(matrix):
+    if _gpu_available():
+        try:
+            gpu_matrix = csp.csr_matrix(matrix)
+            n_components, labels_gpu = gpu_connected_components(gpu_matrix, directed=False, return_labels=True)
+            labels = cp.asnumpy(labels_gpu).astype(np.int64, copy=False)
+            del labels_gpu, gpu_matrix
+            cp.get_default_memory_pool().free_all_blocks()
+            return int(n_components), labels, "gpu"
+        except Exception as exc:
+            print(f"GPU connected_components failed, falling back to CPU: {type(exc).__name__}: {exc}")
+    n_components, labels = cpu_connected_components(matrix, directed=False, return_labels=True)
+    return int(n_components), np.asarray(labels, dtype=np.int64), "cpu"
+
+
+def _dijkstra(matrix, indices):
+    if _gpu_available():
+        try:
+            gpu_matrix = csp.csr_matrix(matrix)
+            dist_gpu = gpu_dijkstra(gpu_matrix, directed=False, indices=int(indices))
+            dist = cp.asnumpy(dist_gpu)
+            del dist_gpu, gpu_matrix
+            cp.get_default_memory_pool().free_all_blocks()
+            return dist, "gpu"
+        except Exception as exc:
+            print(f"GPU dijkstra failed, falling back to CPU: {type(exc).__name__}: {exc}")
+    return cpu_dijkstra(matrix, directed=False, indices=int(indices)), "cpu"
 
 
 def main() -> None:
@@ -90,12 +143,12 @@ def main() -> None:
         graph.eliminate_zeros()
         return graph, nodes
 
-    from scipy.sparse.csgraph import connected_components
-
     hub_idx_array = usable["hub_idx"].to_numpy(dtype=np.int64)
+    backend_used = {"connected_components": set(), "dijkstra": set()}
 
     road_only_graph, road_only_nodes = build_weighted_matrix(mode == 4)
-    _, road_only_labels = connected_components(road_only_graph, directed=False, return_labels=True)
+    _, road_only_labels, backend = _connected_components(road_only_graph)
+    backend_used["connected_components"].add(backend)
     road_pos = np.searchsorted(road_only_nodes, hub_idx_array)
     hub_on_road_only = (road_pos < len(road_only_nodes)) & (
         road_only_nodes[np.minimum(road_pos, len(road_only_nodes) - 1)] == hub_idx_array
@@ -111,7 +164,8 @@ def main() -> None:
     )
 
     matrix, used_nodes = build_weighted_matrix(np.isin(mode, [3, 4, 5]))
-    _, labels = connected_components(matrix, directed=False, return_labels=True)
+    _, labels, backend = _connected_components(matrix)
+    backend_used["connected_components"].add(backend)
     hub_positions = np.searchsorted(used_nodes, hub_idx_array)
     hub_on_graph = (hub_positions < len(used_nodes)) & (
         used_nodes[np.minimum(hub_positions, len(used_nodes) - 1)] == hub_idx_array
@@ -150,7 +204,9 @@ def main() -> None:
             and used_nodes[pos_b] == int(b["hub_idx"])
         )
         if reachable:
-            dist = dijkstra(matrix, directed=False, indices=int(pos_a))[int(pos_b)]
+            dist_row, backend = _dijkstra(matrix, int(pos_a))
+            backend_used["dijkstra"].add(backend)
+            dist = dist_row[int(pos_b)]
             road_km = float(dist) if np.isfinite(dist) else None
         else:
             road_km = None
@@ -209,6 +265,13 @@ def main() -> None:
                 "all_ratios_between_1_and_2": bool(
                     len(rows) == 5 and all(r["ratio"] is not None and 1.0 <= r["ratio"] <= 2.0 for r in rows)
                 ),
+                "gpu": {
+                    "requested": os.environ.get("PHASE0C_DISABLE_GPU", "").lower() not in {"1", "true", "yes"},
+                    "cupy_available": cp is not None,
+                    "device_count": int(cp.cuda.runtime.getDeviceCount()) if cp is not None else 0,
+                    "connected_components_backends": sorted(backend_used["connected_components"]),
+                    "dijkstra_backends": sorted(backend_used["dijkstra"]),
+                },
             }
         ),
     )

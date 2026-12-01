@@ -1,0 +1,9 @@
+# Core dependencies for Ariadne Phase 0c scripts (CPU-safe baseline)
+# Python 3.12 recommended (conda env: adr)
+numpy>=2.0,<3
+pandas>=3.1,<4
+scipy>=1.18,<2
+pyogrio>=0.13,<1
+geopandas>=1.2,<2
+shapely>=2.0,<3
+openpyxl>=3.1,<4

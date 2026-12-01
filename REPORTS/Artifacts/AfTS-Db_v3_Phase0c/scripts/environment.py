@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
-from common import RESULTS, SEED, environment_summary
+from common import RESULTS, SEED, ensure_results, environment_summary
 
 
 def main() -> None:
+    ensure_results()
     result = environment_summary()
     lines = [
         f"generated_utc: {result['generated_utc']}",
