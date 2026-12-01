@@ -1,0 +1,3331 @@
+{
+  "generated_utc": "2026-12-01T12:45:39+00:00",
+  "layers": {
+    "africa_airport_network.gpkg::edges": {
+      "file": "africa_airport_network.gpkg",
+      "layer": "edges",
+      "scope": "full_layer",
+      "rows": 1034,
+      "crs": "EPSG:4326",
+      "columns": {
+        "id": {
+          "non_null": 1034,
+          "null": 0,
+          "distinct": 1034,
+          "top_values": [
+            {
+              "value": "airporte_60",
+              "count": 1
+            },
+            {
+              "value": "airporte_85",
+              "count": 1
+            },
+            {
+              "value": "airporte_89",
+              "count": 1
+            },
+            {
+              "value": "airporte_138",
+              "count": 1
+            },
+            {
+              "value": "airporte_244",
+              "count": 1
+            },
+            {
+              "value": "airporte_248",
+              "count": 1
+            },
+            {
+              "value": "airporte_277",
+              "count": 1
+            },
+            {
+              "value": "airporte_293",
+              "count": 1
+            },
+            {
+              "value": "airporte_390",
+              "count": 1
+            },
+            {
+              "value": "airporte_406",
+              "count": 1
+            }
+          ]
+        },
+        "from_id": {
+          "non_null": 1034,
+          "null": 0,
+          "distinct": 130,
+          "top_values": [
+            {
+              "value": "airportn_33",
+              "count": 59
+            },
+            {
+              "value": "airportn_85",
+              "count": 50
+            },
+            {
+              "value": "airportn_164",
+              "count": 43
+            },
+            {
+              "value": "airportn_141",
+              "count": 34
+            },
+            {
+              "value": "airportn_63",
+              "count": 28
+            },
+            {
+              "value": "airportn_66",
+              "count": 25
+            },
+            {
+              "value": "airportn_31",
+              "count": 23
+            },
+            {
+              "value": "airportn_148",
+              "count": 23
+            },
+            {
+              "value": "airportn_57",
+              "count": 21
+            },
+            {
+              "value": "airportn_96",
+              "count": 21
+            }
+          ]
+        },
+        "to_id": {
+          "non_null": 1034,
+          "null": 0,
+          "distinct": 134,
+          "top_values": [
+            {
+              "value": "airportn_33",
+              "count": 59
+            },
+            {
+              "value": "airportn_85",
+              "count": 50
+            },
+            {
+              "value": "airportn_164",
+              "count": 43
+            },
+            {
+              "value": "airportn_141",
+              "count": 34
+            },
+            {
+              "value": "airportn_63",
+              "count": 28
+            },
+            {
+              "value": "airportn_66",
+              "count": 25
+            },
+            {
+              "value": "airportn_31",
+              "count": 23
+            },
+            {
+              "value": "airportn_148",
+              "count": 23
+            },
+            {
+              "value": "airportn_57",
+              "count": 22
+            },
+            {
+              "value": "airportn_43",
+              "count": 21
+            }
+          ]
+        },
+        "name_1": {
+          "non_null": 1034,
+          "null": 0,
+          "distinct": 130,
+          "top_values": [
+            {
+              "value": "Bole International",
+              "count": 59
+            },
+            {
+              "value": "Jomo Kenyatta Intl",
+              "count": 50
+            },
+            {
+              "value": "O.R. Tambo International Airport",
+              "count": 43
+            },
+            {
+              "value": "Mohammed V",
+              "count": 34
+            },
+            {
+              "value": "Felix Houphouet-Boigny",
+              "count": 28
+            },
+            {
+              "value": "G. Eyadema International",
+              "count": 25
+            },
+            {
+              "value": "Blaise Diagne International Airport",
+              "count": 23
+            },
+            {
+              "value": "Murtala Muhammed International",
+              "count": 23
+            },
+            {
+              "value": "Douala International",
+              "count": 21
+            },
+            {
+              "value": "Kigali International Airport",
+              "count": 21
+            }
+          ]
+        },
+        "name_2": {
+          "non_null": 1034,
+          "null": 0,
+          "distinct": 134,
+          "top_values": [
+            {
+              "value": "Bole International",
+              "count": 59
+            },
+            {
+              "value": "Jomo Kenyatta Intl",
+              "count": 50
+            },
+            {
+              "value": "O.R. Tambo International Airport",
+              "count": 43
+            },
+            {
+              "value": "Mohammed V",
+              "count": 34
+            },
+            {
+              "value": "Felix Houphouet-Boigny",
+              "count": 28
+            },
+            {
+              "value": "G. Eyadema International",
+              "count": 25
+            },
+            {
+              "value": "Blaise Diagne International Airport",
+              "count": 23
+            },
+            {
+              "value": "Murtala Muhammed International",
+              "count": 23
+            },
+            {
+              "value": "Douala International",
+              "count": 22
+            },
+            {
+              "value": "Cadjehoun",
+              "count": 21
+            }
+          ]
+        },
+        "Orig": {
+          "non_null": 1034,
+          "null": 0,
+          "distinct": 130,
+          "top_values": [
+            {
+              "value": "ADD",
+              "count": 59
+            },
+            {
+              "value": "NBO",
+              "count": 50
+            },
+            {
+              "value": "JNB",
+              "count": 43
+            },
+            {
+              "value": "CMN",
+              "count": 34
+            },
+            {
+              "value": "ABJ",
+              "count": 28
+            },
+            {
+              "value": "LFW",
+              "count": 25
+            },
+            {
+              "value": "DSS",
+              "count": 23
+            },
+            {
+              "value": "LOS",
+              "count": 23
+            },
+            {
+              "value": "DLA",
+              "count": 21
+            },
+            {
+              "value": "KGL",
+              "count": 21
+            }
+          ]
+        },
+        "Dest": {
+          "non_null": 1034,
+          "null": 0,
+          "distinct": 134,
+          "top_values": [
+            {
+              "value": "ADD",
+              "count": 59
+            },
+            {
+              "value": "NBO",
+              "count": 50
+            },
+            {
+              "value": "JNB",
+              "count": 43
+            },
+            {
+              "value": "CMN",
+              "count": 34
+            },
+            {
+              "value": "ABJ",
+              "count": 28
+            },
+            {
+              "value": "LFW",
+              "count": 25
+            },
+            {
+              "value": "DSS",
+              "count": 23
+            },
+            {
+              "value": "LOS",
+              "count": 23
+            },
+            {
+              "value": "DLA",
+              "count": 22
+            },
+            {
+              "value": "COO",
+              "count": 21
+            }
+          ]
+        },
+        "from_iso3": {
+          "non_null": 1034,
+          "null": 0,
+          "distinct": 57,
+          "top_values": [
+            {
+              "value": "ZAF",
+              "count": 65
+            },
+            {
+              "value": "KEN",
+              "count": 61
+            },
+            {
+              "value": "ETH",
+              "count": 60
+            },
+            {
+              "value": "MAR",
+              "count": 44
+            },
+            {
+              "value": "NGA",
+              "count": 43
+            },
+            {
+              "value": "TZA",
+              "count": 36
+            },
+            {
+              "value": "CMR",
+              "count": 31
+            },
+            {
+              "value": "CIV",
+              "count": 28
+            },
+            {
+              "value": "EGY",
+              "count": 28
+            },
+            {
+              "value": "TUN",
+              "count": 27
+            }
+          ]
+        },
+        "to_iso3": {
+          "non_null": 1034,
+          "null": 0,
+          "distinct": 57,
+          "top_values": [
+            {
+              "value": "ZAF",
+              "count": 64
+            },
+            {
+              "value": "KEN",
+              "count": 63
+            },
+            {
+              "value": "ETH",
+              "count": 60
+            },
+            {
+              "value": "MAR",
+              "count": 47
+            },
+            {
+              "value": "NGA",
+              "count": 44
+            },
+            {
+              "value": "TZA",
+              "count": 36
+            },
+            {
+              "value": "CMR",
+              "count": 32
+            },
+            {
+              "value": "EGY",
+              "count": 28
+            },
+            {
+              "value": "CIV",
+              "count": 28
+            },
+            {
+              "value": "COD",
+              "count": 27
+            }
+          ]
+        },
+        "TotalSeats": {
+          "non_null": 1034,
+          "null": 0,
+          "distinct": 757,
+          "top_values": [
+            {
+              "value": "1936.851",
+              "count": 6
+            },
+            {
+              "value": "2071.174",
+              "count": 6
+            },
+            {
+              "value": "6763.813",
+              "count": 6
+            },
+            {
+              "value": "15078.84",
+              "count": 5
+            },
+            {
+              "value": "17431.659",
+              "count": 5
+            },
+            {
+              "value": "4246.34",
+              "count": 5
+            },
+            {
+              "value": "4159.68",
+              "count": 5
+            },
+            {
+              "value": "12921.006000000001",
+              "count": 4
+            },
+            {
+              "value": "220.983",
+              "count": 4
+            },
+            {
+              "value": "12687.024",
+              "count": 4
+            }
+          ],
+          "numeric": {
+            "non_null": 1034,
+            "null_or_non_numeric": 0,
+            "zeros": 0,
+            "negative": 0,
+            "min": 47.663000000000004,
+            "p25": 6208.10575,
+            "median": 15967.105,
+            "p75": 41250.159999999996,
+            "max": 367369.07200000004,
+            "mean": 35739.443057059965
+          }
+        },
+        "source": {
+          "non_null": 1034,
+          "null": 0,
+          "distinct": 1,
+          "top_values": [
+            {
+              "value": "['World Bank Group. Global Airports: Locations of airports with international travel. https://datacatalog.worldbank.org/search/dataset/0038117/Global-Airports (2020).']",
+              "count": 1034
+            }
+          ]
+        },
+        "geometry": {
+          "dtype": "geometry",
+          "geometry_types": {
+            "LineString": 1034
+          }
+        }
+      },
+      "null_geometry": 0,
+      "geometry_types": {
+        "LineString": 1034
+      },
+      "length_fields": [],
+      "speed_fields": [],
+      "capacity_like_fields": [
+        "TotalSeats"
+      ],
+      "cost_like_fields": []
+    },
+    "africa_iww_network.gpkg::edges": {
+      "file": "africa_iww_network.gpkg",
+      "layer": "edges",
+      "scope": "full_layer",
+      "rows": 1463,
+      "crs": "EPSG:4326",
+      "columns": {
+        "id": {
+          "non_null": 1463,
+          "null": 0,
+          "distinct": 1463,
+          "top_values": [
+            {
+              "value": "iwwe_0",
+              "count": 1
+            },
+            {
+              "value": "iwwe_1",
+              "count": 1
+            },
+            {
+              "value": "iwwe_2",
+              "count": 1
+            },
+            {
+              "value": "iwwe_3",
+              "count": 1
+            },
+            {
+              "value": "iwwe_4",
+              "count": 1
+            },
+            {
+              "value": "iwwe_5",
+              "count": 1
+            },
+            {
+              "value": "iwwe_6",
+              "count": 1
+            },
+            {
+              "value": "iwwe_7",
+              "count": 1
+            },
+            {
+              "value": "iwwe_8",
+              "count": 1
+            },
+            {
+              "value": "iwwe_9",
+              "count": 1
+            }
+          ]
+        },
+        "from_id": {
+          "non_null": 1463,
+          "null": 0,
+          "distinct": 1419,
+          "top_values": [
+            {
+              "value": "iwwn_139",
+              "count": 4
+            },
+            {
+              "value": "iwwn_141",
+              "count": 4
+            },
+            {
+              "value": "iwwn_138",
+              "count": 4
+            },
+            {
+              "value": "iwwn_137",
+              "count": 3
+            },
+            {
+              "value": "iwwn_144",
+              "count": 3
+            },
+            {
+              "value": "iwwn_130",
+              "count": 2
+            },
+            {
+              "value": "iwwn_123",
+              "count": 2
+            },
+            {
+              "value": "iwwn_170",
+              "count": 2
+            },
+            {
+              "value": "iwwn_140",
+              "count": 2
+            },
+            {
+              "value": "iwwn_165",
+              "count": 2
+            }
+          ]
+        },
+        "to_id": {
+          "non_null": 1463,
+          "null": 0,
+          "distinct": 1324,
+          "top_values": [
+            {
+              "value": "iwwn_150",
+              "count": 5
+            },
+            {
+              "value": "iwwn_147",
+              "count": 5
+            },
+            {
+              "value": "iwwn_139",
+              "count": 3
+            },
+            {
+              "value": "iwwn_74",
+              "count": 3
+            },
+            {
+              "value": "iwwn_248",
+              "count": 3
+            },
+            {
+              "value": "iwwn_108",
+              "count": 2
+            },
+            {
+              "value": "iwwn_136",
+              "count": 2
+            },
+            {
+              "value": "iwwn_252",
+              "count": 2
+            },
+            {
+              "value": "iwwn_169",
+              "count": 2
+            },
+            {
+              "value": "iwwn_253",
+              "count": 2
+            }
+          ]
+        },
+        "from_infra": {
+          "non_null": 1463,
+          "null": 0,
+          "distinct": 5,
+          "top_values": [
+            {
+              "value": "IWW route",
+              "count": 1341
+            },
+            {
+              "value": "IWW pier/dock",
+              "count": 57
+            },
+            {
+              "value": "IWW port",
+              "count": 54
+            },
+            {
+              "value": "IWW ferry terminal",
+              "count": 6
+            },
+            {
+              "value": "IWW yatch club",
+              "count": 5
+            }
+          ]
+        },
+        "to_infra": {
+          "non_null": 1463,
+          "null": 0,
+          "distinct": 4,
+          "top_values": [
+            {
+              "value": "IWW route",
+              "count": 1435
+            },
+            {
+              "value": "IWW port",
+              "count": 21
+            },
+            {
+              "value": "IWW pier/dock",
+              "count": 4
+            },
+            {
+              "value": "IWW ferry terminal",
+              "count": 3
+            }
+          ]
+        },
+        "from_iso_a3": {
+          "non_null": 1463,
+          "null": 0,
+          "distinct": 12,
+          "top_values": [
+            {
+              "value": "COD",
+              "count": 491
+            },
+            {
+              "value": "SSD",
+              "count": 297
+            },
+            {
+              "value": "EGY",
+              "count": 262
+            },
+            {
+              "value": "SDN",
+              "count": 141
+            },
+            {
+              "value": "UGA",
+              "count": 103
+            },
+            {
+              "value": "COG",
+              "count": 67
+            },
+            {
+              "value": "TZA",
+              "count": 45
+            },
+            {
+              "value": "KEN",
+              "count": 20
+            },
+            {
+              "value": "CAF",
+              "count": 16
+            },
+            {
+              "value": "AGO",
+              "count": 11
+            }
+          ]
+        },
+        "to_iso_a3": {
+          "non_null": 1463,
+          "null": 0,
+          "distinct": 13,
+          "top_values": [
+            {
+              "value": "COD",
+              "count": 495
+            },
+            {
+              "value": "SSD",
+              "count": 297
+            },
+            {
+              "value": "EGY",
+              "count": 264
+            },
+            {
+              "value": "SDN",
+              "count": 140
+            },
+            {
+              "value": "UGA",
+              "count": 110
+            },
+            {
+              "value": "COG",
+              "count": 68
+            },
+            {
+              "value": "TZA",
+              "count": 31
+            },
+            {
+              "value": "KEN",
+              "count": 21
+            },
+            {
+              "value": "CAF",
+              "count": 15
+            },
+            {
+              "value": "AGO",
+              "count": 11
+            }
+          ]
+        },
+        "component": {
+          "non_null": 1463,
+          "null": 0,
+          "distinct": 6,
+          "top_values": [
+            {
+              "value": "0.0",
+              "count": 869
+            },
+            {
+              "value": "4.0",
+              "count": 582
+            },
+            {
+              "value": "3.0",
+              "count": 6
+            },
+            {
+              "value": "5.0",
+              "count": 4
+            },
+            {
+              "value": "1.0",
+              "count": 1
+            },
+            {
+              "value": "2.0",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "non_null": 1463,
+            "null_or_non_numeric": 0,
+            "zeros": 869,
+            "negative": 0,
+            "min": 0.0,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 4.0,
+            "max": 5.0,
+            "mean": 1.6192754613807245
+          }
+        },
+        "length_m": {
+          "non_null": 1463,
+          "null": 0,
+          "distinct": 1463,
+          "top_values": [
+            {
+              "value": "169183.35988637473",
+              "count": 1
+            },
+            {
+              "value": "127983.76754275504",
+              "count": 1
+            },
+            {
+              "value": "169273.31401247327",
+              "count": 1
+            },
+            {
+              "value": "378800.7109724733",
+              "count": 1
+            },
+            {
+              "value": "34636.78957178612",
+              "count": 1
+            },
+            {
+              "value": "352495.2065928551",
+              "count": 1
+            },
+            {
+              "value": "8376.433361239831",
+              "count": 1
+            },
+            {
+              "value": "5192.921459545649",
+              "count": 1
+            },
+            {
+              "value": "53779.14178209753",
+              "count": 1
+            },
+            {
+              "value": "50098.99031952723",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "non_null": 1463,
+            "null_or_non_numeric": 0,
+            "zeros": 0,
+            "negative": 0,
+            "min": 2.916540976124655e-05,
+            "p25": 1127.0057022487804,
+            "median": 3832.754217009689,
+            "p75": 10860.774791705444,
+            "max": 378800.7109724733,
+            "mean": 11905.542107126372
+          }
+        },
+        "from_waterbody": {
+          "non_null": 179,
+          "null": 1284,
+          "distinct": 11,
+          "top_values": [
+            {
+              "value": "Lake Victoria",
+              "count": 79
+            },
+            {
+              "value": "Nile river",
+              "count": 70
+            },
+            {
+              "value": "Congo river",
+              "count": 7
+            },
+            {
+              "value": "Lake Tanganyika",
+              "count": 6
+            },
+            {
+              "value": "Victoria Nile",
+              "count": 5
+            },
+            {
+              "value": "Lake Kivu",
+              "count": 4
+            },
+            {
+              "value": "Lake Mweru",
+              "count": 3
+            },
+            {
+              "value": "Lake Albert",
+              "count": 2
+            },
+            {
+              "value": "Ubangi river",
+              "count": 1
+            },
+            {
+              "value": "Kasai river",
+              "count": 1
+            }
+          ]
+        },
+        "to_waterbody": {
+          "non_null": 89,
+          "null": 1374,
+          "distinct": 5,
+          "top_values": [
+            {
+              "value": "Lake Victoria",
+              "count": 75
+            },
+            {
+              "value": "Lake Tanganyika",
+              "count": 6
+            },
+            {
+              "value": "Lake Kivu",
+              "count": 4
+            },
+            {
+              "value": "Lake Mweru",
+              "count": 3
+            },
+            {
+              "value": "Nile river",
+              "count": 1
+            }
+          ]
+        },
+        "source": {
+          "non_null": 1463,
+          "null": 0,
+          "distinct": 3,
+          "top_values": [
+            {
+              "value": "['Africa Geoportal. OpenStreetMap Waterways for Africa. https://africageoportal.maps.arcgis.com/home/item.html?id=82232d0415c04e7086414dff7eb1310f']",
+              "count": 1365
+            },
+            {
+              "value": "['Lake Victoria Routes. https://victoriatugandbarge.com/routes (accessed August 2025).']",
+              "count": 82
+            },
+            {
+              "value": "['Modelled', 'Pant, R., Koks, E. E., Russell, T., & Hall, J. W. Transport Risks Analysis for The United Republic of Tanzania - Systemic vulnerability assessment of multi-modal transport networks. Final Report Draft. Oxford, UK (2018).', 'Munyangeyo, A., & Gudmestad, O. T. Safety aspects for inland personnel transport; case study Congo River. In ISOPE International Ocean and Polar Engineering Conference (pp. ISOPE-I). ISOPE (2022).']",
+              "count": 16
+            }
+          ]
+        },
+        "geometry": {
+          "dtype": "geometry",
+          "geometry_types": {
+            "LineString": 1463
+          }
+        }
+      },
+      "null_geometry": 0,
+      "geometry_types": {
+        "LineString": 1463
+      },
+      "length_fields": [
+        "length_m"
+      ],
+      "speed_fields": [],
+      "capacity_like_fields": [],
+      "cost_like_fields": []
+    },
+    "africa_maritime_network.gpkg::edges": {
+      "file": "africa_maritime_network.gpkg",
+      "layer": "edges",
+      "scope": "full_layer",
+      "rows": 754,
+      "crs": "EPSG:4326",
+      "columns": {
+        "id": {
+          "non_null": 754,
+          "null": 0,
+          "distinct": 754,
+          "top_values": [
+            {
+              "value": "maritimeroute_17",
+              "count": 1
+            },
+            {
+              "value": "maritimeroute_41",
+              "count": 1
+            },
+            {
+              "value": "maritimeroute_52",
+              "count": 1
+            },
+            {
+              "value": "maritimeroute_203",
+              "count": 1
+            },
+            {
+              "value": "maritimeroute_391",
+              "count": 1
+            },
+            {
+              "value": "maritimeroute_392",
+              "count": 1
+            },
+            {
+              "value": "maritimeroute_394",
+              "count": 1
+            },
+            {
+              "value": "maritimeroute_476",
+              "count": 1
+            },
+            {
+              "value": "maritimeroute_478",
+              "count": 1
+            },
+            {
+              "value": "maritimeroute_479",
+              "count": 1
+            }
+          ]
+        },
+        "from_id": {
+          "non_null": 754,
+          "null": 0,
+          "distinct": 320,
+          "top_values": [
+            {
+              "value": "maritime_64",
+              "count": 15
+            },
+            {
+              "value": "maritime_65",
+              "count": 11
+            },
+            {
+              "value": "maritime_121",
+              "count": 9
+            },
+            {
+              "value": "maritime_127",
+              "count": 8
+            },
+            {
+              "value": "maritime_315",
+              "count": 8
+            },
+            {
+              "value": "maritime_675",
+              "count": 7
+            },
+            {
+              "value": "maritime_162",
+              "count": 7
+            },
+            {
+              "value": "maritime_298",
+              "count": 7
+            },
+            {
+              "value": "maritime_265",
+              "count": 7
+            },
+            {
+              "value": "maritime_2686",
+              "count": 7
+            }
+          ]
+        },
+        "to_id": {
+          "non_null": 754,
+          "null": 0,
+          "distinct": 320,
+          "top_values": [
+            {
+              "value": "maritime_64",
+              "count": 15
+            },
+            {
+              "value": "maritime_65",
+              "count": 11
+            },
+            {
+              "value": "maritime_121",
+              "count": 9
+            },
+            {
+              "value": "maritime_315",
+              "count": 8
+            },
+            {
+              "value": "maritime_127",
+              "count": 8
+            },
+            {
+              "value": "maritime_675",
+              "count": 7
+            },
+            {
+              "value": "maritime_162",
+              "count": 7
+            },
+            {
+              "value": "maritime_298",
+              "count": 7
+            },
+            {
+              "value": "maritime_265",
+              "count": 7
+            },
+            {
+              "value": "maritime_2686",
+              "count": 7
+            }
+          ]
+        },
+        "from_infra": {
+          "non_null": 754,
+          "null": 0,
+          "distinct": 2,
+          "top_values": [
+            {
+              "value": "maritime",
+              "count": 576
+            },
+            {
+              "value": "port",
+              "count": 178
+            }
+          ]
+        },
+        "to_infra": {
+          "non_null": 754,
+          "null": 0,
+          "distinct": 2,
+          "top_values": [
+            {
+              "value": "maritime",
+              "count": 576
+            },
+            {
+              "value": "port",
+              "count": 178
+            }
+          ]
+        },
+        "distance_km": {
+          "non_null": 754,
+          "null": 0,
+          "distinct": 378,
+          "top_values": [
+            {
+              "value": "1100.2855412673464",
+              "count": 2
+            },
+            {
+              "value": "1392.1382968059593",
+              "count": 2
+            },
+            {
+              "value": "455.75385924991576",
+              "count": 2
+            },
+            {
+              "value": "360.84253213706614",
+              "count": 2
+            },
+            {
+              "value": "532.647058069269",
+              "count": 2
+            },
+            {
+              "value": "439.8966854538922",
+              "count": 2
+            },
+            {
+              "value": "650.7918931584139",
+              "count": 2
+            },
+            {
+              "value": "404.9138430665594",
+              "count": 2
+            },
+            {
+              "value": "331.5731167088843",
+              "count": 2
+            },
+            {
+              "value": "741.7057829838164",
+              "count": 2
+            }
+          ],
+          "numeric": {
+            "non_null": 754,
+            "null_or_non_numeric": 0,
+            "zeros": 0,
+            "negative": 0,
+            "min": 0.018297501700560152,
+            "p25": 80.75663702330748,
+            "median": 182.71017803650346,
+            "p75": 395.6546162943811,
+            "max": 4824.926418613544,
+            "mean": 300.21825004828537
+          }
+        },
+        "source": {
+          "non_null": 754,
+          "null": 0,
+          "distinct": 1,
+          "top_values": [
+            {
+              "value": "['Verschuur, J. Global multi-hazard risk to port infrastructure and trade. Mendeley Data. V1, doi: 10.17632/kdyt24tsh5.1 (2022).', 'Modelled']",
+              "count": 754
+            }
+          ]
+        },
+        "geometry": {
+          "dtype": "geometry",
+          "geometry_types": {
+            "LineString": 754
+          }
+        }
+      },
+      "null_geometry": 0,
+      "geometry_types": {
+        "LineString": 754
+      },
+      "length_fields": [
+        "distance_km"
+      ],
+      "speed_fields": [],
+      "capacity_like_fields": [],
+      "cost_like_fields": []
+    },
+    "africa_multimodal.gpkg::edges": {
+      "file": "africa_multimodal.gpkg",
+      "layer": "edges",
+      "scope": "full_layer",
+      "rows": 8658,
+      "crs": "EPSG:4326",
+      "columns": {
+        "id": {
+          "non_null": 8658,
+          "null": 0,
+          "distinct": 8658,
+          "top_values": [
+            {
+              "value": "intermodale_0",
+              "count": 1
+            },
+            {
+              "value": "intermodale_1",
+              "count": 1
+            },
+            {
+              "value": "intermodale_2",
+              "count": 1
+            },
+            {
+              "value": "intermodale_3",
+              "count": 1
+            },
+            {
+              "value": "intermodale_4",
+              "count": 1
+            },
+            {
+              "value": "intermodale_5",
+              "count": 1
+            },
+            {
+              "value": "intermodale_6",
+              "count": 1
+            },
+            {
+              "value": "intermodale_7",
+              "count": 1
+            },
+            {
+              "value": "intermodale_8",
+              "count": 1
+            },
+            {
+              "value": "intermodale_9",
+              "count": 1
+            }
+          ]
+        },
+        "from_id": {
+          "non_null": 8658,
+          "null": 0,
+          "distinct": 8435,
+          "top_values": [
+            {
+              "value": "railn_662220205",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_34_700983",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_44_1154246",
+              "count": 3
+            },
+            {
+              "value": "port_23",
+              "count": 2
+            },
+            {
+              "value": "port_311",
+              "count": 2
+            },
+            {
+              "value": "port_220",
+              "count": 2
+            },
+            {
+              "value": "port_274",
+              "count": 2
+            },
+            {
+              "value": "port_626",
+              "count": 2
+            },
+            {
+              "value": "port_2044",
+              "count": 2
+            },
+            {
+              "value": "port_1099",
+              "count": 2
+            }
+          ]
+        },
+        "to_id": {
+          "non_null": 8658,
+          "null": 0,
+          "distinct": 8435,
+          "top_values": [
+            {
+              "value": "railn_662220205",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_34_700983",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_44_1154246",
+              "count": 3
+            },
+            {
+              "value": "railn_555128460",
+              "count": 2
+            },
+            {
+              "value": "railn_555057555",
+              "count": 2
+            },
+            {
+              "value": "railn_555118206",
+              "count": 2
+            },
+            {
+              "value": "railn_555074507",
+              "count": 2
+            },
+            {
+              "value": "railn_555124093",
+              "count": 2
+            },
+            {
+              "value": "railn_555074490",
+              "count": 2
+            },
+            {
+              "value": "railn_555038867",
+              "count": 2
+            }
+          ]
+        },
+        "from_infra": {
+          "non_null": 8658,
+          "null": 0,
+          "distinct": 5,
+          "top_values": [
+            {
+              "value": "road",
+              "count": 4256
+            },
+            {
+              "value": "rail",
+              "count": 3788
+            },
+            {
+              "value": "air",
+              "count": 240
+            },
+            {
+              "value": "sea",
+              "count": 230
+            },
+            {
+              "value": "IWW",
+              "count": 144
+            }
+          ]
+        },
+        "to_infra": {
+          "non_null": 8658,
+          "null": 0,
+          "distinct": 5,
+          "top_values": [
+            {
+              "value": "road",
+              "count": 4256
+            },
+            {
+              "value": "rail",
+              "count": 3788
+            },
+            {
+              "value": "air",
+              "count": 240
+            },
+            {
+              "value": "sea",
+              "count": 230
+            },
+            {
+              "value": "IWW",
+              "count": 144
+            }
+          ]
+        },
+        "from_iso3": {
+          "non_null": 8658,
+          "null": 0,
+          "distinct": 58,
+          "top_values": [
+            {
+              "value": "ZAF",
+              "count": 2972
+            },
+            {
+              "value": "EGY",
+              "count": 686
+            },
+            {
+              "value": "DZA",
+              "count": 486
+            },
+            {
+              "value": "TUN",
+              "count": 458
+            },
+            {
+              "value": "COD",
+              "count": 441
+            },
+            {
+              "value": "TZA",
+              "count": 355
+            },
+            {
+              "value": "AGO",
+              "count": 342
+            },
+            {
+              "value": "MAR",
+              "count": 298
+            },
+            {
+              "value": "MOZ",
+              "count": 294
+            },
+            {
+              "value": "NGA",
+              "count": 266
+            }
+          ]
+        },
+        "to_iso3": {
+          "non_null": 8658,
+          "null": 0,
+          "distinct": 58,
+          "top_values": [
+            {
+              "value": "ZAF",
+              "count": 2972
+            },
+            {
+              "value": "EGY",
+              "count": 686
+            },
+            {
+              "value": "DZA",
+              "count": 486
+            },
+            {
+              "value": "TUN",
+              "count": 458
+            },
+            {
+              "value": "COD",
+              "count": 441
+            },
+            {
+              "value": "TZA",
+              "count": 355
+            },
+            {
+              "value": "AGO",
+              "count": 342
+            },
+            {
+              "value": "MAR",
+              "count": 298
+            },
+            {
+              "value": "MOZ",
+              "count": 294
+            },
+            {
+              "value": "NGA",
+              "count": 266
+            }
+          ]
+        },
+        "link_type": {
+          "non_null": 8658,
+          "null": 0,
+          "distinct": 7,
+          "top_values": [
+            {
+              "value": "rail-road",
+              "count": 7430
+            },
+            {
+              "value": "air-road",
+              "count": 468
+            },
+            {
+              "value": "sea-road",
+              "count": 350
+            },
+            {
+              "value": "IWW-road",
+              "count": 264
+            },
+            {
+              "value": "sea-rail",
+              "count": 110
+            },
+            {
+              "value": "IWW-rail",
+              "count": 24
+            },
+            {
+              "value": "air-rail",
+              "count": 12
+            }
+          ]
+        },
+        "usage_type": {
+          "non_null": 8658,
+          "null": 0,
+          "distinct": 3,
+          "top_values": [
+            {
+              "value": "passenger",
+              "count": 6816
+            },
+            {
+              "value": "freight/passenger",
+              "count": 1228
+            },
+            {
+              "value": "freight",
+              "count": 614
+            }
+          ]
+        },
+        "length_m": {
+          "non_null": 8658,
+          "null": 0,
+          "distinct": 4328,
+          "top_values": [
+            {
+              "value": "26.41744887354983",
+              "count": 4
+            },
+            {
+              "value": "115.71983340297358",
+              "count": 2
+            },
+            {
+              "value": "505.9743198146683",
+              "count": 2
+            },
+            {
+              "value": "1471.9469925099036",
+              "count": 2
+            },
+            {
+              "value": "267.7511908489479",
+              "count": 2
+            },
+            {
+              "value": "2740.4067875451456",
+              "count": 2
+            },
+            {
+              "value": "403.6156989066458",
+              "count": 2
+            },
+            {
+              "value": "979.2927586970002",
+              "count": 2
+            },
+            {
+              "value": "174.4522411650215",
+              "count": 2
+            },
+            {
+              "value": "436.7966191840317",
+              "count": 2
+            }
+          ],
+          "numeric": {
+            "non_null": 8658,
+            "null_or_non_numeric": 0,
+            "zeros": 0,
+            "negative": 0,
+            "min": 5.5306467787454386e-09,
+            "p25": 47.714396340955254,
+            "median": 77.83394446477476,
+            "p75": 148.62825959857796,
+            "max": 2991.304100688785,
+            "mean": 168.49208749369794
+          }
+        },
+        "source": {
+          "non_null": 8658,
+          "null": 0,
+          "distinct": 1,
+          "top_values": [
+            {
+              "value": "['Modelled']",
+              "count": 8658
+            }
+          ]
+        },
+        "geometry": {
+          "dtype": "geometry",
+          "geometry_types": {
+            "LineString": 8658
+          }
+        }
+      },
+      "null_geometry": 0,
+      "geometry_types": {
+        "LineString": 8658
+      },
+      "length_fields": [
+        "length_m"
+      ],
+      "speed_fields": [],
+      "capacity_like_fields": [],
+      "cost_like_fields": []
+    },
+    "africa_railways_network.gpkg::edges": {
+      "file": "africa_railways_network.gpkg",
+      "layer": "edges",
+      "scope": "full_layer",
+      "rows": 51452,
+      "crs": "EPSG:4326",
+      "columns": {
+        "id": {
+          "non_null": 51452,
+          "null": 0,
+          "distinct": 51452,
+          "top_values": [
+            {
+              "value": "raile_555000842",
+              "count": 1
+            },
+            {
+              "value": "raile_555060837",
+              "count": 1
+            },
+            {
+              "value": "raile_555060838",
+              "count": 1
+            },
+            {
+              "value": "raile_555060839",
+              "count": 1
+            },
+            {
+              "value": "raile_555060840",
+              "count": 1
+            },
+            {
+              "value": "raile_555060841",
+              "count": 1
+            },
+            {
+              "value": "raile_555060842",
+              "count": 1
+            },
+            {
+              "value": "raile_555060843",
+              "count": 1
+            },
+            {
+              "value": "raile_555060844",
+              "count": 1
+            },
+            {
+              "value": "raile_555060845",
+              "count": 1
+            }
+          ]
+        },
+        "from_id": {
+          "non_null": 51452,
+          "null": 0,
+          "distinct": 50119,
+          "top_values": [
+            {
+              "value": "railn_664451394",
+              "count": 4
+            },
+            {
+              "value": "railn_555088467",
+              "count": 3
+            },
+            {
+              "value": "railn_555101973",
+              "count": 3
+            },
+            {
+              "value": "railn_555064876",
+              "count": 3
+            },
+            {
+              "value": "railn_555106110",
+              "count": 3
+            },
+            {
+              "value": "railn_555077747",
+              "count": 3
+            },
+            {
+              "value": "railn_555121792",
+              "count": 3
+            },
+            {
+              "value": "railn_555040988",
+              "count": 3
+            },
+            {
+              "value": "railn_555019344",
+              "count": 3
+            },
+            {
+              "value": "railn_555073998",
+              "count": 3
+            }
+          ]
+        },
+        "to_id": {
+          "non_null": 51452,
+          "null": 0,
+          "distinct": 50211,
+          "top_values": [
+            {
+              "value": "railn_664451393",
+              "count": 6
+            },
+            {
+              "value": "railn_664441152",
+              "count": 4
+            },
+            {
+              "value": "railn_664451411",
+              "count": 4
+            },
+            {
+              "value": "railn_555072948",
+              "count": 3
+            },
+            {
+              "value": "railn_555000049",
+              "count": 3
+            },
+            {
+              "value": "railn_555071169",
+              "count": 3
+            },
+            {
+              "value": "railn_555019344",
+              "count": 3
+            },
+            {
+              "value": "railn_555117329",
+              "count": 3
+            },
+            {
+              "value": "railn_664450051",
+              "count": 3
+            },
+            {
+              "value": "railn_555056342",
+              "count": 3
+            }
+          ]
+        },
+        "infra": {
+          "non_null": 50446,
+          "null": 1006,
+          "distinct": 4,
+          "top_values": [
+            {
+              "value": "conventional",
+              "count": 50107
+            },
+            {
+              "value": "other",
+              "count": 214
+            },
+            {
+              "value": "light rail",
+              "count": 83
+            },
+            {
+              "value": "light_rail",
+              "count": 42
+            }
+          ]
+        },
+        "gauge": {
+          "non_null": 51451,
+          "null": 1,
+          "distinct": 8,
+          "top_values": [
+            {
+              "value": "1067",
+              "count": 30178
+            },
+            {
+              "value": "1435",
+              "count": 11664
+            },
+            {
+              "value": "1000",
+              "count": 9051
+            },
+            {
+              "value": "610",
+              "count": 332
+            },
+            {
+              "value": "950",
+              "count": 193
+            },
+            {
+              "value": "dual",
+              "count": 31
+            },
+            {
+              "value": "1000 <-> 1067",
+              "count": 1
+            },
+            {
+              "value": "1000 <-> 1435",
+              "count": 1
+            }
+          ]
+        },
+        "line": {
+          "non_null": 51452,
+          "null": 0,
+          "distinct": 987,
+          "top_values": [
+            {
+              "value": "Abidjan-Ouagadougou railway",
+              "count": 899
+            },
+            {
+              "value": "TAZARA (Tanzania)",
+              "count": 790
+            },
+            {
+              "value": "Central Line",
+              "count": 768
+            },
+            {
+              "value": "Cairo (Ramses) to Aswan",
+              "count": 734
+            },
+            {
+              "value": "Western Line (Lagos - Nguru)",
+              "count": 691
+            },
+            {
+              "value": "Ethio-Djibouti Railway",
+              "count": 533
+            },
+            {
+              "value": "Eastern Line – Port Harcourt <-> Maiduguri ",
+              "count": 525
+            },
+            {
+              "value": "Line 5: Tunis - Gabes",
+              "count": 513
+            },
+            {
+              "value": "Dakar-Niger (Tambacounda-Bamako)",
+              "count": 502
+            },
+            {
+              "value": "Moçâmedes Railway",
+              "count": 455
+            }
+          ]
+        },
+        "status": {
+          "non_null": 51452,
+          "null": 0,
+          "distinct": 10,
+          "top_values": [
+            {
+              "value": "open",
+              "count": 42498
+            },
+            {
+              "value": "disused",
+              "count": 4646
+            },
+            {
+              "value": "rehabilitation",
+              "count": 1964
+            },
+            {
+              "value": "proposed",
+              "count": 515
+            },
+            {
+              "value": "abandoned",
+              "count": 508
+            },
+            {
+              "value": "unknown",
+              "count": 471
+            },
+            {
+              "value": "construction",
+              "count": 435
+            },
+            {
+              "value": "razed",
+              "count": 172
+            },
+            {
+              "value": "planned",
+              "count": 125
+            },
+            {
+              "value": "suspended",
+              "count": 118
+            }
+          ]
+        },
+        "mode": {
+          "non_null": 51452,
+          "null": 0,
+          "distinct": 4,
+          "top_values": [
+            {
+              "value": "mixed",
+              "count": 30764
+            },
+            {
+              "value": "freight",
+              "count": 19877
+            },
+            {
+              "value": "passenger",
+              "count": 781
+            },
+            {
+              "value": "railway_use",
+              "count": 30
+            }
+          ]
+        },
+        "structure": {
+          "non_null": 6192,
+          "null": 45260,
+          "distinct": 4,
+          "top_values": [
+            {
+              "value": "bridge",
+              "count": 5979
+            },
+            {
+              "value": "viaduct",
+              "count": 206
+            },
+            {
+              "value": "tunnel",
+              "count": 5
+            },
+            {
+              "value": "movable bridge",
+              "count": 2
+            }
+          ]
+        },
+        "speed_freight": {
+          "non_null": 1156,
+          "null": 50296,
+          "distinct": 3,
+          "top_values": [
+            {
+              "value": "30.0",
+              "count": 769
+            },
+            {
+              "value": "80.0",
+              "count": 379
+            },
+            {
+              "value": "120.0",
+              "count": 8
+            }
+          ],
+          "numeric": {
+            "non_null": 1156,
+            "null_or_non_numeric": 50296,
+            "zeros": 0,
+            "negative": 0,
+            "min": 30.0,
+            "p25": 30.0,
+            "median": 30.0,
+            "p75": 80.0,
+            "max": 120.0,
+            "mean": 47.015570934256054
+          }
+        },
+        "speed_passenger": {
+          "non_null": 421,
+          "null": 51031,
+          "distinct": 3,
+          "top_values": [
+            {
+              "value": "120.0",
+              "count": 363
+            },
+            {
+              "value": "320.0",
+              "count": 50
+            },
+            {
+              "value": "160.0",
+              "count": 8
+            }
+          ],
+          "numeric": {
+            "non_null": 421,
+            "null_or_non_numeric": 51031,
+            "zeros": 0,
+            "negative": 0,
+            "min": 120.0,
+            "p25": 120.0,
+            "median": 120.0,
+            "p75": 120.0,
+            "max": 320.0,
+            "mean": 144.51306413301663
+          }
+        },
+        "electrified": {
+          "non_null": 50450,
+          "null": 1002,
+          "distinct": 3,
+          "top_values": [
+            {
+              "value": "tbc",
+              "count": 45419
+            },
+            {
+              "value": "y",
+              "count": 4639
+            },
+            {
+              "value": "n",
+              "count": 392
+            }
+          ]
+        },
+        "length_m": {
+          "non_null": 51452,
+          "null": 0,
+          "distinct": 51422,
+          "top_values": [
+            {
+              "value": "0.0",
+              "count": 11
+            },
+            {
+              "value": "2.3283064365386963e-10",
+              "count": 4
+            },
+            {
+              "value": "50.49425038325916",
+              "count": 3
+            },
+            {
+              "value": "361.96245149238865",
+              "count": 2
+            },
+            {
+              "value": "148.73853339210515",
+              "count": 2
+            },
+            {
+              "value": "254.64047560091382",
+              "count": 2
+            },
+            {
+              "value": "8.906292738474823",
+              "count": 2
+            },
+            {
+              "value": "2453.001661954627",
+              "count": 2
+            },
+            {
+              "value": "94.64848307597539",
+              "count": 2
+            },
+            {
+              "value": "1663.1042360138806",
+              "count": 2
+            }
+          ],
+          "numeric": {
+            "non_null": 51452,
+            "null_or_non_numeric": 0,
+            "zeros": 11,
+            "negative": 0,
+            "min": 0.0,
+            "p25": 110.81003838713157,
+            "median": 501.6284991483209,
+            "p75": 1692.126569439819,
+            "max": 1171415.2178591653,
+            "mean": 1931.223658422218
+          }
+        },
+        "component": {
+          "non_null": 51452,
+          "null": 0,
+          "distinct": 64,
+          "top_values": [
+            {
+              "value": "3.0",
+              "count": 31161
+            },
+            {
+              "value": "0.0",
+              "count": 5077
+            },
+            {
+              "value": "9.0",
+              "count": 3941
+            },
+            {
+              "value": "25.0",
+              "count": 1499
+            },
+            {
+              "value": "2.0",
+              "count": 1300
+            },
+            {
+              "value": "39.0",
+              "count": 1033
+            },
+            {
+              "value": "7.0",
+              "count": 1022
+            },
+            {
+              "value": "19.0",
+              "count": 947
+            },
+            {
+              "value": "4.0",
+              "count": 522
+            },
+            {
+              "value": "57.0",
+              "count": 510
+            }
+          ],
+          "numeric": {
+            "non_null": 51452,
+            "null_or_non_numeric": 0,
+            "zeros": 5077,
+            "negative": 0,
+            "min": 0.0,
+            "p25": 3.0,
+            "median": 3.0,
+            "p75": 6.0,
+            "max": 63.0,
+            "mean": 7.471215890538755
+          }
+        },
+        "country": {
+          "non_null": 51452,
+          "null": 0,
+          "distinct": 43,
+          "top_values": [
+            {
+              "value": "South Africa",
+              "count": 16494
+            },
+            {
+              "value": "Egypt",
+              "count": 4020
+            },
+            {
+              "value": "Tanzania",
+              "count": 2875
+            },
+            {
+              "value": "Algeria",
+              "count": 2705
+            },
+            {
+              "value": "Tunisia",
+              "count": 2389
+            },
+            {
+              "value": "Nigeria",
+              "count": 1871
+            },
+            {
+              "value": "Kenya",
+              "count": 1716
+            },
+            {
+              "value": "Democratic Republic of the Congo",
+              "count": 1685
+            },
+            {
+              "value": "Zimbabwe",
+              "count": 1527
+            },
+            {
+              "value": "Mozambique",
+              "count": 1353
+            }
+          ]
+        },
+        "from_iso3": {
+          "non_null": 51448,
+          "null": 4,
+          "distinct": 41,
+          "top_values": [
+            {
+              "value": "ZAF",
+              "count": 16499
+            },
+            {
+              "value": "EGY",
+              "count": 4020
+            },
+            {
+              "value": "TZA",
+              "count": 2874
+            },
+            {
+              "value": "DZA",
+              "count": 2704
+            },
+            {
+              "value": "TUN",
+              "count": 2389
+            },
+            {
+              "value": "NGA",
+              "count": 1871
+            },
+            {
+              "value": "KEN",
+              "count": 1739
+            },
+            {
+              "value": "COD",
+              "count": 1699
+            },
+            {
+              "value": "ZWE",
+              "count": 1524
+            },
+            {
+              "value": "MOZ",
+              "count": 1351
+            }
+          ]
+        },
+        "to_iso3": {
+          "non_null": 51449,
+          "null": 3,
+          "distinct": 41,
+          "top_values": [
+            {
+              "value": "ZAF",
+              "count": 16496
+            },
+            {
+              "value": "EGY",
+              "count": 4020
+            },
+            {
+              "value": "TZA",
+              "count": 2872
+            },
+            {
+              "value": "DZA",
+              "count": 2705
+            },
+            {
+              "value": "TUN",
+              "count": 2388
+            },
+            {
+              "value": "NGA",
+              "count": 1871
+            },
+            {
+              "value": "KEN",
+              "count": 1742
+            },
+            {
+              "value": "COD",
+              "count": 1697
+            },
+            {
+              "value": "ZWE",
+              "count": 1525
+            },
+            {
+              "value": "MOZ",
+              "count": 1352
+            }
+          ]
+        },
+        "comment": {
+          "non_null": 46632,
+          "null": 4820,
+          "distinct": 302,
+          "top_values": [
+            {
+              "value": "",
+              "count": 12952
+            },
+            {
+              "value": "Transnet core network",
+              "count": 2806
+            },
+            {
+              "value": "Transnet core network.",
+              "count": 2044
+            },
+            {
+              "value": "Scheduled services",
+              "count": 986
+            },
+            {
+              "value": "Transnet branch line",
+              "count": 936
+            },
+            {
+              "value": "Note: Most of the rural stations on this route are closed to passenger services.",
+              "count": 899
+            },
+            {
+              "value": "Transnet branch line.",
+              "count": 821
+            },
+            {
+              "value": "Rehabilitation project underway to increase average speed from 30kmph to 70kmph. Due to complete 30 September 2022. See: https://bit.ly/3vI0hdW and https://bit.ly/3vOxR1D",
+              "count": 768
+            },
+            {
+              "value": "double-track section",
+              "count": 735
+            },
+            {
+              "value": "Line is thought to be open and serviceable with some freight activity from Apapa port (but only to terminals for transfer to lorries at Ebute Metta and Ijoko). Currently (11/08/2022) passenger services are suspended due to terrorist activity.",
+              "count": 691
+            }
+          ]
+        },
+        "source": {
+          "non_null": 51452,
+          "null": 0,
+          "distinct": 2,
+          "top_values": [
+            {
+              "value": "['Young, M. An Open Source Routable Rail Dataset For Africa. https://github.com/trg-rail/africa_rail_network']",
+              "count": 46632
+            },
+            {
+              "value": "['Open Street Maps. Open Street Maps. https://download.geofabrik.de/ (2021).', 'AU-PIDA. African Union. PIDA projects. AU-PIDA https://www.au-pida.org/pida-projects/ (accessed February 2025).', 'Thorn, J. P.R., Mwangi, B.; Juffe Bignoli, D., The African Development Corridors Database. Dryad, Dataset. https://doi.org/10.5061/dryad.9kd51c5hw (2022).', 'CPCS Transcom International Limited. East African Railways Master Plan Study: Final Report. Prepared for the East African Community (2009).', 'Modelled']",
+              "count": 4820
+            }
+          ]
+        },
+        "geometry": {
+          "dtype": "geometry",
+          "geometry_types": {
+            "LineString": 51452
+          }
+        }
+      },
+      "null_geometry": 0,
+      "geometry_types": {
+        "LineString": 51452
+      },
+      "length_fields": [
+        "length_m"
+      ],
+      "speed_fields": [
+        "speed_freight",
+        "speed_passenger"
+      ],
+      "capacity_like_fields": [],
+      "cost_like_fields": []
+    },
+    "africa_roads_network.gpkg::edges": {
+      "file": "africa_roads_network.gpkg",
+      "layer": "edges",
+      "scope": "sample_first_5000",
+      "rows": 5000,
+      "crs": "EPSG:4326",
+      "columns": {
+        "id": {
+          "non_null": 5000,
+          "null": 0,
+          "distinct": 5000,
+          "top_values": [
+            {
+              "value": "africa-latest_11_0",
+              "count": 1
+            },
+            {
+              "value": "africa-latest_11_1",
+              "count": 1
+            },
+            {
+              "value": "africa-latest_11_10",
+              "count": 1
+            },
+            {
+              "value": "africa-latest_11_100",
+              "count": 1
+            },
+            {
+              "value": "africa-latest_11_1000",
+              "count": 1
+            },
+            {
+              "value": "africa-latest_11_1001",
+              "count": 1
+            },
+            {
+              "value": "africa-latest_11_1002",
+              "count": 1
+            },
+            {
+              "value": "africa-latest_11_1003",
+              "count": 1
+            },
+            {
+              "value": "africa-latest_11_1004",
+              "count": 1
+            },
+            {
+              "value": "africa-latest_11_1005",
+              "count": 1
+            }
+          ]
+        },
+        "from_id": {
+          "non_null": 5000,
+          "null": 0,
+          "distinct": 4359,
+          "top_values": [
+            {
+              "value": "africa-latest_11_1",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_11_514",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_11_839",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_11_135",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_11_456",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_11_1000",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_11_169",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_11_719",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_11_153",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_11_343",
+              "count": 3
+            }
+          ]
+        },
+        "to_id": {
+          "non_null": 5000,
+          "null": 0,
+          "distinct": 4430,
+          "top_values": [
+            {
+              "value": "africa-latest_11_350",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_11_177",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_11_30",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_11_332",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_11_337",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_11_381",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_11_395",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_11_413",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_11_447",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_11_114",
+              "count": 3
+            }
+          ]
+        },
+        "from_iso3": {
+          "non_null": 5000,
+          "null": 0,
+          "distinct": 10,
+          "top_values": [
+            {
+              "value": "SHN",
+              "count": 1988
+            },
+            {
+              "value": "CIV",
+              "count": 947
+            },
+            {
+              "value": "SLE",
+              "count": 666
+            },
+            {
+              "value": "GIN",
+              "count": 466
+            },
+            {
+              "value": "MLI",
+              "count": 339
+            },
+            {
+              "value": "BFA",
+              "count": 184
+            },
+            {
+              "value": "SEN",
+              "count": 163
+            },
+            {
+              "value": "GNB",
+              "count": 109
+            },
+            {
+              "value": "LBR",
+              "count": 93
+            },
+            {
+              "value": "GMB",
+              "count": 45
+            }
+          ]
+        },
+        "to_iso3": {
+          "non_null": 5000,
+          "null": 0,
+          "distinct": 10,
+          "top_values": [
+            {
+              "value": "SHN",
+              "count": 1988
+            },
+            {
+              "value": "CIV",
+              "count": 948
+            },
+            {
+              "value": "SLE",
+              "count": 666
+            },
+            {
+              "value": "GIN",
+              "count": 466
+            },
+            {
+              "value": "MLI",
+              "count": 338
+            },
+            {
+              "value": "BFA",
+              "count": 184
+            },
+            {
+              "value": "SEN",
+              "count": 163
+            },
+            {
+              "value": "GNB",
+              "count": 109
+            },
+            {
+              "value": "LBR",
+              "count": 93
+            },
+            {
+              "value": "GMB",
+              "count": 45
+            }
+          ]
+        },
+        "component": {
+          "non_null": 5000,
+          "null": 0,
+          "distinct": 4,
+          "top_values": [
+            {
+              "value": "0.0",
+              "count": 3011
+            },
+            {
+              "value": "26.0",
+              "count": 1182
+            },
+            {
+              "value": "27.0",
+              "count": 806
+            },
+            {
+              "value": "31.0",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "non_null": 5000,
+            "null_or_non_numeric": 0,
+            "zeros": 3011,
+            "negative": 0,
+            "min": 0.0,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 26.0,
+            "max": 31.0,
+            "mean": 10.505
+          }
+        },
+        "border_road": {
+          "non_null": 5000,
+          "null": 0,
+          "distinct": 2,
+          "top_values": [
+            {
+              "value": "0",
+              "count": 4997
+            },
+            {
+              "value": "1",
+              "count": 3
+            }
+          ],
+          "numeric": {
+            "non_null": 5000,
+            "null_or_non_numeric": 0,
+            "zeros": 4997,
+            "negative": 0,
+            "min": 0.0,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0,
+            "max": 1.0,
+            "mean": 0.0006
+          }
+        },
+        "corridor_name": {
+          "non_null": 293,
+          "null": 4707,
+          "distinct": 5,
+          "top_values": [
+            {
+              "value": "Bamako – San Pedro Corridor",
+              "count": 89
+            },
+            {
+              "value": "Dakar – Abidjan Corridor",
+              "count": 86
+            },
+            {
+              "value": "Dakar – Bamako – Ouagadougou – Niamey Corridor",
+              "count": 83
+            },
+            {
+              "value": "Tema – Ouagadougou Corridor",
+              "count": 25
+            },
+            {
+              "value": "Dakar - Ndjamena Corridor",
+              "count": 10
+            }
+          ]
+        },
+        "length_m": {
+          "non_null": 5000,
+          "null": 0,
+          "distinct": 5000,
+          "top_values": [
+            {
+              "value": "55.3389907964375",
+              "count": 1
+            },
+            {
+              "value": "103.43328884194085",
+              "count": 1
+            },
+            {
+              "value": "110.18616745509632",
+              "count": 1
+            },
+            {
+              "value": "574.7958283243879",
+              "count": 1
+            },
+            {
+              "value": "233.00731493974877",
+              "count": 1
+            },
+            {
+              "value": "20.016864763875816",
+              "count": 1
+            },
+            {
+              "value": "452.680950925772",
+              "count": 1
+            },
+            {
+              "value": "853.799742971508",
+              "count": 1
+            },
+            {
+              "value": "603.1763603830699",
+              "count": 1
+            },
+            {
+              "value": "603.3503989847782",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "non_null": 5000,
+            "null_or_non_numeric": 0,
+            "zeros": 0,
+            "negative": 0,
+            "min": 1.1586807399717562,
+            "p25": 44.447857005365705,
+            "median": 107.88181196963083,
+            "p75": 294.0312939786753,
+            "max": 25747.294859321384,
+            "mean": 398.22239153464824
+          }
+        },
+        "osm_way_id": {
+          "non_null": 5000,
+          "null": 0,
+          "distinct": 1589,
+          "top_values": [
+            {
+              "value": "680261839.0",
+              "count": 79
+            },
+            {
+              "value": "684657239.0",
+              "count": 74
+            },
+            {
+              "value": "682693183.0",
+              "count": 67
+            },
+            {
+              "value": "149723157.0",
+              "count": 53
+            },
+            {
+              "value": "675468233.0",
+              "count": 49
+            },
+            {
+              "value": "682694705.0",
+              "count": 46
+            },
+            {
+              "value": "37791198.0",
+              "count": 44
+            },
+            {
+              "value": "146630799.0",
+              "count": 44
+            },
+            {
+              "value": "680541720.0",
+              "count": 44
+            },
+            {
+              "value": "143406899.0",
+              "count": 41
+            }
+          ],
+          "numeric": {
+            "non_null": 5000,
+            "null_or_non_numeric": 0,
+            "zeros": 0,
+            "negative": 0,
+            "min": 5009058.0,
+            "p25": 143408467.0,
+            "median": 676244851.0,
+            "p75": 682694705.0,
+            "max": 1359854487.0,
+            "mean": 484711160.3734
+          }
+        },
+        "tag_highway": {
+          "non_null": 5000,
+          "null": 0,
+          "distinct": 8,
+          "top_values": [
+            {
+              "value": "secondary",
+              "count": 1101
+            },
+            {
+              "value": "primary",
+              "count": 1042
+            },
+            {
+              "value": "trunk",
+              "count": 794
+            },
+            {
+              "value": "residential",
+              "count": 595
+            },
+            {
+              "value": "track",
+              "count": 510
+            },
+            {
+              "value": "service",
+              "count": 399
+            },
+            {
+              "value": "tertiary",
+              "count": 381
+            },
+            {
+              "value": "unclassified",
+              "count": 178
+            }
+          ]
+        },
+        "tag_surface": {
+          "non_null": 3194,
+          "null": 1806,
+          "distinct": 8,
+          "top_values": [
+            {
+              "value": "asphalt",
+              "count": 1394
+            },
+            {
+              "value": "paved",
+              "count": 892
+            },
+            {
+              "value": "unpaved",
+              "count": 492
+            },
+            {
+              "value": "ground",
+              "count": 354
+            },
+            {
+              "value": "dirt",
+              "count": 41
+            },
+            {
+              "value": "sand",
+              "count": 17
+            },
+            {
+              "value": "pebblestone",
+              "count": 2
+            },
+            {
+              "value": "concrete",
+              "count": 2
+            }
+          ]
+        },
+        "tag_bridge": {
+          "non_null": 173,
+          "null": 4827,
+          "distinct": 1,
+          "top_values": [
+            {
+              "value": "yes",
+              "count": 173
+            }
+          ]
+        },
+        "tag_maxspeed": {
+          "non_null": 269,
+          "null": 4731,
+          "distinct": 8,
+          "top_values": [
+            {
+              "value": "90.0",
+              "count": 210
+            },
+            {
+              "value": "50.0",
+              "count": 17
+            },
+            {
+              "value": "80.0",
+              "count": 17
+            },
+            {
+              "value": "70.0",
+              "count": 13
+            },
+            {
+              "value": "55.0",
+              "count": 4
+            },
+            {
+              "value": "60.0",
+              "count": 3
+            },
+            {
+              "value": "100.0",
+              "count": 3
+            },
+            {
+              "value": "40.0",
+              "count": 2
+            }
+          ],
+          "numeric": {
+            "non_null": 269,
+            "null_or_non_numeric": 4731,
+            "zeros": 0,
+            "negative": 0,
+            "min": 40.0,
+            "p25": 90.0,
+            "median": 90.0,
+            "p75": 90.0,
+            "max": 100.0,
+            "mean": 84.75836431226766
+          }
+        },
+        "tag_lanes": {
+          "non_null": 1023,
+          "null": 3977,
+          "distinct": 4,
+          "top_values": [
+            {
+              "value": "2.0",
+              "count": 979
+            },
+            {
+              "value": "4.0",
+              "count": 30
+            },
+            {
+              "value": "1.0",
+              "count": 13
+            },
+            {
+              "value": "3.0",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "non_null": 1023,
+            "null_or_non_numeric": 3977,
+            "zeros": 0,
+            "negative": 0,
+            "min": 1.0,
+            "p25": 2.0,
+            "median": 2.0,
+            "p75": 2.0,
+            "max": 4.0,
+            "mean": 2.0469208211143695
+          }
+        },
+        "bridge": {
+          "non_null": 5000,
+          "null": 0,
+          "distinct": 2,
+          "top_values": [
+            {
+              "value": "False",
+              "count": 4827
+            },
+            {
+              "value": "True",
+              "count": 173
+            }
+          ],
+          "numeric": {
+            "non_null": 5000,
+            "null_or_non_numeric": 0,
+            "zeros": 4827,
+            "negative": 0,
+            "min": 0.0,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0,
+            "max": 1.0,
+            "mean": 0.0346
+          }
+        },
+        "paved": {
+          "non_null": 5000,
+          "null": 0,
+          "distinct": 2,
+          "top_values": [
+            {
+              "value": "False",
+              "count": 2526
+            },
+            {
+              "value": "True",
+              "count": 2474
+            }
+          ],
+          "numeric": {
+            "non_null": 5000,
+            "null_or_non_numeric": 0,
+            "zeros": 2526,
+            "negative": 0,
+            "min": 0.0,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 1.0,
+            "max": 1.0,
+            "mean": 0.4948
+          }
+        },
+        "material": {
+          "non_null": 5000,
+          "null": 0,
+          "distinct": 7,
+          "top_values": [
+            {
+              "value": "asphalt",
+              "count": 2472
+            },
+            {
+              "value": "gravel",
+              "count": 2112
+            },
+            {
+              "value": "ground",
+              "count": 354
+            },
+            {
+              "value": "dirt",
+              "count": 41
+            },
+            {
+              "value": "sand",
+              "count": 17
+            },
+            {
+              "value": "pebblestone",
+              "count": 2
+            },
+            {
+              "value": "concrete",
+              "count": 2
+            }
+          ]
+        },
+        "lanes": {
+          "non_null": 5000,
+          "null": 0,
+          "distinct": 4,
+          "top_values": [
+            {
+              "value": "1.0",
+              "count": 2951
+            },
+            {
+              "value": "2.0",
+              "count": 2018
+            },
+            {
+              "value": "4.0",
+              "count": 30
+            },
+            {
+              "value": "3.0",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "non_null": 5000,
+            "null_or_non_numeric": 0,
+            "zeros": 0,
+            "negative": 0,
+            "min": 1.0,
+            "p25": 1.0,
+            "median": 1.0,
+            "p75": 2.0,
+            "max": 4.0,
+            "mean": 1.422
+          }
+        },
+        "asset_type": {
+          "non_null": 5000,
+          "null": 0,
+          "distinct": 9,
+          "top_values": [
+            {
+              "value": "road_secondary",
+              "count": 1039
+            },
+            {
+              "value": "road_primary",
+              "count": 974
+            },
+            {
+              "value": "road_unpaved",
+              "count": 809
+            },
+            {
+              "value": "road_trunk",
+              "count": 751
+            },
+            {
+              "value": "road_residential",
+              "count": 595
+            },
+            {
+              "value": "road_tertiary",
+              "count": 381
+            },
+            {
+              "value": "road_unclassified",
+              "count": 178
+            },
+            {
+              "value": "road_bridge",
+              "count": 173
+            },
+            {
+              "value": "road_paved",
+              "count": 100
+            }
+          ]
+        },
+        "source": {
+          "non_null": 5000,
+          "null": 0,
+          "distinct": 2,
+          "top_values": [
+            {
+              "value": "['Open Street Maps. Open Street Maps. https://download.geofabrik.de/ (2021).', 'Modelled']",
+              "count": 4707
+            },
+            {
+              "value": "['AfDB. Cross-border Road Corridors: The Quest to Integrate Africa.(2019)', 'Expanding Market Access in Africa and Nurturing Continental Integration. (2023).', 'Tripartite Transport and Transit Facilitation Programme (TTTFP). https://tttfp.org/corridors/all-corridors/ (2019).', 'Open Street Maps. Open Street Maps. https://download.geofabrik.de/ (2021).', 'Modelled']",
+              "count": 293
+            }
+          ]
+        },
+        "geometry": {
+          "dtype": "geometry",
+          "geometry_types": {
+            "LineString": 5000
+          }
+        }
+      },
+      "null_geometry": 0,
+      "geometry_types": {
+        "LineString": 5000
+      },
+      "length_fields": [
+        "length_m"
+      ],
+      "speed_fields": [
+        "tag_maxspeed"
+      ],
+      "capacity_like_fields": [],
+      "cost_like_fields": []
+    }
+  }
+}

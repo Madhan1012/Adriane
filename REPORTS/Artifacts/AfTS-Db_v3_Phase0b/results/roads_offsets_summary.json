@@ -1,0 +1,123 @@
+{
+  "task": "0b-3",
+  "generated_utc": "2026-12-01T13:09:08+00:00",
+  "file": "africa_roads_network.gpkg",
+  "layer": "edges",
+  "full_feature_count_from_read_info": 2246823,
+  "sample_size_per_offset": 5000,
+  "offsets": [
+    {
+      "offset": 0,
+      "rows": 5000,
+      "first_from_id": "africa-latest_11_0",
+      "last_from_id": "africa-latest_13_665459"
+    },
+    {
+      "offset": 449364,
+      "rows": 5000,
+      "first_from_id": "africa-latest_21_602080",
+      "last_from_id": "africa-latest_21_643668"
+    },
+    {
+      "offset": 898729,
+      "rows": 5000,
+      "first_from_id": "africa-latest_29_160094",
+      "last_from_id": "africa-latest_29_183292"
+    },
+    {
+      "offset": 1348093,
+      "rows": 5000,
+      "first_from_id": "africa-latest_35_618091",
+      "last_from_id": "africa-latest_35_226624"
+    },
+    {
+      "offset": 1797458,
+      "rows": 5000,
+      "first_from_id": "africa-latest_44_1910506",
+      "last_from_id": "africa-latest_44_149690"
+    }
+  ],
+  "method": "pyogrio.read_dataframe with skip_features and max_features; no full load",
+  "all_columns": [
+    "id",
+    "from_id",
+    "to_id",
+    "from_iso3",
+    "to_iso3",
+    "component",
+    "border_road",
+    "corridor_name",
+    "length_m",
+    "osm_way_id",
+    "tag_highway",
+    "tag_surface",
+    "tag_bridge",
+    "tag_maxspeed",
+    "tag_lanes",
+    "bridge",
+    "paved",
+    "material",
+    "lanes",
+    "asset_type",
+    "source"
+  ],
+  "null_columns": [
+    "tag_maxspeed",
+    "tag_lanes",
+    "lanes",
+    "tag_surface",
+    "material",
+    "length_m"
+  ],
+  "class_or_type_columns": [
+    "tag_highway",
+    "asset_type"
+  ],
+  "pooled_rows": 25000,
+  "pooled_null_pct": {
+    "tag_maxspeed": 91.444,
+    "tag_lanes": 81.292,
+    "lanes": 0.0,
+    "tag_surface": 27.800000000000004,
+    "material": 0.0,
+    "length_m": 0.0
+  },
+  "pooled_class_counts": {
+    "tag_highway": {
+      "secondary": 8737,
+      "trunk": 7453,
+      "primary": 5059,
+      "tertiary": 1112,
+      "residential": 890,
+      "track": 629,
+      "unclassified": 627,
+      "service": 463,
+      "motorway": 29,
+      "construction": 1
+    },
+    "asset_type": {
+      "road_secondary": 8375,
+      "road_trunk": 7243,
+      "road_primary": 4880,
+      "road_tertiary": 1096,
+      "road_unpaved": 986,
+      "road_residential": 890,
+      "road_bridge": 783,
+      "road_unclassified": 619,
+      "road_paved": 105,
+      "road_motorway": 23
+    }
+  },
+  "comparison_to_phase0_first_5000": {
+    "first_offset_matches_phase0_first_5000_rows": true,
+    "tag_highway_values_in_pooled_offsets_not_in_phase0_first_5000": [
+      "construction",
+      "motorway"
+    ],
+    "tag_highway_values_in_phase0_first_5000_not_in_pooled_offsets": [],
+    "tag_maxspeed_null_pct_first_offset": 94.62,
+    "tag_maxspeed_null_pct_pooled_offsets": 91.444,
+    "tag_maxspeed_null_pct_phase0_first_5000": 94.62,
+    "first_5000_result_changed": true
+  }
+}

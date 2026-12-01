@@ -1,0 +1,104 @@
+{
+  "task": "0b-5",
+  "generated_utc": "2026-12-01T13:09:11+00:00",
+  "metadata_lookup": "METADATA.xlsx sheets edges and nodes; exact cell-value match, with length_km mapped to the documented length(/distance)_m (/km) row",
+  "files": {
+    "africa_corridors_costs.csv": {
+      "rows": 41,
+      "columns": [
+        "Unnamed: 0",
+        "corridor_name",
+        "length_km",
+        "min_capital_cost_USD_2025",
+        "max_capital_cost_USD_2025",
+        "median_capital_cost_USD_2025",
+        "min_OM_cost_USD_2025",
+        "max_OM_cost_USD_2025",
+        "median_OM_cost_USD_2025",
+        "investment_min_USD_2025",
+        "investment_max_USD_2025",
+        "investment_median_USD_2025"
+      ],
+      "row_representation": "one row per corridor_name",
+      "row_key": "corridor_name",
+      "non_null_rows_for_key": 41,
+      "distinct_keys": 41,
+      "join": {
+        "cost_csv_key": "corridor_name",
+        "geo_package": "africa_roads_network.gpkg",
+        "geo_package_layer": "edges",
+        "geo_package_key": "corridor_name",
+        "cost_rows": 41,
+        "cost_non_null_key_rows": 41,
+        "cost_distinct_keys": 41,
+        "geo_package_distinct_key_values": 131,
+        "raw_exact_matches": 38,
+        "raw_exact_join_success_pct": 92.6829268292683,
+        "trimmed_exact_matches": 39,
+        "trimmed_exact_join_success_pct": 95.1219512195122,
+        "trimmed_token_matches_for_slash_separated_road_corridors": 41,
+        "trimmed_token_join_success_pct": 100.0,
+        "join_success_rate_used": "trimmed_exact_join_success_pct"
+      },
+      "cost_basis": {
+        "result": "per cost-CSV row (corridor or railway line), not per km and not per GeoPackage edge",
+        "evidence": "cost value columns are named USD_2025, length_km is separate, and no per-km cost column exists",
+        "median_capital_cost_div_length_km": {
+          "count": 41,
+          "min": 719842.5216477913,
+          "median": 1093837.5729271923,
+          "max": 1270815.1924259998
+        }
+      }
+    },
+    "africa_rails_costs.csv": {
+      "rows": 1010,
+      "columns": [
+        "Unnamed: 0",
+        "line",
+        "status",
+        "length_km",
+        "min_capital_cost_USD_2025",
+        "max_capital_cost_USD_2025",
+        "median_capital_cost_USD_2025",
+        "min_OM_cost_USD_2025",
+        "max_OM_cost_USD_2025",
+        "median_OM_cost_USD_2025",
+        "investment_min_USD_2025",
+        "investment_max_USD_2025",
+        "investment_median_USD_2025"
+      ],
+      "row_representation": "one row per railway line",
+      "row_key": "line",
+      "non_null_rows_for_key": 1009,
+      "distinct_keys": 987,
+      "join": {
+        "cost_csv_key": "line",
+        "geo_package": "africa_railways_network.gpkg",
+        "geo_package_layer": "edges",
+        "geo_package_key": "line",
+        "cost_rows": 1010,
+        "cost_non_null_key_rows": 1009,
+        "cost_distinct_keys": 987,
+        "geo_package_distinct_key_values": 987,
+        "raw_exact_matches": 1009,
+        "raw_exact_join_success_pct": 99.9009900990099,
+        "trimmed_exact_matches": 1009,
+        "trimmed_exact_join_success_pct": 99.9009900990099,
+        "trimmed_token_matches_for_slash_separated_road_corridors": 987,
+        "trimmed_token_join_success_pct": 97.72277227722772,
+        "join_success_rate_used": "trimmed_exact_join_success_pct"
+      },
+      "cost_basis": {
+        "result": "per cost-CSV row (corridor or railway line), not per km and not per GeoPackage edge",
+        "evidence": "cost value columns are named USD_2025, length_km is separate, and no per-km cost column exists",
+        "median_capital_cost_div_length_km": {
+          "count": 1010,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 5137500.000000001
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,82 @@
+file,layer,scope,column,dtype,non_null,null,distinct,numeric_summary,capacity_like,cost_like,speed_like,length_like
+africa_airport_network.gpkg,edges,full_layer,id,str,1034,0,1034,,FALSE,FALSE,FALSE,FALSE
+africa_airport_network.gpkg,edges,full_layer,from_id,str,1034,0,130,,FALSE,FALSE,FALSE,FALSE
+africa_airport_network.gpkg,edges,full_layer,to_id,str,1034,0,134,,FALSE,FALSE,FALSE,FALSE
+africa_airport_network.gpkg,edges,full_layer,name_1,str,1034,0,130,,FALSE,FALSE,FALSE,FALSE
+africa_airport_network.gpkg,edges,full_layer,name_2,str,1034,0,134,,FALSE,FALSE,FALSE,FALSE
+africa_airport_network.gpkg,edges,full_layer,Orig,str,1034,0,130,,FALSE,FALSE,FALSE,FALSE
+africa_airport_network.gpkg,edges,full_layer,Dest,str,1034,0,134,,FALSE,FALSE,FALSE,FALSE
+africa_airport_network.gpkg,edges,full_layer,from_iso3,str,1034,0,57,,FALSE,FALSE,FALSE,FALSE
+africa_airport_network.gpkg,edges,full_layer,to_iso3,str,1034,0,57,,FALSE,FALSE,FALSE,FALSE
+africa_airport_network.gpkg,edges,full_layer,TotalSeats,float64,1034,0,757,"{""non_null"": 1034, ""null_or_non_numeric"": 0, ""zeros"": 0, ""negative"": 0, ""min"": 47.663000000000004, ""p25"": 6208.10575, ""median"": 15967.105, ""p75"": 41250.159999999996, ""max"": 367369.07200000004, ""mean"": 35739.443057059965}",TRUE,FALSE,FALSE,FALSE
+africa_airport_network.gpkg,edges,full_layer,source,str,1034,0,1,,FALSE,FALSE,FALSE,FALSE
+africa_iww_network.gpkg,edges,full_layer,id,str,1463,0,1463,,FALSE,FALSE,FALSE,FALSE
+africa_iww_network.gpkg,edges,full_layer,from_id,str,1463,0,1419,,FALSE,FALSE,FALSE,FALSE
+africa_iww_network.gpkg,edges,full_layer,to_id,str,1463,0,1324,,FALSE,FALSE,FALSE,FALSE
+africa_iww_network.gpkg,edges,full_layer,from_infra,str,1463,0,5,,FALSE,FALSE,FALSE,FALSE
+africa_iww_network.gpkg,edges,full_layer,to_infra,str,1463,0,4,,FALSE,FALSE,FALSE,FALSE
+africa_iww_network.gpkg,edges,full_layer,from_iso_a3,str,1463,0,12,,FALSE,FALSE,FALSE,FALSE
+africa_iww_network.gpkg,edges,full_layer,to_iso_a3,str,1463,0,13,,FALSE,FALSE,FALSE,FALSE
+africa_iww_network.gpkg,edges,full_layer,component,float64,1463,0,6,"{""non_null"": 1463, ""null_or_non_numeric"": 0, ""zeros"": 869, ""negative"": 0, ""min"": 0.0, ""p25"": 0.0, ""median"": 0.0, ""p75"": 4.0, ""max"": 5.0, ""mean"": 1.6192754613807245}",FALSE,FALSE,FALSE,FALSE
+africa_iww_network.gpkg,edges,full_layer,length_m,float64,1463,0,1463,"{""non_null"": 1463, ""null_or_non_numeric"": 0, ""zeros"": 0, ""negative"": 0, ""min"": 2.916540976124655e-05, ""p25"": 1127.0057022487804, ""median"": 3832.754217009689, ""p75"": 10860.774791705444, ""max"": 378800.7109724733, ""mean"": 11905.542107126372}",FALSE,FALSE,FALSE,TRUE
+africa_iww_network.gpkg,edges,full_layer,from_waterbody,str,179,1284,11,,FALSE,FALSE,FALSE,FALSE
+africa_iww_network.gpkg,edges,full_layer,to_waterbody,str,89,1374,5,,FALSE,FALSE,FALSE,FALSE
+africa_iww_network.gpkg,edges,full_layer,source,str,1463,0,3,,FALSE,FALSE,FALSE,FALSE
+africa_maritime_network.gpkg,edges,full_layer,id,str,754,0,754,,FALSE,FALSE,FALSE,FALSE
+africa_maritime_network.gpkg,edges,full_layer,from_id,str,754,0,320,,FALSE,FALSE,FALSE,FALSE
+africa_maritime_network.gpkg,edges,full_layer,to_id,str,754,0,320,,FALSE,FALSE,FALSE,FALSE
+africa_maritime_network.gpkg,edges,full_layer,from_infra,str,754,0,2,,FALSE,FALSE,FALSE,FALSE
+africa_maritime_network.gpkg,edges,full_layer,to_infra,str,754,0,2,,FALSE,FALSE,FALSE,FALSE
+africa_maritime_network.gpkg,edges,full_layer,distance_km,float64,754,0,378,"{""non_null"": 754, ""null_or_non_numeric"": 0, ""zeros"": 0, ""negative"": 0, ""min"": 0.018297501700560152, ""p25"": 80.75663702330748, ""median"": 182.71017803650346, ""p75"": 395.6546162943811, ""max"": 4824.926418613544, ""mean"": 300.21825004828537}",FALSE,FALSE,FALSE,TRUE
+africa_maritime_network.gpkg,edges,full_layer,source,str,754,0,1,,FALSE,FALSE,FALSE,FALSE
+africa_multimodal.gpkg,edges,full_layer,id,str,8658,0,8658,,FALSE,FALSE,FALSE,FALSE
+africa_multimodal.gpkg,edges,full_layer,from_id,str,8658,0,8435,,FALSE,FALSE,FALSE,FALSE
+africa_multimodal.gpkg,edges,full_layer,to_id,str,8658,0,8435,,FALSE,FALSE,FALSE,FALSE
+africa_multimodal.gpkg,edges,full_layer,from_infra,str,8658,0,5,,FALSE,FALSE,FALSE,FALSE
+africa_multimodal.gpkg,edges,full_layer,to_infra,str,8658,0,5,,FALSE,FALSE,FALSE,FALSE
+africa_multimodal.gpkg,edges,full_layer,from_iso3,str,8658,0,58,,FALSE,FALSE,FALSE,FALSE
+africa_multimodal.gpkg,edges,full_layer,to_iso3,str,8658,0,58,,FALSE,FALSE,FALSE,FALSE
+africa_multimodal.gpkg,edges,full_layer,link_type,str,8658,0,7,,FALSE,FALSE,FALSE,FALSE
+africa_multimodal.gpkg,edges,full_layer,usage_type,str,8658,0,3,,FALSE,FALSE,FALSE,FALSE
+africa_multimodal.gpkg,edges,full_layer,length_m,float64,8658,0,4328,"{""non_null"": 8658, ""null_or_non_numeric"": 0, ""zeros"": 0, ""negative"": 0, ""min"": 5.5306467787454386e-09, ""p25"": 47.714396340955254, ""median"": 77.83394446477476, ""p75"": 148.62825959857796, ""max"": 2991.304100688785, ""mean"": 168.49208749369794}",FALSE,FALSE,FALSE,TRUE
+africa_multimodal.gpkg,edges,full_layer,source,str,8658,0,1,,FALSE,FALSE,FALSE,FALSE
+africa_railways_network.gpkg,edges,full_layer,id,str,51452,0,51452,,FALSE,FALSE,FALSE,FALSE
+africa_railways_network.gpkg,edges,full_layer,from_id,str,51452,0,50119,,FALSE,FALSE,FALSE,FALSE
+africa_railways_network.gpkg,edges,full_layer,to_id,str,51452,0,50211,,FALSE,FALSE,FALSE,FALSE
+africa_railways_network.gpkg,edges,full_layer,infra,str,50446,1006,4,,FALSE,FALSE,FALSE,FALSE
+africa_railways_network.gpkg,edges,full_layer,gauge,str,51451,1,8,,FALSE,FALSE,FALSE,FALSE
+africa_railways_network.gpkg,edges,full_layer,line,str,51452,0,987,,FALSE,FALSE,FALSE,FALSE
+africa_railways_network.gpkg,edges,full_layer,status,str,51452,0,10,,FALSE,FALSE,FALSE,FALSE
+africa_railways_network.gpkg,edges,full_layer,mode,str,51452,0,4,,FALSE,FALSE,FALSE,FALSE
+africa_railways_network.gpkg,edges,full_layer,structure,str,6192,45260,4,,FALSE,FALSE,FALSE,FALSE
+africa_railways_network.gpkg,edges,full_layer,speed_freight,float64,1156,50296,3,"{""non_null"": 1156, ""null_or_non_numeric"": 50296, ""zeros"": 0, ""negative"": 0, ""min"": 30.0, ""p25"": 30.0, ""median"": 30.0, ""p75"": 80.0, ""max"": 120.0, ""mean"": 47.015570934256054}",FALSE,FALSE,TRUE,FALSE
+africa_railways_network.gpkg,edges,full_layer,speed_passenger,float64,421,51031,3,"{""non_null"": 421, ""null_or_non_numeric"": 51031, ""zeros"": 0, ""negative"": 0, ""min"": 120.0, ""p25"": 120.0, ""median"": 120.0, ""p75"": 120.0, ""max"": 320.0, ""mean"": 144.51306413301663}",FALSE,FALSE,TRUE,FALSE
+africa_railways_network.gpkg,edges,full_layer,electrified,str,50450,1002,3,,FALSE,FALSE,FALSE,FALSE
+africa_railways_network.gpkg,edges,full_layer,length_m,float64,51452,0,51422,"{""non_null"": 51452, ""null_or_non_numeric"": 0, ""zeros"": 11, ""negative"": 0, ""min"": 0.0, ""p25"": 110.81003838713157, ""median"": 501.6284991483209, ""p75"": 1692.126569439819, ""max"": 1171415.2178591653, ""mean"": 1931.223658422218}",FALSE,FALSE,FALSE,TRUE
+africa_railways_network.gpkg,edges,full_layer,component,float64,51452,0,64,"{""non_null"": 51452, ""null_or_non_numeric"": 0, ""zeros"": 5077, ""negative"": 0, ""min"": 0.0, ""p25"": 3.0, ""median"": 3.0, ""p75"": 6.0, ""max"": 63.0, ""mean"": 7.471215890538755}",FALSE,FALSE,FALSE,FALSE
+africa_railways_network.gpkg,edges,full_layer,country,str,51452,0,43,,FALSE,FALSE,FALSE,FALSE
+africa_railways_network.gpkg,edges,full_layer,from_iso3,str,51448,4,41,,FALSE,FALSE,FALSE,FALSE
+africa_railways_network.gpkg,edges,full_layer,to_iso3,str,51449,3,41,,FALSE,FALSE,FALSE,FALSE
+africa_railways_network.gpkg,edges,full_layer,comment,str,46632,4820,302,,FALSE,FALSE,FALSE,FALSE
+africa_railways_network.gpkg,edges,full_layer,source,str,51452,0,2,,FALSE,FALSE,FALSE,FALSE
+africa_roads_network.gpkg,edges,sample_first_5000,id,str,5000,0,5000,,FALSE,FALSE,FALSE,FALSE
+africa_roads_network.gpkg,edges,sample_first_5000,from_id,str,5000,0,4359,,FALSE,FALSE,FALSE,FALSE
+africa_roads_network.gpkg,edges,sample_first_5000,to_id,str,5000,0,4430,,FALSE,FALSE,FALSE,FALSE
+africa_roads_network.gpkg,edges,sample_first_5000,from_iso3,str,5000,0,10,,FALSE,FALSE,FALSE,FALSE
+africa_roads_network.gpkg,edges,sample_first_5000,to_iso3,str,5000,0,10,,FALSE,FALSE,FALSE,FALSE
+africa_roads_network.gpkg,edges,sample_first_5000,component,float64,5000,0,4,"{""non_null"": 5000, ""null_or_non_numeric"": 0, ""zeros"": 3011, ""negative"": 0, ""min"": 0.0, ""p25"": 0.0, ""median"": 0.0, ""p75"": 26.0, ""max"": 31.0, ""mean"": 10.505}",FALSE,FALSE,FALSE,FALSE
+africa_roads_network.gpkg,edges,sample_first_5000,border_road,int64,5000,0,2,"{""non_null"": 5000, ""null_or_non_numeric"": 0, ""zeros"": 4997, ""negative"": 0, ""min"": 0.0, ""p25"": 0.0, ""median"": 0.0, ""p75"": 0.0, ""max"": 1.0, ""mean"": 0.0006}",FALSE,FALSE,FALSE,FALSE
+africa_roads_network.gpkg,edges,sample_first_5000,corridor_name,str,293,4707,5,,FALSE,FALSE,FALSE,FALSE
+africa_roads_network.gpkg,edges,sample_first_5000,length_m,float64,5000,0,5000,"{""non_null"": 5000, ""null_or_non_numeric"": 0, ""zeros"": 0, ""negative"": 0, ""min"": 1.1586807399717562, ""p25"": 44.447857005365705, ""median"": 107.88181196963083, ""p75"": 294.0312939786753, ""max"": 25747.294859321384, ""mean"": 398.22239153464824}",FALSE,FALSE,FALSE,TRUE
+africa_roads_network.gpkg,edges,sample_first_5000,osm_way_id,float64,5000,0,1589,"{""non_null"": 5000, ""null_or_non_numeric"": 0, ""zeros"": 0, ""negative"": 0, ""min"": 5009058.0, ""p25"": 143408467.0, ""median"": 676244851.0, ""p75"": 682694705.0, ""max"": 1359854487.0, ""mean"": 484711160.3734}",FALSE,FALSE,FALSE,FALSE
+africa_roads_network.gpkg,edges,sample_first_5000,tag_highway,str,5000,0,8,,FALSE,FALSE,FALSE,FALSE
+africa_roads_network.gpkg,edges,sample_first_5000,tag_surface,str,3194,1806,8,,FALSE,FALSE,FALSE,FALSE
+africa_roads_network.gpkg,edges,sample_first_5000,tag_bridge,str,173,4827,1,,FALSE,FALSE,FALSE,FALSE
+africa_roads_network.gpkg,edges,sample_first_5000,tag_maxspeed,float64,269,4731,8,"{""non_null"": 269, ""null_or_non_numeric"": 4731, ""zeros"": 0, ""negative"": 0, ""min"": 40.0, ""p25"": 90.0, ""median"": 90.0, ""p75"": 90.0, ""max"": 100.0, ""mean"": 84.75836431226766}",FALSE,FALSE,TRUE,FALSE
+africa_roads_network.gpkg,edges,sample_first_5000,tag_lanes,float64,1023,3977,4,"{""non_null"": 1023, ""null_or_non_numeric"": 3977, ""zeros"": 0, ""negative"": 0, ""min"": 1.0, ""p25"": 2.0, ""median"": 2.0, ""p75"": 2.0, ""max"": 4.0, ""mean"": 2.0469208211143695}",FALSE,FALSE,FALSE,FALSE
+africa_roads_network.gpkg,edges,sample_first_5000,bridge,bool,5000,0,2,"{""non_null"": 5000, ""null_or_non_numeric"": 0, ""zeros"": 4827, ""negative"": 0, ""min"": 0.0, ""p25"": 0.0, ""median"": 0.0, ""p75"": 0.0, ""max"": 1.0, ""mean"": 0.0346}",FALSE,FALSE,FALSE,FALSE
+africa_roads_network.gpkg,edges,sample_first_5000,paved,bool,5000,0,2,"{""non_null"": 5000, ""null_or_non_numeric"": 0, ""zeros"": 2526, ""negative"": 0, ""min"": 0.0, ""p25"": 0.0, ""median"": 0.0, ""p75"": 1.0, ""max"": 1.0, ""mean"": 0.4948}",FALSE,FALSE,FALSE,FALSE
+africa_roads_network.gpkg,edges,sample_first_5000,material,str,5000,0,7,,FALSE,FALSE,FALSE,FALSE
+africa_roads_network.gpkg,edges,sample_first_5000,lanes,float64,5000,0,4,"{""non_null"": 5000, ""null_or_non_numeric"": 0, ""zeros"": 0, ""negative"": 0, ""min"": 1.0, ""p25"": 1.0, ""median"": 1.0, ""p75"": 2.0, ""max"": 4.0, ""mean"": 1.422}",FALSE,FALSE,FALSE,FALSE
+africa_roads_network.gpkg,edges,sample_first_5000,asset_type,str,5000,0,9,,FALSE,FALSE,FALSE,FALSE
+africa_roads_network.gpkg,edges,sample_first_5000,source,str,5000,0,2,,FALSE,FALSE,FALSE,FALSE

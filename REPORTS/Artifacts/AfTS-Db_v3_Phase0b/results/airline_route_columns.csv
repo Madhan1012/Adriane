@@ -1,0 +1,12 @@
+file_layer,column,null_pct,non_null,distinct
+africa_airport_network.gpkg::edges,id,0.0,1034,1034
+africa_airport_network.gpkg::edges,from_id,0.0,1034,130
+africa_airport_network.gpkg::edges,to_id,0.0,1034,134
+africa_airport_network.gpkg::edges,name_1,0.0,1034,130
+africa_airport_network.gpkg::edges,name_2,0.0,1034,134
+africa_airport_network.gpkg::edges,Orig,0.0,1034,130
+africa_airport_network.gpkg::edges,Dest,0.0,1034,134
+africa_airport_network.gpkg::edges,from_iso3,0.0,1034,57
+africa_airport_network.gpkg::edges,to_iso3,0.0,1034,57
+africa_airport_network.gpkg::edges,TotalSeats,0.0,1034,757
+africa_airport_network.gpkg::edges,source,0.0,1034,1

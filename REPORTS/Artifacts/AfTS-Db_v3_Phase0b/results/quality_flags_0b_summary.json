@@ -1,0 +1,7 @@
+{
+  "task": "0b-7",
+  "generated_utc": "2026-12-01T13:09:12+00:00",
+  "source": "/home/madhan/Projects/Ariadne/REPORTS/Artifacts/AfTS-Db_v3_Phase0/results/quality_flags.csv",
+  "verbatim_copy": "/home/madhan/Projects/Ariadne/REPORTS/Artifacts/AfTS-Db_v3_Phase0b/results/quality_flags_phase0_verbatim.csv",
+  "flag_count": 17
+}

@@ -1,0 +1,7 @@
+mode,file_layer,edges,null_from_id,null_to_id
+airport,africa_airport_network.gpkg::edges,1034,0,0
+maritime,africa_maritime_network.gpkg::edges,754,0,0
+inland_waterway,africa_iww_network.gpkg::edges,1463,0,0
+rail,africa_railways_network.gpkg::edges,51452,0,0
+road,africa_roads_network.gpkg::edges,2246823,0,0
+multimodal,africa_multimodal.gpkg::edges,8658,0,0

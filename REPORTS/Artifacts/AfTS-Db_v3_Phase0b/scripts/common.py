@@ -1,0 +1,145 @@
+"""Shared read-only helpers for AfTS-Db v3 Phase 0b checks."""
+
+from __future__ import annotations
+
+import csv
+import json
+import platform
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Iterable
+
+import pandas as pd
+import pyogrio
+
+
+def find_project_root(start: Path) -> Path:
+    for candidate in [start, *start.parents]:
+        if (candidate / "data" / "raw" / "afts-db").is_dir():
+            return candidate
+    raise RuntimeError("Could not locate project root containing data/raw/afts-db")
+
+
+ROOT = find_project_root(Path(__file__).resolve().parent)
+DATA_DIR = ROOT / "data" / "raw" / "afts-db"
+ARTIFACT_DIR = ROOT / "REPORTS" / "Artifacts" / "AfTS-Db_v3_Phase0b"
+RESULTS = ARTIFACT_DIR / "results"
+PHASE0_RESULTS = ROOT / "REPORTS" / "Artifacts" / "AfTS-Db_v3_Phase0" / "results"
+SEED = 20261201
+
+
+def utc_now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def ensure_results() -> None:
+    RESULTS.mkdir(parents=True, exist_ok=True)
+
+
+def jsonable(value: Any) -> Any:
+    if value is None or isinstance(value, (str, int, float, bool)):
+        return value
+    if isinstance(value, dict):
+        return {str(k): jsonable(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple, set)):
+        return [jsonable(v) for v in value]
+    if isinstance(value, Path):
+        return str(value)
+    return str(value)
+
+
+def write_json(name: str, obj: Any) -> Path:
+    ensure_results()
+    path = RESULTS / name
+    path.write_text(json.dumps(jsonable(obj), indent=2, ensure_ascii=False), encoding="utf-8")
+    return path
+
+
+def flatten(value: Any) -> Any:
+    if value is None:
+        return ""
+    if isinstance(value, bool):
+        return "TRUE" if value else "FALSE"
+    if isinstance(value, (list, tuple, set)):
+        return "; ".join(str(v) for v in value)
+    if isinstance(value, dict):
+        return json.dumps(jsonable(value), ensure_ascii=False)
+    return value
+
+
+def write_csv(name: str, rows: Iterable[dict[str, Any]], fieldnames: list[str] | None = None) -> Path:
+    ensure_results()
+    rows = list(rows)
+    if fieldnames is None:
+        fieldnames = []
+        for row in rows:
+            for key in row:
+                if key not in fieldnames:
+                    fieldnames.append(key)
+    path = RESULTS / name
+    with path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fieldnames, extrasaction="ignore")
+        writer.writeheader()
+        for row in rows:
+            writer.writerow({k: flatten(v) for k, v in row.items()})
+    return path
+
+
+def read_columns(
+    file_name: str,
+    layer: str,
+    columns: list[str] | None = None,
+    skip_features: int | None = None,
+    max_features: int | None = None,
+) -> pd.DataFrame:
+    kwargs: dict[str, Any] = {
+        "layer": layer,
+        "read_geometry": False,
+    }
+    if columns is not None:
+        kwargs["columns"] = columns
+    if skip_features is not None:
+        kwargs["skip_features"] = skip_features
+    if max_features is not None:
+        kwargs["max_features"] = max_features
+    return pyogrio.read_dataframe(DATA_DIR / file_name, **kwargs)
+
+
+def layer_names(file_name: str) -> list[str]:
+    return [str(v) for v in pyogrio.list_layers(DATA_DIR / file_name)[:, 0].tolist()]
+
+
+def feature_count(file_name: str, layer: str) -> int:
+    info = pyogrio.read_info(DATA_DIR / file_name, layer=layer)
+    return int(info["features"])
+
+
+def null_pct(series: pd.Series) -> float:
+    return float(series.isna().mean() * 100) if len(series) else 100.0
+
+
+def value_counts(series: pd.Series, limit: int | None = None) -> list[dict[str, Any]]:
+    counts = series.fillna("UNKNOWN").value_counts(dropna=False)
+    if limit is not None:
+        counts = counts.head(limit)
+    return [{"value": str(k), "count": int(v)} for k, v in counts.items()]
+
+
+def environment_summary() -> dict[str, Any]:
+    import importlib.metadata
+    import sys
+
+    versions = {}
+    for name in ("pandas", "geopandas", "pyogrio", "shapely", "openpyxl", "networkx", "numpy", "scipy"):
+        try:
+            versions[name] = importlib.metadata.version(name)
+        except Exception as exc:
+            versions[name] = f"UNKNOWN ({type(exc).__name__})"
+    return {
+        "generated_utc": utc_now(),
+        "os_platform": platform.platform(),
+        "python_executable": sys.executable,
+        "python_version": sys.version.replace("\n", " "),
+        "packages": versions,
+        "seed": SEED,
+    }

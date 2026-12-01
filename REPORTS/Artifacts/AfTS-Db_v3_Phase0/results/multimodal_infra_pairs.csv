@@ -1,0 +1,15 @@
+from_infra,to_infra,edge_count,is_transfer
+IWW,rail,12,TRUE
+IWW,road,132,TRUE
+air,rail,6,TRUE
+air,road,234,TRUE
+rail,IWW,12,TRUE
+rail,air,6,TRUE
+rail,road,3715,TRUE
+rail,sea,55,TRUE
+road,IWW,132,TRUE
+road,air,234,TRUE
+road,rail,3715,TRUE
+road,sea,175,TRUE
+sea,rail,55,TRUE
+sea,road,175,TRUE

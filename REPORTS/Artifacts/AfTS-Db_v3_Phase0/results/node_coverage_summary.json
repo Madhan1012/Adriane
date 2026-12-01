@@ -1,0 +1,785 @@
+{
+  "generated_utc": "2026-12-01T12:45:35+00:00",
+  "layers": {
+    "airport::africa_airport_network.gpkg::nodes": {
+      "file": "africa_airport_network.gpkg",
+      "layer": "nodes",
+      "mode": "airport",
+      "scope": "full_layer",
+      "rows": 234,
+      "crs": "EPSG:4326",
+      "columns": [
+        "id",
+        "name",
+        "infra",
+        "country",
+        "iso3",
+        "iata_code",
+        "TotalSeats",
+        "source",
+        "geometry"
+      ],
+      "unique_ids": 234,
+      "duplicate_id_rows": 0,
+      "null_ids": 0,
+      "null_geometry": 0,
+      "total_bounds": [
+        -25.057193218386193,
+        -33.96925676724036,
+        57.67366925600673,
+        36.97605475856659
+      ],
+      "country_column": "iso3",
+      "country_summary": {
+        "non_null": 234,
+        "null": 0,
+        "distinct": 57,
+        "top_values": [
+          {
+            "value": "DZA",
+            "count": 18
+          },
+          {
+            "value": "MAR",
+            "count": 14
+          },
+          {
+            "value": "EGY",
+            "count": 13
+          },
+          {
+            "value": "MOZ",
+            "count": 12
+          },
+          {
+            "value": "COD",
+            "count": 9
+          },
+          {
+            "value": "TUN",
+            "count": 8
+          },
+          {
+            "value": "MDG",
+            "count": 8
+          },
+          {
+            "value": "LBY",
+            "count": 8
+          },
+          {
+            "value": "ZAF",
+            "count": 8
+          },
+          {
+            "value": "NGA",
+            "count": 7
+          }
+        ]
+      },
+      "id_summary": {
+        "non_null": 234,
+        "null": 0,
+        "distinct": 234,
+        "top_values": [
+          {
+            "value": "airportn_0",
+            "count": 1
+          },
+          {
+            "value": "airportn_1",
+            "count": 1
+          },
+          {
+            "value": "airportn_2",
+            "count": 1
+          },
+          {
+            "value": "airportn_3",
+            "count": 1
+          },
+          {
+            "value": "airportn_4",
+            "count": 1
+          }
+        ]
+      },
+      "infra_summary": {
+        "non_null": 234,
+        "null": 0,
+        "distinct": 1,
+        "top_values": [
+          {
+            "value": "airport",
+            "count": 234
+          }
+        ]
+      },
+      "name_non_null": 234
+    },
+    "airport_ourairports::africa_airport_ourairport.gpkg::nodes": {
+      "file": "africa_airport_ourairport.gpkg",
+      "layer": "nodes",
+      "mode": "airport_ourairports",
+      "scope": "full_layer",
+      "rows": 210,
+      "crs": "EPSG:4326",
+      "columns": [
+        "id",
+        "ident",
+        "type",
+        "name",
+        "latitude_deg",
+        "longitude_deg",
+        "elevation_ft",
+        "continent",
+        "iso_country",
+        "iso_region",
+        "municipality",
+        "scheduled_service",
+        "icao_code",
+        "iata_code",
+        "gps_code",
+        "local_code",
+        "home_link",
+        "wikipedia_link",
+        "keywords",
+        "geometry"
+      ],
+      "unique_ids": 210,
+      "duplicate_id_rows": 0,
+      "null_ids": 0,
+      "null_geometry": 0,
+      "total_bounds": [
+        -25.0553,
+        -33.96480179,
+        57.683601,
+        36.98
+      ],
+      "country_column": "iso_country",
+      "country_summary": {
+        "non_null": 210,
+        "null": 0,
+        "distinct": 58,
+        "top_values": [
+          {
+            "value": "DZ",
+            "count": 18
+          },
+          {
+            "value": "MZ",
+            "count": 12
+          },
+          {
+            "value": "MA",
+            "count": 12
+          },
+          {
+            "value": "EG",
+            "count": 10
+          },
+          {
+            "value": "TN",
+            "count": 8
+          },
+          {
+            "value": "MG",
+            "count": 8
+          },
+          {
+            "value": "NG",
+            "count": 7
+          },
+          {
+            "value": "ZA",
+            "count": 6
+          },
+          {
+            "value": "CM",
+            "count": 6
+          },
+          {
+            "value": "CD",
+            "count": 6
+          }
+        ]
+      },
+      "id_summary": {
+        "non_null": 210,
+        "null": 0,
+        "distinct": 210,
+        "top_values": [
+          {
+            "value": "27301",
+            "count": 1
+          },
+          {
+            "value": "27300",
+            "count": 1
+          },
+          {
+            "value": "2049",
+            "count": 1
+          },
+          {
+            "value": "2050",
+            "count": 1
+          },
+          {
+            "value": "2051",
+            "count": 1
+          }
+        ]
+      },
+      "name_non_null": 210
+    },
+    "inland_waterway::africa_iww_network.gpkg::nodes": {
+      "file": "africa_iww_network.gpkg",
+      "layer": "nodes",
+      "mode": "inland_waterway",
+      "scope": "full_layer",
+      "rows": 1445,
+      "crs": "EPSG:4326",
+      "columns": [
+        "id",
+        "name",
+        "country",
+        "iso3",
+        "infra",
+        "waterbody",
+        "component",
+        "source",
+        "geometry"
+      ],
+      "unique_ids": 1445,
+      "duplicate_id_rows": 0,
+      "null_ids": 0,
+      "null_geometry": 0,
+      "total_bounds": [
+        12.3715778441971,
+        -10.366107700015602,
+        34.745756000024,
+        31.5269704725917
+      ],
+      "country_column": "iso3",
+      "country_summary": {
+        "non_null": 1445,
+        "null": 0,
+        "distinct": 13,
+        "top_values": [
+          {
+            "value": "COD",
+            "count": 496
+          },
+          {
+            "value": "SSD",
+            "count": 293
+          },
+          {
+            "value": "EGY",
+            "count": 257
+          },
+          {
+            "value": "SDN",
+            "count": 138
+          },
+          {
+            "value": "UGA",
+            "count": 103
+          },
+          {
+            "value": "COG",
+            "count": 67
+          },
+          {
+            "value": "TZA",
+            "count": 33
+          },
+          {
+            "value": "KEN",
+            "count": 20
+          },
+          {
+            "value": "CAF",
+            "count": 16
+          },
+          {
+            "value": "AGO",
+            "count": 11
+          }
+        ]
+      },
+      "id_summary": {
+        "non_null": 1445,
+        "null": 0,
+        "distinct": 1445,
+        "top_values": [
+          {
+            "value": "iwwn_0",
+            "count": 1
+          },
+          {
+            "value": "iwwn_1",
+            "count": 1
+          },
+          {
+            "value": "iwwn_2",
+            "count": 1
+          },
+          {
+            "value": "iwwn_3",
+            "count": 1
+          },
+          {
+            "value": "iwwn_4",
+            "count": 1
+          }
+        ]
+      },
+      "infra_summary": {
+        "non_null": 1445,
+        "null": 0,
+        "distinct": 5,
+        "top_values": [
+          {
+            "value": "IWW route",
+            "count": 1313
+          },
+          {
+            "value": "IWW pier/dock",
+            "count": 60
+          },
+          {
+            "value": "IWW port",
+            "count": 58
+          },
+          {
+            "value": "IWW ferry terminal",
+            "count": 9
+          },
+          {
+            "value": "IWW yacht club",
+            "count": 5
+          }
+        ]
+      },
+      "name_non_null": 173
+    },
+    "maritime::africa_maritime_network.gpkg::nodes": {
+      "file": "africa_maritime_network.gpkg",
+      "layer": "nodes",
+      "mode": "maritime",
+      "scope": "full_layer",
+      "rows": 320,
+      "crs": "EPSG:3395",
+      "columns": [
+        "id",
+        "name",
+        "fullname",
+        "infra",
+        "country",
+        "iso3",
+        "vessel_count_total",
+        "vessel_count_container",
+        "vessel_count_drybulk",
+        "vessel_count_generalcargo",
+        "vessel_count_roro",
+        "vessel_count_tanker",
+        "industry_top1",
+        "industry_top2",
+        "industry_top3",
+        "share_country_maritime_import",
+        "share_country_maritime_export",
+        "call_container",
+        "call_drybulk",
+        "call_generalcargo",
+        "call_roro",
+        "call_tanker",
+        "capacity_container_tons",
+        "capacity_drybulk_tons",
+        "capacity_generalcargo_tons",
+        "capacity_roro_tons",
+        "capacity_tanker_tons",
+        "time_container_h",
+        "time_drybulk_h",
+        "time_generalcargo_h",
+        "time_roro_h",
+        "time_tanker_h",
+        "source",
+        "geometry"
+      ],
+      "unique_ids": 320,
+      "duplicate_id_rows": 0,
+      "null_ids": 0,
+      "null_geometry": 0,
+      "total_bounds": [
+        -2782438.779932003,
+        -4139375.3421175648,
+        7059888.139313872,
+        4483014.505401147
+      ],
+      "country_column": "iso3",
+      "country_summary": {
+        "non_null": 178,
+        "null": 142,
+        "distinct": 41,
+        "top_values": [
+          {
+            "value": "EGY",
+            "count": 17
+          },
+          {
+            "value": "NGA",
+            "count": 14
+          },
+          {
+            "value": "LBY",
+            "count": 12
+          },
+          {
+            "value": "MAR",
+            "count": 11
+          },
+          {
+            "value": "DZA",
+            "count": 10
+          },
+          {
+            "value": "ZAF",
+            "count": 9
+          },
+          {
+            "value": "TUN",
+            "count": 9
+          },
+          {
+            "value": "AGO",
+            "count": 7
+          },
+          {
+            "value": "MDG",
+            "count": 7
+          },
+          {
+            "value": "MOZ",
+            "count": 6
+          }
+        ]
+      },
+      "id_summary": {
+        "non_null": 320,
+        "null": 0,
+        "distinct": 320,
+        "top_values": [
+          {
+            "value": "port_1265",
+            "count": 1
+          },
+          {
+            "value": "port_23",
+            "count": 1
+          },
+          {
+            "value": "port_311",
+            "count": 1
+          },
+          {
+            "value": "port_220",
+            "count": 1
+          },
+          {
+            "value": "port_274",
+            "count": 1
+          }
+        ]
+      },
+      "infra_summary": {
+        "non_null": 320,
+        "null": 0,
+        "distinct": 2,
+        "top_values": [
+          {
+            "value": "port",
+            "count": 178
+          },
+          {
+            "value": "maritime",
+            "count": 142
+          }
+        ]
+      },
+      "name_non_null": 178
+    },
+    "rail::africa_railways_network.gpkg::nodes": {
+      "file": "africa_railways_network.gpkg",
+      "layer": "nodes",
+      "mode": "rail",
+      "scope": "full_layer",
+      "rows": 51348,
+      "crs": "EPSG:4326",
+      "columns": [
+        "id",
+        "name",
+        "infra",
+        "facility",
+        "component",
+        "country",
+        "iso3",
+        "comment",
+        "source",
+        "geometry"
+      ],
+      "unique_ids": 51348,
+      "duplicate_id_rows": 0,
+      "null_ids": 0,
+      "null_geometry": 0,
+      "total_bounds": [
+        -17.441618784788872,
+        -34.5265806,
+        43.1411633,
+        37.26882
+      ],
+      "country_column": "iso3",
+      "country_summary": {
+        "non_null": 51348,
+        "null": 0,
+        "distinct": 41,
+        "top_values": [
+          {
+            "value": "ZAF",
+            "count": 16446
+          },
+          {
+            "value": "EGY",
+            "count": 3999
+          },
+          {
+            "value": "TZA",
+            "count": 2841
+          },
+          {
+            "value": "DZA",
+            "count": 2700
+          },
+          {
+            "value": "TUN",
+            "count": 2384
+          },
+          {
+            "value": "NGA",
+            "count": 1877
+          },
+          {
+            "value": "KEN",
+            "count": 1734
+          },
+          {
+            "value": "COD",
+            "count": 1695
+          },
+          {
+            "value": "ZWE",
+            "count": 1524
+          },
+          {
+            "value": "MOZ",
+            "count": 1351
+          }
+        ]
+      },
+      "id_summary": {
+        "non_null": 51348,
+        "null": 0,
+        "distinct": 51348,
+        "top_values": [
+          {
+            "value": "railn_555012760",
+            "count": 1
+          },
+          {
+            "value": "railn_555015761",
+            "count": 1
+          },
+          {
+            "value": "railn_555009142",
+            "count": 1
+          },
+          {
+            "value": "railn_555029252",
+            "count": 1
+          },
+          {
+            "value": "railn_555015762",
+            "count": 1
+          }
+        ]
+      },
+      "infra_summary": {
+        "non_null": 31201,
+        "null": 20147,
+        "distinct": 27,
+        "top_values": [
+          {
+            "value": "level_crossing",
+            "count": 20470
+          },
+          {
+            "value": "station",
+            "count": 3631
+          },
+          {
+            "value": "switch",
+            "count": 2848
+          },
+          {
+            "value": "crossing",
+            "count": 1376
+          },
+          {
+            "value": "halt",
+            "count": 928
+          },
+          {
+            "value": "stop",
+            "count": 781
+          },
+          {
+            "value": "buffer_stop",
+            "count": 502
+          },
+          {
+            "value": "abandoned",
+            "count": 310
+          },
+          {
+            "value": "platform",
+            "count": 244
+          },
+          {
+            "value": "railway_crossing",
+            "count": 37
+          },
+          {
+            "value": "tram_level_crossing",
+            "count": 26
+          },
+          {
+            "value": "signal",
+            "count": 7
+          },
+          {
+            "value": "milestone",
+            "count": 7
+          },
+          {
+            "value": "subway_entrance",
+            "count": 5
+          },
+          {
+            "value": "tram_stop",
+            "count": 4
+          },
+          {
+            "value": "blockpost",
+            "count": 4
+          },
+          {
+            "value": "",
+            "count": 4
+          },
+          {
+            "value": "yard",
+            "count": 3
+          },
+          {
+            "value": "service_station",
+            "count": 3
+          },
+          {
+            "value": "construction",
+            "count": 2
+          }
+        ]
+      },
+      "name_non_null": 11873
+    },
+    "road_sample_first_5000::africa_roads_network.gpkg::nodes": {
+      "file": "africa_roads_network.gpkg",
+      "layer": "nodes",
+      "mode": "road_sample_first_5000",
+      "scope": "sample_first_5000",
+      "rows": 5000,
+      "crs": "EPSG:4326",
+      "columns": [
+        "id",
+        "iso3",
+        "component",
+        "source",
+        "geometry"
+      ],
+      "unique_ids": 5000,
+      "duplicate_id_rows": 0,
+      "null_ids": 0,
+      "null_geometry": 0,
+      "total_bounds": [
+        -16.8002717,
+        11.802209999999997,
+        -15.513932299999999,
+        13.333627499999993
+      ],
+      "country_column": "iso3",
+      "country_summary": {
+        "non_null": 5000,
+        "null": 0,
+        "distinct": 3,
+        "top_values": [
+          {
+            "value": "SEN",
+            "count": 2859
+          },
+          {
+            "value": "GMB",
+            "count": 1243
+          },
+          {
+            "value": "GNB",
+            "count": 898
+          }
+        ]
+      },
+      "id_summary": {
+        "non_null": 5000,
+        "null": 0,
+        "distinct": 5000,
+        "top_values": [
+          {
+            "value": "africa-latest_5_0",
+            "count": 1
+          },
+          {
+            "value": "africa-latest_5_1",
+            "count": 1
+          },
+          {
+            "value": "africa-latest_5_2",
+            "count": 1
+          },
+          {
+            "value": "africa-latest_5_3",
+            "count": 1
+          },
+          {
+            "value": "africa-latest_5_4",
+            "count": 1
+          }
+        ]
+      }
+    },
+    "multimodal_endpoints": {
+      "endpoint_records": 17316,
+      "unique_endpoint_ids": 8435,
+      "iso3_missing_count": 0,
+      "distinct_iso3": 58
+    }
+  }
+}

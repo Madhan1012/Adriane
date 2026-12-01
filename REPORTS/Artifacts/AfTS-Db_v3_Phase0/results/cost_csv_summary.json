@@ -1,0 +1,1617 @@
+{
+  "generated_utc": "2026-12-01T12:45:34+00:00",
+  "files": {
+    "africa_corridors_costs.csv": {
+      "file": "africa_corridors_costs.csv",
+      "shape": {
+        "rows": 41,
+        "columns": 12
+      },
+      "columns": [
+        "Unnamed: 0",
+        "corridor_name",
+        "length_km",
+        "min_capital_cost_USD_2025",
+        "max_capital_cost_USD_2025",
+        "median_capital_cost_USD_2025",
+        "min_OM_cost_USD_2025",
+        "max_OM_cost_USD_2025",
+        "median_OM_cost_USD_2025",
+        "investment_min_USD_2025",
+        "investment_max_USD_2025",
+        "investment_median_USD_2025"
+      ],
+      "dtypes": {
+        "Unnamed: 0": "int64",
+        "corridor_name": "str",
+        "length_km": "float64",
+        "min_capital_cost_USD_2025": "float64",
+        "max_capital_cost_USD_2025": "float64",
+        "median_capital_cost_USD_2025": "float64",
+        "min_OM_cost_USD_2025": "float64",
+        "max_OM_cost_USD_2025": "float64",
+        "median_OM_cost_USD_2025": "float64",
+        "investment_min_USD_2025": "float64",
+        "investment_max_USD_2025": "float64",
+        "investment_median_USD_2025": "float64"
+      },
+      "source_header_evidence": [
+        "min_capital_cost_USD_2025",
+        "max_capital_cost_USD_2025",
+        "median_capital_cost_USD_2025",
+        "min_OM_cost_USD_2025",
+        "max_OM_cost_USD_2025",
+        "median_OM_cost_USD_2025",
+        "investment_min_USD_2025",
+        "investment_max_USD_2025",
+        "investment_median_USD_2025"
+      ],
+      "column_summaries": {
+        "Unnamed: 0": {
+          "dtype": "int64",
+          "values": {
+            "non_null": 41,
+            "null": 0,
+            "distinct": 41,
+            "top_values": [
+              {
+                "value": "0",
+                "count": 1
+              },
+              {
+                "value": "1",
+                "count": 1
+              },
+              {
+                "value": "2",
+                "count": 1
+              },
+              {
+                "value": "3",
+                "count": 1
+              },
+              {
+                "value": "4",
+                "count": 1
+              },
+              {
+                "value": "5",
+                "count": 1
+              },
+              {
+                "value": "6",
+                "count": 1
+              },
+              {
+                "value": "7",
+                "count": 1
+              },
+              {
+                "value": "8",
+                "count": 1
+              },
+              {
+                "value": "9",
+                "count": 1
+              }
+            ]
+          },
+          "numeric": {
+            "non_null": 41,
+            "null_or_non_numeric": 0,
+            "zeros": 1,
+            "negative": 0,
+            "min": 0.0,
+            "p25": 10.0,
+            "median": 20.0,
+            "p75": 30.0,
+            "max": 40.0,
+            "mean": 20.0
+          }
+        },
+        "corridor_name": {
+          "dtype": "str",
+          "values": {
+            "non_null": 41,
+            "null": 0,
+            "distinct": 41,
+            "top_values": [
+              {
+                "value": "Abidjan – Lagos Corridor",
+                "count": 1
+              },
+              {
+                "value": "Algiers - Lagos Corridor",
+                "count": 1
+              },
+              {
+                "value": "Bamako – San Pedro Corridor",
+                "count": 1
+              },
+              {
+                "value": "Beira - Lobito Corridor",
+                "count": 1
+              },
+              {
+                "value": "Beira Corridor",
+                "count": 1
+              },
+              {
+                "value": "Brazzaville – Libreville Corridor",
+                "count": 1
+              },
+              {
+                "value": "Cairo - Gaborone - (Capetown) Corridor",
+                "count": 1
+              },
+              {
+                "value": "Cairo-Dakar Corridor",
+                "count": 1
+              },
+              {
+                "value": "Cameroon – Nigeria Corridor",
+                "count": 1
+              },
+              {
+                "value": "Central Corridor",
+                "count": 1
+              }
+            ]
+          }
+        },
+        "length_km": {
+          "dtype": "float64",
+          "values": {
+            "non_null": 41,
+            "null": 0,
+            "distinct": 40,
+            "top_values": [
+              {
+                "value": "3516.208942631867",
+                "count": 2
+              },
+              {
+                "value": "421.4737537167967",
+                "count": 1
+              },
+              {
+                "value": "4632.281341005596",
+                "count": 1
+              },
+              {
+                "value": "1040.4680436909046",
+                "count": 1
+              },
+              {
+                "value": "3530.219342428052",
+                "count": 1
+              },
+              {
+                "value": "2371.931647217066",
+                "count": 1
+              },
+              {
+                "value": "1262.64531147554",
+                "count": 1
+              },
+              {
+                "value": "10507.581799735048",
+                "count": 1
+              },
+              {
+                "value": "8227.523417412713",
+                "count": 1
+              },
+              {
+                "value": "1436.7155332624177",
+                "count": 1
+              }
+            ]
+          },
+          "numeric": {
+            "non_null": 41,
+            "null_or_non_numeric": 0,
+            "zeros": 0,
+            "negative": 0,
+            "min": 194.02001632795947,
+            "p25": 1267.7113715328924,
+            "median": 2371.931647217066,
+            "p75": 4120.338185971882,
+            "max": 10551.84647742233,
+            "mean": 3141.7252535653392
+          }
+        },
+        "min_capital_cost_USD_2025": {
+          "dtype": "float64",
+          "values": {
+            "non_null": 41,
+            "null": 0,
+            "distinct": 40,
+            "top_values": [
+              {
+                "value": "3303695493.9544754",
+                "count": 2
+              },
+              {
+                "value": "429061069.1551483",
+                "count": 1
+              },
+              {
+                "value": "4879934953.63867",
+                "count": 1
+              },
+              {
+                "value": "1129990481.2292695",
+                "count": 1
+              },
+              {
+                "value": "3381223418.9467173",
+                "count": 1
+              },
+              {
+                "value": "2270544651.055169",
+                "count": 1
+              },
+              {
+                "value": "1467855567.2638142",
+                "count": 1
+              },
+              {
+                "value": "10174076955.682896",
+                "count": 1
+              },
+              {
+                "value": "9390046725.2639",
+                "count": 1
+              },
+              {
+                "value": "1623873286.1142352",
+                "count": 1
+              }
+            ]
+          },
+          "numeric": {
+            "non_null": 41,
+            "null_or_non_numeric": 0,
+            "zeros": 0,
+            "negative": 0,
+            "min": 232601299.75953096,
+            "p25": 1413675132.964997,
+            "median": 2565940705.694321,
+            "p75": 4317775008.260867,
+            "max": 10174076955.682896,
+            "mean": 3149227622.7240424
+          }
+        },
+        "max_capital_cost_USD_2025": {
+          "dtype": "float64",
+          "values": {
+            "non_null": 41,
+            "null": 0,
+            "distinct": 40,
+            "top_values": [
+              {
+                "value": "3619012488.5122123",
+                "count": 2
+              },
+              {
+                "value": "465693606.46958244",
+                "count": 1
+              },
+              {
+                "value": "5324495917.749297",
+                "count": 1
+              },
+              {
+                "value": "1227196748.4100366",
+                "count": 1
+              },
+              {
+                "value": "3706525304.9049993",
+                "count": 1
+              },
+              {
+                "value": "2482332106.444958",
+                "count": 1
+              },
+              {
+                "value": "1567846377.0234902",
+                "count": 1
+              },
+              {
+                "value": "11061827423.45257",
+                "count": 1
+              },
+              {
+                "value": "10186797860.813137",
+                "count": 1
+              },
+              {
+                "value": "1745643760.741974",
+                "count": 1
+              }
+            ]
+          },
+          "numeric": {
+            "non_null": 41,
+            "null_or_non_numeric": 0,
+            "zeros": 0,
+            "negative": 0,
+            "min": 246771776.30610514,
+            "p25": 1533498989.344022,
+            "median": 2753102859.328958,
+            "p75": 4648527446.077615,
+            "max": 11061827423.45257,
+            "mean": 3421551067.5910516
+          }
+        },
+        "median_capital_cost_USD_2025": {
+          "dtype": "float64",
+          "values": {
+            "non_null": 41,
+            "null": 0,
+            "distinct": 40,
+            "top_values": [
+              {
+                "value": "3461353991.2333436",
+                "count": 2
+              },
+              {
+                "value": "447377337.81236535",
+                "count": 1
+              },
+              {
+                "value": "5102215435.693984",
+                "count": 1
+              },
+              {
+                "value": "1178593614.819653",
+                "count": 1
+              },
+              {
+                "value": "3543874361.925858",
+                "count": 1
+              },
+              {
+                "value": "2376438378.7500634",
+                "count": 1
+              },
+              {
+                "value": "1517850972.143652",
+                "count": 1
+              },
+              {
+                "value": "10617952189.567734",
+                "count": 1
+              },
+              {
+                "value": "9788422293.038519",
+                "count": 1
+              },
+              {
+                "value": "1684758523.4281046",
+                "count": 1
+              }
+            ]
+          },
+          "numeric": {
+            "non_null": 41,
+            "null_or_non_numeric": 0,
+            "zeros": 0,
+            "negative": 0,
+            "min": 239686538.03281805,
+            "p25": 1469747562.0096323,
+            "median": 2659521782.511639,
+            "p75": 4483151227.169242,
+            "max": 10617952189.567734,
+            "mean": 3285389345.1575465
+          }
+        },
+        "min_OM_cost_USD_2025": {
+          "dtype": "float64",
+          "values": {
+            "non_null": 41,
+            "null": 0,
+            "distinct": 40,
+            "top_values": [
+              {
+                "value": "368481793.01196426",
+                "count": 2
+              },
+              {
+                "value": "46340601.94389",
+                "count": 1
+              },
+              {
+                "value": "555602960.4951599",
+                "count": 1
+              },
+              {
+                "value": "126539603.07374926",
+                "count": 1
+              },
+              {
+                "value": "383614782.1807435",
+                "count": 1
+              },
+              {
+                "value": "250838563.4922773",
+                "count": 1
+              },
+              {
+                "value": "149845277.1529487",
+                "count": 1
+              },
+              {
+                "value": "1116969523.128866",
+                "count": 1
+              },
+              {
+                "value": "1031683149.0309193",
+                "count": 1
+              },
+              {
+                "value": "168994575.88591275",
+                "count": 1
+              }
+            ]
+          },
+          "numeric": {
+            "non_null": 41,
+            "null_or_non_numeric": 0,
+            "zeros": 0,
+            "negative": 0,
+            "min": 23497653.126502704,
+            "p25": 149845277.1529487,
+            "median": 263839120.98043087,
+            "p75": 467797283.3891934,
+            "max": 1116969523.128866,
+            "mean": 345828854.7338093
+          }
+        },
+        "max_OM_cost_USD_2025": {
+          "dtype": "float64",
+          "values": {
+            "non_null": 41,
+            "null": 0,
+            "distinct": 40,
+            "top_values": [
+              {
+                "value": "394056021.7859286",
+                "count": 2
+              },
+              {
+                "value": "49556839.97277351",
+                "count": 1
+              },
+              {
+                "value": "594164206.9085852",
+                "count": 1
+              },
+              {
+                "value": "135321998.34902853",
+                "count": 1
+              },
+              {
+                "value": "410239305.7979696",
+                "count": 1
+              },
+              {
+                "value": "268247843.7599615",
+                "count": 1
+              },
+              {
+                "value": "160245186.9213078",
+                "count": 1
+              },
+              {
+                "value": "1194492034.8506758",
+                "count": 1
+              },
+              {
+                "value": "1103286417.838027",
+                "count": 1
+              },
+              {
+                "value": "180723529.7371688",
+                "count": 1
+              }
+            ]
+          },
+          "numeric": {
+            "non_null": 41,
+            "null_or_non_numeric": 0,
+            "zeros": 0,
+            "negative": 0,
+            "min": 25128491.79507412,
+            "p25": 160245186.9213078,
+            "median": 282150696.1177569,
+            "p75": 500264436.37236893,
+            "max": 1194492034.8506758,
+            "mean": 369830871.69998646
+          }
+        },
+        "median_OM_cost_USD_2025": {
+          "dtype": "float64",
+          "values": {
+            "non_null": 41,
+            "null": 0,
+            "distinct": 40,
+            "top_values": [
+              {
+                "value": "381268907.39894646",
+                "count": 2
+              },
+              {
+                "value": "47948720.95833175",
+                "count": 1
+              },
+              {
+                "value": "574883583.7018726",
+                "count": 1
+              },
+              {
+                "value": "130930800.7113889",
+                "count": 1
+              },
+              {
+                "value": "396927043.9893566",
+                "count": 1
+              },
+              {
+                "value": "259543203.62611938",
+                "count": 1
+              },
+              {
+                "value": "155045232.03712827",
+                "count": 1
+              },
+              {
+                "value": "1155730778.989771",
+                "count": 1
+              },
+              {
+                "value": "1067484783.4344732",
+                "count": 1
+              },
+              {
+                "value": "174859052.81154078",
+                "count": 1
+              }
+            ]
+          },
+          "numeric": {
+            "non_null": 41,
+            "null_or_non_numeric": 0,
+            "zeros": 0,
+            "negative": 0,
+            "min": 24313072.46078841,
+            "p25": 155045232.03712827,
+            "median": 272994908.54909384,
+            "p75": 484030859.8807811,
+            "max": 1155730778.989771,
+            "mean": 357829863.2168979
+          }
+        },
+        "investment_min_USD_2025": {
+          "dtype": "float64",
+          "values": {
+            "non_null": 41,
+            "null": 0,
+            "distinct": 40,
+            "top_values": [
+              {
+                "value": "5322747263.679262",
+                "count": 2
+              },
+              {
+                "value": "682978836.9778996",
+                "count": 1
+              },
+              {
+                "value": "7924294707.43432",
+                "count": 1
+              },
+              {
+                "value": "1823349052.457319",
+                "count": 1
+              },
+              {
+                "value": "5483194586.975283",
+                "count": 1
+              },
+              {
+                "value": "3644984460.9424963",
+                "count": 1
+              },
+              {
+                "value": "2288914783.100671",
+                "count": 1
+              },
+              {
+                "value": "16294377429.602818",
+                "count": 1
+              },
+              {
+                "value": "15043030746.046944",
+                "count": 1
+              },
+              {
+                "value": "2549858786.5844393",
+                "count": 1
+              }
+            ]
+          },
+          "numeric": {
+            "non_null": 41,
+            "null_or_non_numeric": 0,
+            "zeros": 0,
+            "negative": 0,
+            "min": 361353870.52197295,
+            "p25": 2261228488.2266216,
+            "median": 4011615510.367437,
+            "p75": 6869505737.45913,
+            "max": 16294377429.602818,
+            "mean": 5044155335.338387
+          }
+        },
+        "investment_max_USD_2025": {
+          "dtype": "float64",
+          "values": {
+            "non_null": 41,
+            "null": 0,
+            "distinct": 40,
+            "top_values": [
+              {
+                "value": "5778195176.086019",
+                "count": 2
+              },
+              {
+                "value": "737234364.6468735",
+                "count": 1
+              },
+              {
+                "value": "8580147394.203527",
+                "count": 1
+              },
+              {
+                "value": "1968677400.726634",
+                "count": 1
+              },
+              {
+                "value": "5954382355.34864",
+                "count": 1
+              },
+              {
+                "value": "3952163978.5744524",
+                "count": 1
+              },
+              {
+                "value": "2445890650.523974",
+                "count": 1
+              },
+              {
+                "value": "17606903198.22528",
+                "count": 1
+              },
+              {
+                "value": "16232123401.163134",
+                "count": 1
+              },
+              {
+                "value": "2735896656.452599",
+                "count": 1
+              }
+            ]
+          },
+          "numeric": {
+            "non_null": 41,
+            "null_or_non_numeric": 0,
+            "zeros": 0,
+            "negative": 0,
+            "min": 384460331.8644305,
+            "p25": 2432197211.7460575,
+            "median": 4299113742.713746,
+            "p75": 7426377171.378213,
+            "max": 17606903198.22528,
+            "mean": 5447994952.107412
+          }
+        },
+        "investment_median_USD_2025": {
+          "dtype": "float64",
+          "values": {
+            "non_null": 41,
+            "null": 0,
+            "distinct": 40,
+            "top_values": [
+              {
+                "value": "5550471219.882641",
+                "count": 2
+              },
+              {
+                "value": "710106600.8123864",
+                "count": 1
+              },
+              {
+                "value": "8252221050.818924",
+                "count": 1
+              },
+              {
+                "value": "1896013226.5919766",
+                "count": 1
+              },
+              {
+                "value": "5718788471.1619625",
+                "count": 1
+              },
+              {
+                "value": "3798574219.7584743",
+                "count": 1
+              },
+              {
+                "value": "2367402716.812322",
+                "count": 1
+              },
+              {
+                "value": "16950640313.914047",
+                "count": 1
+              },
+              {
+                "value": "15637577073.605038",
+                "count": 1
+              },
+              {
+                "value": "2642877721.518519",
+                "count": 1
+              }
+            ]
+          },
+          "numeric": {
+            "non_null": 41,
+            "null_or_non_numeric": 0,
+            "zeros": 0,
+            "negative": 0,
+            "min": 372907101.1932017,
+            "p25": 2346712849.9863396,
+            "median": 4155364626.540591,
+            "p75": 7147941454.418672,
+            "max": 16950640313.914047,
+            "mean": 5246075143.7228985
+          }
+        }
+      }
+    },
+    "africa_rails_costs.csv": {
+      "file": "africa_rails_costs.csv",
+      "shape": {
+        "rows": 1010,
+        "columns": 13
+      },
+      "columns": [
+        "Unnamed: 0",
+        "line",
+        "status",
+        "length_km",
+        "min_capital_cost_USD_2025",
+        "max_capital_cost_USD_2025",
+        "median_capital_cost_USD_2025",
+        "min_OM_cost_USD_2025",
+        "max_OM_cost_USD_2025",
+        "median_OM_cost_USD_2025",
+        "investment_min_USD_2025",
+        "investment_max_USD_2025",
+        "investment_median_USD_2025"
+      ],
+      "dtypes": {
+        "Unnamed: 0": "int64",
+        "line": "str",
+        "status": "str",
+        "length_km": "float64",
+        "min_capital_cost_USD_2025": "float64",
+        "max_capital_cost_USD_2025": "float64",
+        "median_capital_cost_USD_2025": "float64",
+        "min_OM_cost_USD_2025": "float64",
+        "max_OM_cost_USD_2025": "float64",
+        "median_OM_cost_USD_2025": "float64",
+        "investment_min_USD_2025": "float64",
+        "investment_max_USD_2025": "float64",
+        "investment_median_USD_2025": "float64"
+      },
+      "source_header_evidence": [
+        "min_capital_cost_USD_2025",
+        "max_capital_cost_USD_2025",
+        "median_capital_cost_USD_2025",
+        "min_OM_cost_USD_2025",
+        "max_OM_cost_USD_2025",
+        "median_OM_cost_USD_2025",
+        "investment_min_USD_2025",
+        "investment_max_USD_2025",
+        "investment_median_USD_2025"
+      ],
+      "column_summaries": {
+        "Unnamed: 0": {
+          "dtype": "int64",
+          "values": {
+            "non_null": 1010,
+            "null": 0,
+            "distinct": 1010,
+            "top_values": [
+              {
+                "value": "0",
+                "count": 1
+              },
+              {
+                "value": "1",
+                "count": 1
+              },
+              {
+                "value": "2",
+                "count": 1
+              },
+              {
+                "value": "3",
+                "count": 1
+              },
+              {
+                "value": "4",
+                "count": 1
+              },
+              {
+                "value": "5",
+                "count": 1
+              },
+              {
+                "value": "6",
+                "count": 1
+              },
+              {
+                "value": "7",
+                "count": 1
+              },
+              {
+                "value": "8",
+                "count": 1
+              },
+              {
+                "value": "9",
+                "count": 1
+              }
+            ]
+          },
+          "numeric": {
+            "non_null": 1010,
+            "null_or_non_numeric": 0,
+            "zeros": 1,
+            "negative": 0,
+            "min": 0.0,
+            "p25": 252.25,
+            "median": 504.5,
+            "p75": 756.75,
+            "max": 1009.0,
+            "mean": 504.5
+          }
+        },
+        "line": {
+          "dtype": "str",
+          "values": {
+            "non_null": 1009,
+            "null": 1,
+            "distinct": 987,
+            "top_values": [
+              {
+                "value": "Barkly Bridge - Alexandria",
+                "count": 3
+              },
+              {
+                "value": "Charlestown - Bethal",
+                "count": 3
+              },
+              {
+                "value": "Heilbron - Wolwehoek",
+                "count": 3
+              },
+              {
+                "value": "Magaliesburg - Hercules",
+                "count": 3
+              },
+              {
+                "value": "Naivasha-Kisumu SGR",
+                "count": 3
+              },
+              {
+                "value": "Avontuur Branch Line (Apple Express)",
+                "count": 2
+              },
+              {
+                "value": "Ber El Abd branch line",
+                "count": 2
+              },
+              {
+                "value": "Dalton - Glenside",
+                "count": 2
+              },
+              {
+                "value": "Dover - Vredefort",
+                "count": 2
+              },
+              {
+                "value": "Dreunberg - Sannaspos",
+                "count": 2
+              }
+            ]
+          }
+        },
+        "status": {
+          "dtype": "str",
+          "values": {
+            "non_null": 1010,
+            "null": 0,
+            "distinct": 10,
+            "top_values": [
+              {
+                "value": "open",
+                "count": 842
+              },
+              {
+                "value": "disused",
+                "count": 83
+              },
+              {
+                "value": "abandoned",
+                "count": 16
+              },
+              {
+                "value": "unknown",
+                "count": 16
+              },
+              {
+                "value": "rehabilitation",
+                "count": 15
+              },
+              {
+                "value": "construction",
+                "count": 13
+              },
+              {
+                "value": "proposed",
+                "count": 11
+              },
+              {
+                "value": "razed",
+                "count": 8
+              },
+              {
+                "value": "planned",
+                "count": 4
+              },
+              {
+                "value": "suspended",
+                "count": 2
+              }
+            ]
+          }
+        },
+        "length_km": {
+          "dtype": "float64",
+          "values": {
+            "non_null": 1010,
+            "null": 0,
+            "distinct": 1010,
+            "top_values": [
+              {
+                "value": "0.4777639006974125",
+                "count": 1
+              },
+              {
+                "value": "2.0022454755521166",
+                "count": 1
+              },
+              {
+                "value": "0.8699366616096941",
+                "count": 1
+              },
+              {
+                "value": "9.263337338638426",
+                "count": 1
+              },
+              {
+                "value": "1172.0512553978936",
+                "count": 1
+              },
+              {
+                "value": "106.04501476276165",
+                "count": 1
+              },
+              {
+                "value": "355.2909762378867",
+                "count": 1
+              },
+              {
+                "value": "60.7961836725341",
+                "count": 1
+              },
+              {
+                "value": "234.4641864777045",
+                "count": 1
+              },
+              {
+                "value": "375.7393049450159",
+                "count": 1
+              }
+            ]
+          },
+          "numeric": {
+            "non_null": 1010,
+            "null_or_non_numeric": 0,
+            "zeros": 0,
+            "negative": 0,
+            "min": 0.0313324630656791,
+            "p25": 2.9985864444932453,
+            "median": 14.430075641805193,
+            "p75": 91.57061390140227,
+            "max": 5224.604571109319,
+            "mean": 98.38921342165494
+          }
+        },
+        "min_capital_cost_USD_2025": {
+          "dtype": "float64",
+          "values": {
+            "non_null": 1010,
+            "null": 0,
+            "distinct": 44,
+            "top_values": [
+              {
+                "value": "0.0",
+                "count": 967
+              },
+              {
+                "value": "518742788.40393627",
+                "count": 1
+              },
+              {
+                "value": "26210884.45774955",
+                "count": 1
+              },
+              {
+                "value": "82091442.81452338",
+                "count": 1
+              },
+              {
+                "value": "1042629492.5660974",
+                "count": 1
+              },
+              {
+                "value": "2206471.4002598613",
+                "count": 1
+              },
+              {
+                "value": "1343155135.0551798",
+                "count": 1
+              },
+              {
+                "value": "2304649500.973754",
+                "count": 1
+              },
+              {
+                "value": "1566004172.7276971",
+                "count": 1
+              },
+              {
+                "value": "746446991.5890069",
+                "count": 1
+              }
+            ]
+          },
+          "numeric": {
+            "non_null": 1010,
+            "null_or_non_numeric": 0,
+            "zeros": 967,
+            "negative": 0,
+            "min": 0.0,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0,
+            "max": 20131054488.0556,
+            "mean": 63888201.38013351
+          }
+        },
+        "max_capital_cost_USD_2025": {
+          "dtype": "float64",
+          "values": {
+            "non_null": 1010,
+            "null": 0,
+            "distinct": 44,
+            "top_values": [
+              {
+                "value": "0.0",
+                "count": 967
+              },
+              {
+                "value": "864571314.0065603",
+                "count": 1
+              },
+              {
+                "value": "43684807.42958258",
+                "count": 1
+              },
+              {
+                "value": "136819071.35753897",
+                "count": 1
+              },
+              {
+                "value": "1737715820.9434958",
+                "count": 1
+              },
+              {
+                "value": "3677452.3337664353",
+                "count": 1
+              },
+              {
+                "value": "2238591891.758633",
+                "count": 1
+              },
+              {
+                "value": "3841082501.6229234",
+                "count": 1
+              },
+              {
+                "value": "2610006954.546162",
+                "count": 1
+              },
+              {
+                "value": "1244078319.3150113",
+                "count": 1
+              }
+            ]
+          },
+          "numeric": {
+            "non_null": 1010,
+            "null_or_non_numeric": 0,
+            "zeros": 967,
+            "negative": 0,
+            "min": 0.0,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0,
+            "max": 33551757480.092667,
+            "mean": 106480335.63355586
+          }
+        },
+        "median_capital_cost_USD_2025": {
+          "dtype": "float64",
+          "values": {
+            "non_null": 1010,
+            "null": 0,
+            "distinct": 44,
+            "top_values": [
+              {
+                "value": "0.0",
+                "count": 967
+              },
+              {
+                "value": "691657051.2052484",
+                "count": 1
+              },
+              {
+                "value": "34947845.94366606",
+                "count": 1
+              },
+              {
+                "value": "109455257.08603117",
+                "count": 1
+              },
+              {
+                "value": "1390172656.7547965",
+                "count": 1
+              },
+              {
+                "value": "2941961.8670131485",
+                "count": 1
+              },
+              {
+                "value": "1790873513.4069064",
+                "count": 1
+              },
+              {
+                "value": "3072866001.298339",
+                "count": 1
+              },
+              {
+                "value": "2088005563.6369298",
+                "count": 1
+              },
+              {
+                "value": "995262655.4520091",
+                "count": 1
+              }
+            ]
+          },
+          "numeric": {
+            "non_null": 1010,
+            "null_or_non_numeric": 0,
+            "zeros": 967,
+            "negative": 0,
+            "min": 0.0,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0,
+            "max": 26841405984.074127,
+            "mean": 85184268.50684468
+          }
+        },
+        "min_OM_cost_USD_2025": {
+          "dtype": "float64",
+          "values": {
+            "non_null": 1010,
+            "null": 0,
+            "distinct": 44,
+            "top_values": [
+              {
+                "value": "0.0",
+                "count": 967
+              },
+              {
+                "value": "7269971.925077062",
+                "count": 1
+              },
+              {
+                "value": "367335.02305751183",
+                "count": 1
+              },
+              {
+                "value": "1150478.6146268968",
+                "count": 1
+              },
+              {
+                "value": "14612033.764429977",
+                "count": 1
+              },
+              {
+                "value": "30922.810864955718",
+                "count": 1
+              },
+              {
+                "value": "18823779.994933907",
+                "count": 1
+              },
+              {
+                "value": "32298737.53189495",
+                "count": 1
+              },
+              {
+                "value": "21946919.792972106",
+                "count": 1
+              },
+              {
+                "value": "10461154.918619657",
+                "count": 1
+              }
+            ]
+          },
+          "numeric": {
+            "non_null": 1010,
+            "null_or_non_numeric": 0,
+            "zeros": 967,
+            "negative": 0,
+            "min": 0.0,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0,
+            "max": 282128646.8399033,
+            "mean": 895367.4937945717
+          }
+        },
+        "max_OM_cost_USD_2025": {
+          "dtype": "float64",
+          "values": {
+            "non_null": 1010,
+            "null": 0,
+            "distinct": 44,
+            "top_values": [
+              {
+                "value": "0.0",
+                "count": 967
+              },
+              {
+                "value": "12116619.875128437",
+                "count": 1
+              },
+              {
+                "value": "612225.0384291864",
+                "count": 1
+              },
+              {
+                "value": "1917464.3577114947",
+                "count": 1
+              },
+              {
+                "value": "24353389.607383296",
+                "count": 1
+              },
+              {
+                "value": "51538.01810825953",
+                "count": 1
+              },
+              {
+                "value": "31372966.658223175",
+                "count": 1
+              },
+              {
+                "value": "53831229.21982491",
+                "count": 1
+              },
+              {
+                "value": "36578199.65495351",
+                "count": 1
+              },
+              {
+                "value": "17435258.197699428",
+                "count": 1
+              }
+            ]
+          },
+          "numeric": {
+            "non_null": 1010,
+            "null_or_non_numeric": 0,
+            "zeros": 967,
+            "negative": 0,
+            "min": 0.0,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0,
+            "max": 470214411.39983875,
+            "mean": 1492279.1563242865
+          }
+        },
+        "median_OM_cost_USD_2025": {
+          "dtype": "float64",
+          "values": {
+            "non_null": 1010,
+            "null": 0,
+            "distinct": 44,
+            "top_values": [
+              {
+                "value": "0.0",
+                "count": 967
+              },
+              {
+                "value": "9693295.90010275",
+                "count": 1
+              },
+              {
+                "value": "489780.03074334917",
+                "count": 1
+              },
+              {
+                "value": "1533971.486169196",
+                "count": 1
+              },
+              {
+                "value": "19482711.685906637",
+                "count": 1
+              },
+              {
+                "value": "41230.414486607624",
+                "count": 1
+              },
+              {
+                "value": "25098373.32657854",
+                "count": 1
+              },
+              {
+                "value": "43064983.37585993",
+                "count": 1
+              },
+              {
+                "value": "29262559.72396281",
+                "count": 1
+              },
+              {
+                "value": "13948206.558159541",
+                "count": 1
+              }
+            ]
+          },
+          "numeric": {
+            "non_null": 1010,
+            "null_or_non_numeric": 0,
+            "zeros": 967,
+            "negative": 0,
+            "min": 0.0,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0,
+            "max": 376171529.119871,
+            "mean": 1193823.325059429
+          }
+        },
+        "investment_min_USD_2025": {
+          "dtype": "float64",
+          "values": {
+            "non_null": 1010,
+            "null": 0,
+            "distinct": 44,
+            "top_values": [
+              {
+                "value": "0.0",
+                "count": 967
+              },
+              {
+                "value": "2882223802.5899715",
+                "count": 1
+              },
+              {
+                "value": "145632164.45572093",
+                "count": 1
+              },
+              {
+                "value": "456114120.0573795",
+                "count": 1
+              },
+              {
+                "value": "5793028082.380386",
+                "count": 1
+              },
+              {
+                "value": "12259533.10913486",
+                "count": 1
+              },
+              {
+                "value": "7462800037.641181",
+                "count": 1
+              },
+              {
+                "value": "12805027456.422659",
+                "count": 1
+              },
+              {
+                "value": "8700987469.104517",
+                "count": 1
+              },
+              {
+                "value": "4147387365.4205513",
+                "count": 1
+              }
+            ]
+          },
+          "numeric": {
+            "non_null": 1010,
+            "null_or_non_numeric": 0,
+            "zeros": 967,
+            "negative": 0,
+            "min": 0.0,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0,
+            "max": 111851587556.96977,
+            "mean": 354973792.0965476
+          }
+        },
+        "investment_max_USD_2025": {
+          "dtype": "float64",
+          "values": {
+            "non_null": 1010,
+            "null": 0,
+            "distinct": 44,
+            "top_values": [
+              {
+                "value": "0.0",
+                "count": 967
+              },
+              {
+                "value": "4803706337.649951",
+                "count": 1
+              },
+              {
+                "value": "242720274.09286818",
+                "count": 1
+              },
+              {
+                "value": "760190200.0956323",
+                "count": 1
+              },
+              {
+                "value": "9655046803.967312",
+                "count": 1
+              },
+              {
+                "value": "20432555.181891434",
+                "count": 1
+              },
+              {
+                "value": "12438000062.735302",
+                "count": 1
+              },
+              {
+                "value": "21341712427.371098",
+                "count": 1
+              },
+              {
+                "value": "14501645781.840862",
+                "count": 1
+              },
+              {
+                "value": "6912312275.700917",
+                "count": 1
+              }
+            ]
+          },
+          "numeric": {
+            "non_null": 1010,
+            "null_or_non_numeric": 0,
+            "zeros": 967,
+            "negative": 0,
+            "min": 0.0,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0,
+            "max": 186419312594.94962,
+            "mean": 591622986.8275794
+          }
+        },
+        "investment_median_USD_2025": {
+          "dtype": "float64",
+          "values": {
+            "non_null": 1010,
+            "null": 0,
+            "distinct": 44,
+            "top_values": [
+              {
+                "value": "0.0",
+                "count": 967
+              },
+              {
+                "value": "3842965070.1199617",
+                "count": 1
+              },
+              {
+                "value": "194176219.27429453",
+                "count": 1
+              },
+              {
+                "value": "608152160.0765058",
+                "count": 1
+              },
+              {
+                "value": "7724037443.173848",
+                "count": 1
+              },
+              {
+                "value": "16346044.145513147",
+                "count": 1
+              },
+              {
+                "value": "9950400050.188242",
+                "count": 1
+              },
+              {
+                "value": "17073369941.896877",
+                "count": 1
+              },
+              {
+                "value": "11601316625.47269",
+                "count": 1
+              },
+              {
+                "value": "5529849820.560735",
+                "count": 1
+              }
+            ]
+          },
+          "numeric": {
+            "non_null": 1010,
+            "null_or_non_numeric": 0,
+            "zeros": 967,
+            "negative": 0,
+            "min": 0.0,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0,
+            "max": 149135450075.95966,
+            "mean": 473298389.46206343
+          }
+        }
+      }
+    }
+  }
+}

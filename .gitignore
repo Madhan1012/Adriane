@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+
+# Data / outputs (keep raw and generated artifacts out of git by default)
+data/raw/
+data/interim/
+data/processed/
+outputs/
+reports/generated/
+*.log
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Local env
+.env
+.env.*
+
+# Ariadne Phase 0c generated artifacts (scripts and AGENT handoff stay tracked)
+REPORTS/Artifacts/AfTS-Db_v3_Phase0c/results/
+REPORTS/Artifacts/AfTS-Db_v3_Phase0c/*.npz

@@ -1,0 +1,514 @@
+{
+  "file": "africa_multimodal.gpkg",
+  "layer": "edges",
+  "generated_utc": "2026-12-01T12:45:37+00:00",
+  "geometry": {
+    "types": {
+      "LineString": 8658
+    },
+    "null_count": 0,
+    "invalid_count": 0,
+    "total_bounds": [
+      -25.057193218386193,
+      -34.52656900000001,
+      57.6741824,
+      37.26909860000001
+    ],
+    "crs": "EPSG:4326"
+  },
+  "rows": 8658,
+  "columns": [
+    "id",
+    "from_id",
+    "to_id",
+    "from_infra",
+    "to_infra",
+    "from_iso3",
+    "to_iso3",
+    "link_type",
+    "usage_type",
+    "length_m",
+    "source",
+    "geometry"
+  ],
+  "dtypes": {
+    "id": "str",
+    "from_id": "str",
+    "to_id": "str",
+    "from_infra": "str",
+    "to_infra": "str",
+    "from_iso3": "str",
+    "to_iso3": "str",
+    "link_type": "str",
+    "usage_type": "str",
+    "length_m": "float64",
+    "source": "str",
+    "geometry": "geometry"
+  },
+  "id": {
+    "non_null": 8658,
+    "null": 0,
+    "distinct": 8658,
+    "top_values": [
+      {
+        "value": "intermodale_0",
+        "count": 1
+      },
+      {
+        "value": "intermodale_1",
+        "count": 1
+      },
+      {
+        "value": "intermodale_2",
+        "count": 1
+      },
+      {
+        "value": "intermodale_3",
+        "count": 1
+      },
+      {
+        "value": "intermodale_4",
+        "count": 1
+      },
+      {
+        "value": "intermodale_5",
+        "count": 1
+      },
+      {
+        "value": "intermodale_6",
+        "count": 1
+      },
+      {
+        "value": "intermodale_7",
+        "count": 1
+      },
+      {
+        "value": "intermodale_8",
+        "count": 1
+      },
+      {
+        "value": "intermodale_9",
+        "count": 1
+      }
+    ]
+  },
+  "duplicate_id_rows": 0,
+  "duplicate_from_to_pairs": 0,
+  "self_loops": 0,
+  "link_type": {
+    "non_null": 8658,
+    "null": 0,
+    "distinct": 7,
+    "top_values": [
+      {
+        "value": "rail-road",
+        "count": 7430
+      },
+      {
+        "value": "air-road",
+        "count": 468
+      },
+      {
+        "value": "sea-road",
+        "count": 350
+      },
+      {
+        "value": "IWW-road",
+        "count": 264
+      },
+      {
+        "value": "sea-rail",
+        "count": 110
+      },
+      {
+        "value": "IWW-rail",
+        "count": 24
+      },
+      {
+        "value": "air-rail",
+        "count": 12
+      }
+    ]
+  },
+  "usage_type": {
+    "non_null": 8658,
+    "null": 0,
+    "distinct": 3,
+    "top_values": [
+      {
+        "value": "passenger",
+        "count": 6816
+      },
+      {
+        "value": "freight/passenger",
+        "count": 1228
+      },
+      {
+        "value": "freight",
+        "count": 614
+      }
+    ]
+  },
+  "from_infra": {
+    "non_null": 8658,
+    "null": 0,
+    "distinct": 5,
+    "top_values": [
+      {
+        "value": "road",
+        "count": 4256
+      },
+      {
+        "value": "rail",
+        "count": 3788
+      },
+      {
+        "value": "air",
+        "count": 240
+      },
+      {
+        "value": "sea",
+        "count": 230
+      },
+      {
+        "value": "IWW",
+        "count": 144
+      }
+    ]
+  },
+  "to_infra": {
+    "non_null": 8658,
+    "null": 0,
+    "distinct": 5,
+    "top_values": [
+      {
+        "value": "road",
+        "count": 4256
+      },
+      {
+        "value": "rail",
+        "count": 3788
+      },
+      {
+        "value": "air",
+        "count": 240
+      },
+      {
+        "value": "sea",
+        "count": 230
+      },
+      {
+        "value": "IWW",
+        "count": 144
+      }
+    ]
+  },
+  "link_type_matches_directional_from_to_infra": 4329,
+  "link_type_matches_lexicographically_sorted_infra_pair": 8198,
+  "link_type_does_not_match_lexicographically_sorted_infra_pair": 460,
+  "link_type_canonical_mode_order_inferred": [
+    "air",
+    "IWW",
+    "sea",
+    "rail",
+    "road"
+  ],
+  "link_type_matches_canonical_mode_order": 8658,
+  "link_type_does_not_match_canonical_mode_order": 0,
+  "length_m": {
+    "non_null": 8658,
+    "null_or_non_numeric": 0,
+    "zeros": 0,
+    "negative": 0,
+    "min": 5.5306467787454386e-09,
+    "p25": 47.714396340955254,
+    "median": 77.83394446477476,
+    "p75": 148.62825959857796,
+    "max": 2991.304100688785,
+    "mean": 168.49208749369794
+  },
+  "source": {
+    "non_null": 8658,
+    "null": 0,
+    "distinct": 1,
+    "top_values": [
+      {
+        "value": "['Modelled']",
+        "count": 8658
+      }
+    ]
+  },
+  "from_iso3_missing": 0,
+  "to_iso3_missing": 0,
+  "cross_border_edges": 10,
+  "endpoints": {
+    "records": 17316,
+    "unique_node_ids": 8435,
+    "unique_from_ids": 8435,
+    "unique_to_ids": 8435
+  },
+  "multi_mode_endpoint_nodes": 8435,
+  "random_sample_seed": 20261201,
+  "random_sample": [
+    {
+      "id": "intermodale_6043",
+      "from_id": "africa-latest_43_133413",
+      "to_id": "railn_559000080",
+      "from_infra": "road",
+      "to_infra": "rail",
+      "from_iso3": "MOZ",
+      "to_iso3": "MOZ",
+      "link_type": "rail-road",
+      "usage_type": "passenger",
+      "length_m": 32.80666153703033,
+      "source": "['Modelled']"
+    },
+    {
+      "id": "intermodale_7856",
+      "from_id": "africa-latest_43_12969",
+      "to_id": "railn_555013377",
+      "from_infra": "road",
+      "to_infra": "rail",
+      "from_iso3": "ZWE",
+      "to_iso3": "ZWE",
+      "link_type": "rail-road",
+      "usage_type": "passenger",
+      "length_m": 114.19192099545812,
+      "source": "['Modelled']"
+    },
+    {
+      "id": "intermodale_3664",
+      "from_id": "railn_555000011",
+      "to_id": "africa-latest_26_190872",
+      "from_infra": "rail",
+      "to_infra": "road",
+      "from_iso3": "ZAF",
+      "to_iso3": "ZAF",
+      "link_type": "rail-road",
+      "usage_type": "passenger",
+      "length_m": 43.6997977008854,
+      "source": "['Modelled']"
+    },
+    {
+      "id": "intermodale_646",
+      "from_id": "africa-latest_47_595529",
+      "to_id": "iwwn_30",
+      "from_infra": "road",
+      "to_infra": "IWW",
+      "from_iso3": "EGY",
+      "to_iso3": "EGY",
+      "link_type": "IWW-road",
+      "usage_type": "freight/passenger",
+      "length_m": 84.66180781257175,
+      "source": "['Modelled']"
+    },
+    {
+      "id": "intermodale_6519",
+      "from_id": "africa-latest_34_443214",
+      "to_id": "railn_556061606",
+      "from_infra": "road",
+      "to_infra": "rail",
+      "from_iso3": "ZAF",
+      "to_iso3": "ZAF",
+      "link_type": "rail-road",
+      "usage_type": "passenger",
+      "length_m": 125.96575722925287,
+      "source": "['Modelled']"
+    },
+    {
+      "id": "intermodale_6364",
+      "from_id": "africa-latest_34_1955184",
+      "to_id": "railn_555001590",
+      "from_infra": "road",
+      "to_infra": "rail",
+      "from_iso3": "ZAF",
+      "to_iso3": "ZAF",
+      "link_type": "rail-road",
+      "usage_type": "passenger",
+      "length_m": 67.79832066082112,
+      "source": "['Modelled']"
+    },
+    {
+      "id": "intermodale_4399",
+      "from_id": "railn_555011698",
+      "to_id": "africa-latest_31_37509",
+      "from_infra": "rail",
+      "to_infra": "road",
+      "from_iso3": "TUN",
+      "to_iso3": "TUN",
+      "link_type": "rail-road",
+      "usage_type": "passenger",
+      "length_m": 53.11950553520625,
+      "source": "['Modelled']"
+    },
+    {
+      "id": "intermodale_2357",
+      "from_id": "railn_555034871",
+      "to_id": "africa-latest_28_239720",
+      "from_infra": "rail",
+      "to_infra": "road",
+      "from_iso3": "GAB",
+      "to_iso3": "GAB",
+      "link_type": "rail-road",
+      "usage_type": "passenger",
+      "length_m": 55.0691802765567,
+      "source": "['Modelled']"
+    },
+    {
+      "id": "intermodale_6298",
+      "from_id": "africa-latest_34_437628",
+      "to_id": "railn_555010657",
+      "from_infra": "road",
+      "to_infra": "rail",
+      "from_iso3": "ZAF",
+      "to_iso3": "ZAF",
+      "link_type": "rail-road",
+      "usage_type": "passenger",
+      "length_m": 413.13697371997546,
+      "source": "['Modelled']"
+    },
+    {
+      "id": "intermodale_1423",
+      "from_id": "railn_556002233",
+      "to_id": "africa-latest_23_341265",
+      "from_infra": "rail",
+      "to_infra": "road",
+      "from_iso3": "DZA",
+      "to_iso3": "DZA",
+      "link_type": "rail-road",
+      "usage_type": "passenger",
+      "length_m": 66.45421208579019,
+      "source": "['Modelled']"
+    },
+    {
+      "id": "intermodale_3654",
+      "from_id": "railn_555001750",
+      "to_id": "africa-latest_34_1575798",
+      "from_infra": "rail",
+      "to_infra": "road",
+      "from_iso3": "ZAF",
+      "to_iso3": "ZAF",
+      "link_type": "rail-road",
+      "usage_type": "passenger",
+      "length_m": 363.91467253515026,
+      "source": "['Modelled']"
+    },
+    {
+      "id": "intermodale_4180",
+      "from_id": "railn_556007603",
+      "to_id": "africa-latest_34_2433089",
+      "from_infra": "rail",
+      "to_infra": "road",
+      "from_iso3": "ZAF",
+      "to_iso3": "ZAF",
+      "link_type": "rail-road",
+      "usage_type": "passenger",
+      "length_m": 144.81049618658432,
+      "source": "['Modelled']"
+    },
+    {
+      "id": "intermodale_3815",
+      "from_id": "railn_555008794",
+      "to_id": "africa-latest_34_2161242",
+      "from_infra": "rail",
+      "to_infra": "road",
+      "from_iso3": "ZAF",
+      "to_iso3": "ZAF",
+      "link_type": "rail-road",
+      "usage_type": "passenger",
+      "length_m": 172.5238345543848,
+      "source": "['Modelled']"
+    },
+    {
+      "id": "intermodale_3452",
+      "from_id": "railn_555059648",
+      "to_id": "africa-latest_34_753610",
+      "from_infra": "rail",
+      "to_infra": "road",
+      "from_iso3": "ZAF",
+      "to_iso3": "ZAF",
+      "link_type": "rail-road",
+      "usage_type": "passenger",
+      "length_m": 181.37643496448874,
+      "source": "['Modelled']"
+    },
+    {
+      "id": "intermodale_8582",
+      "from_id": "africa-latest_21_664",
+      "to_id": "airportn_158",
+      "from_infra": "road",
+      "to_infra": "air",
+      "from_iso3": "NGA",
+      "to_iso3": "NGA",
+      "link_type": "air-road",
+      "usage_type": "freight/passenger",
+      "length_m": 54.4652203329255,
+      "source": "['Modelled']"
+    },
+    {
+      "id": "intermodale_7599",
+      "from_id": "africa-latest_26_387889",
+      "to_id": "railn_555000118",
+      "from_infra": "road",
+      "to_infra": "rail",
+      "from_iso3": "ZAF",
+      "to_iso3": "ZAF",
+      "link_type": "rail-road",
+      "usage_type": "passenger",
+      "length_m": 65.47711390609862,
+      "source": "['Modelled']"
+    },
+    {
+      "id": "intermodale_3885",
+      "from_id": "railn_555001830",
+      "to_id": "africa-latest_34_1597025",
+      "from_infra": "rail",
+      "to_infra": "road",
+      "from_iso3": "ZAF",
+      "to_iso3": "ZAF",
+      "link_type": "rail-road",
+      "usage_type": "passenger",
+      "length_m": 72.82318273570785,
+      "source": "['Modelled']"
+    },
+    {
+      "id": "intermodale_8490",
+      "from_id": "africa-latest_21_749702",
+      "to_id": "airportn_66",
+      "from_infra": "road",
+      "to_infra": "air",
+      "from_iso3": "TGO",
+      "to_iso3": "TGO",
+      "link_type": "air-road",
+      "usage_type": "freight/passenger",
+      "length_m": 66.66442119610703,
+      "source": "['Modelled']"
+    },
+    {
+      "id": "intermodale_4315",
+      "from_id": "railn_555054506",
+      "to_id": "africa-latest_31_767233",
+      "from_infra": "rail",
+      "to_infra": "road",
+      "from_iso3": "TUN",
+      "to_iso3": "TUN",
+      "link_type": "rail-road",
+      "usage_type": "passenger",
+      "length_m": 404.70558937118994,
+      "source": "['Modelled']"
+    },
+    {
+      "id": "intermodale_4459",
+      "from_id": "railn_555101596",
+      "to_id": "africa-latest_35_292215",
+      "from_infra": "rail",
+      "to_infra": "road",
+      "from_iso3": "ZWE",
+      "to_iso3": "ZWE",
+      "link_type": "rail-road",
+      "usage_type": "passenger",
+      "length_m": 65.23587824738955,
+      "source": "['Modelled']"
+    }
+  ]
+}

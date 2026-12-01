@@ -1,0 +1,14 @@
+generated_utc: 2026-12-01T13:08:46+00:00
+os_platform: Linux-7.3.6-arch1-1-x86_64-with-glibc2.44
+python_executable: /home/madhan/miniconda3/envs/ard/bin/python
+python_version: 3.12.16 | packaged by Anaconda, Inc. | (main, Oct 26 2026, 20:21:38) [GCC 14.3.0]
+seed: 20261201
+packages:
+  pandas: 3.1.2
+  geopandas: 1.2.0
+  pyogrio: 0.13.0
+  shapely: 2.2.0
+  openpyxl: 3.1.5
+  networkx: 3.7
+  numpy: 2.5.5
+  scipy: 1.18.1

@@ -1,0 +1,53 @@
+{
+  "task": "0b-6",
+  "generated_utc": "2026-12-01T13:09:11+00:00",
+  "edge_file_layer": "africa_airport_network.gpkg::edges",
+  "route_edges": 1034,
+  "all_route_columns": [
+    "id",
+    "from_id",
+    "to_id",
+    "name_1",
+    "name_2",
+    "Orig",
+    "Dest",
+    "from_iso3",
+    "to_iso3",
+    "TotalSeats",
+    "source"
+  ],
+  "node_file_layer": "africa_airport_network.gpkg::nodes",
+  "airport_nodes": 234,
+  "airport_nodes_with_non_null_geometry": 234,
+  "endpoint_resolution": {
+    "from_endpoint_edges_resolved_with_coordinates": 1034,
+    "to_endpoint_edges_resolved_with_coordinates": 1034,
+    "both_endpoints_resolved_with_coordinates": 1034,
+    "both_endpoints_resolution_pct": 100.0,
+    "unique_endpoint_ids": 135,
+    "unique_endpoint_ids_with_coordinates": 135,
+    "unique_endpoint_resolution_pct": 100.0,
+    "all_node_ids_count": 234
+  },
+  "route_attribute_null_pct": {
+    "id": 0.0,
+    "from_id": 0.0,
+    "to_id": 0.0,
+    "name_1": 0.0,
+    "name_2": 0.0,
+    "Orig": 0.0,
+    "Dest": 0.0,
+    "from_iso3": 0.0,
+    "to_iso3": 0.0,
+    "TotalSeats": 0.0,
+    "source": 0.0
+  },
+  "requested_route_attribute_groups": {
+    "seats": {
+      "TotalSeats": 0.0
+    },
+    "frequency": "UNKNOWN: no matching column in schema",
+    "airline": "UNKNOWN: no matching column in schema",
+    "distance": "UNKNOWN: no matching column in schema"
+  }
+}

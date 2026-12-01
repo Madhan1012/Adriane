@@ -1,0 +1,26 @@
+file,column,documented_unit,metadata_sheet,metadata_row,metadata_cell,metadata_cell_value,header_text
+africa_corridors_costs.csv,Unnamed: 0,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,Unnamed: 0
+africa_corridors_costs.csv,corridor_name,UNKNOWN,edges,33,B33,corridor_name,corridor_name
+africa_corridors_costs.csv,length_km,"number; length in meters (/km), per METADATA row text",edges,11,A11,length(/distance)_m (/km),length_km
+africa_corridors_costs.csv,min_capital_cost_USD_2025,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,min_capital_cost_USD_2025
+africa_corridors_costs.csv,max_capital_cost_USD_2025,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,max_capital_cost_USD_2025
+africa_corridors_costs.csv,median_capital_cost_USD_2025,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,median_capital_cost_USD_2025
+africa_corridors_costs.csv,min_OM_cost_USD_2025,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,min_OM_cost_USD_2025
+africa_corridors_costs.csv,max_OM_cost_USD_2025,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,max_OM_cost_USD_2025
+africa_corridors_costs.csv,median_OM_cost_USD_2025,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,median_OM_cost_USD_2025
+africa_corridors_costs.csv,investment_min_USD_2025,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,investment_min_USD_2025
+africa_corridors_costs.csv,investment_max_USD_2025,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,investment_max_USD_2025
+africa_corridors_costs.csv,investment_median_USD_2025,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,investment_median_USD_2025
+africa_rails_costs.csv,Unnamed: 0,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,Unnamed: 0
+africa_rails_costs.csv,line,UNKNOWN,edges,20,B20,line,line
+africa_rails_costs.csv,status,UNKNOWN,edges,21,B21,status,status
+africa_rails_costs.csv,length_km,"number; length in meters (/km), per METADATA row text",edges,11,A11,length(/distance)_m (/km),length_km
+africa_rails_costs.csv,min_capital_cost_USD_2025,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,min_capital_cost_USD_2025
+africa_rails_costs.csv,max_capital_cost_USD_2025,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,max_capital_cost_USD_2025
+africa_rails_costs.csv,median_capital_cost_USD_2025,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,median_capital_cost_USD_2025
+africa_rails_costs.csv,min_OM_cost_USD_2025,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,min_OM_cost_USD_2025
+africa_rails_costs.csv,max_OM_cost_USD_2025,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,max_OM_cost_USD_2025
+africa_rails_costs.csv,median_OM_cost_USD_2025,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,median_OM_cost_USD_2025
+africa_rails_costs.csv,investment_min_USD_2025,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,investment_min_USD_2025
+africa_rails_costs.csv,investment_max_USD_2025,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,investment_max_USD_2025
+africa_rails_costs.csv,investment_median_USD_2025,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,investment_median_USD_2025

@@ -1,0 +1,11 @@
+rank,countries,country_count,hubs_in_largest_component,hub_total,modes_present,contiguous_from_data
+1,AGO; COD; DZA; EGY; LBY; MAR; NGA; TZA,8,186,186,road; rail; air; sea; inland_waterway,TRUE
+2,AGO; COD; DZA; EGY; LBY; MAR; NGA; TUN,8,184,184,road; rail; air; sea; inland_waterway,TRUE
+3,AGO; COD; DZA; EGY; MAR; NGA; TUN; TZA,8,183,183,road; rail; air; sea; inland_waterway,TRUE
+4,AGO; COD; DZA; EGY; LBY; MAR; NGA; ZAF,8,183,184,road; rail; air; sea; inland_waterway,TRUE
+5,AGO; COD; DZA; EGY; MAR; NGA; TZA; ZAF,8,182,183,road; rail; air; sea; inland_waterway,TRUE
+6,AGO; COD; DZA; EGY; LBY; MAR; TUN; TZA,8,182,182,road; rail; air; sea; inland_waterway,TRUE
+7,AGO; COD; DZA; EGY; LBY; MAR; NGA; SDN,8,182,182,road; rail; air; sea; inland_waterway,TRUE
+8,AGO; COD; DZA; EGY; LBY; MAR; MOZ; NGA,8,182,185,road; rail; air; sea; inland_waterway,TRUE
+9,AGO; COD; DZA; EGY; MAR; NGA; SDN; TZA,8,181,181,road; rail; air; sea; inland_waterway,TRUE
+10,AGO; COD; DZA; EGY; MAR; MOZ; NGA; TZA,8,181,184,road; rail; air; sea; inland_waterway,TRUE

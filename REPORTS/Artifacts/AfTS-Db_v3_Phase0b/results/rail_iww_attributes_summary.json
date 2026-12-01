@@ -1,0 +1,169 @@
+{
+  "task": "0b-4",
+  "generated_utc": "2026-12-01T13:09:08+00:00",
+  "layers": {
+    "rail": {
+      "file_layer": "africa_railways_network.gpkg::edges",
+      "rows": 51452,
+      "all_non_geometry_columns": [
+        "id",
+        "from_id",
+        "to_id",
+        "infra",
+        "gauge",
+        "line",
+        "status",
+        "mode",
+        "structure",
+        "speed_freight",
+        "speed_passenger",
+        "electrified",
+        "length_m",
+        "component",
+        "country",
+        "from_iso3",
+        "to_iso3",
+        "comment",
+        "source"
+      ],
+      "all_column_null_pct": {
+        "id": 0.0,
+        "from_id": 0.0,
+        "to_id": 0.0,
+        "infra": 1.9552203995957398,
+        "gauge": 0.0019435590453237969,
+        "line": 0.0,
+        "status": 0.0,
+        "mode": 0.0,
+        "structure": 87.96548239135505,
+        "speed_freight": 97.75324574360569,
+        "speed_passenger": 99.18176164191868,
+        "electrified": 1.9474461634144444,
+        "length_m": 0.0,
+        "component": 0.0,
+        "country": 0.0,
+        "from_iso3": 0.0077742361812951875,
+        "to_iso3": 0.005830677135971391,
+        "comment": 9.3679545984607,
+        "source": 0.0
+      },
+      "targeted_null_pct": {
+        "speed": {
+          "speed_freight": 97.75324574360569,
+          "speed_passenger": 99.18176164191868
+        },
+        "gauge": {
+          "gauge": 0.0019435590453237969
+        },
+        "status_operational": {
+          "status": 0.0,
+          "electrified": 1.9474461634144444
+        },
+        "track_count": "UNKNOWN: no matching column in schema"
+      },
+      "status_distinct_values": {
+        "status": [
+          {
+            "value": "open",
+            "count": 42498
+          },
+          {
+            "value": "disused",
+            "count": 4646
+          },
+          {
+            "value": "rehabilitation",
+            "count": 1964
+          },
+          {
+            "value": "proposed",
+            "count": 515
+          },
+          {
+            "value": "abandoned",
+            "count": 508
+          },
+          {
+            "value": "unknown",
+            "count": 471
+          },
+          {
+            "value": "construction",
+            "count": 435
+          },
+          {
+            "value": "razed",
+            "count": 172
+          },
+          {
+            "value": "planned",
+            "count": 125
+          },
+          {
+            "value": "suspended",
+            "count": 118
+          }
+        ],
+        "electrified": [
+          {
+            "value": "tbc",
+            "count": 45419
+          },
+          {
+            "value": "y",
+            "count": 4639
+          },
+          {
+            "value": "UNKNOWN",
+            "count": 1002
+          },
+          {
+            "value": "n",
+            "count": 392
+          }
+        ]
+      }
+    },
+    "inland_waterway": {
+      "file_layer": "africa_iww_network.gpkg::edges",
+      "rows": 1463,
+      "all_non_geometry_columns": [
+        "id",
+        "from_id",
+        "to_id",
+        "from_infra",
+        "to_infra",
+        "from_iso_a3",
+        "to_iso_a3",
+        "component",
+        "length_m",
+        "from_waterbody",
+        "to_waterbody",
+        "source"
+      ],
+      "all_column_null_pct": {
+        "id": 0.0,
+        "from_id": 0.0,
+        "to_id": 0.0,
+        "from_infra": 0.0,
+        "to_infra": 0.0,
+        "from_iso_a3": 0.0,
+        "to_iso_a3": 0.0,
+        "component": 0.0,
+        "length_m": 0.0,
+        "from_waterbody": 87.76486671223513,
+        "to_waterbody": 93.91660970608339,
+        "source": 0.0
+      },
+      "targeted_null_pct": {
+        "speed": "UNKNOWN: no matching column in schema",
+        "gauge": "UNKNOWN: no matching column in schema",
+        "status_operational": "UNKNOWN: no matching column in schema",
+        "track_count": "UNKNOWN: no matching column in schema"
+      },
+      "status_distinct_values": {},
+      "speed_depth_draught_capacity_fields": [],
+      "speed_depth_draught_capacity_result": "UNKNOWN: no matching column in schema"
+    }
+  }
+}

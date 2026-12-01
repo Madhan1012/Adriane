@@ -1,0 +1,35 @@
+generated_utc: 2026-12-01T12:45:33+00:00
+os_platform: Linux-7.3.6-arch1-1-x86_64-with-glibc2.44
+os_release: 7.3.6-arch1-1
+machine: x86_64
+processor: UNKNOWN
+python_executable: /home/madhan/miniconda3/envs/ard/bin/python
+python_version: 3.12.16 | packaged by Anaconda, Inc. | (main, Oct 26 2026, 20:21:38) [GCC 14.3.0]
+packages:
+  pandas: 3.1.2
+  geopandas: 1.2.0
+  pyogrio: 0.13.0
+  shapely: 2.2.0
+  openpyxl: 3.1.5
+  networkx: 3.7
+  numpy: 2.5.5
+phase0_random_seed: 20261201
+data_dir: /home/madhan/Projects/Ariadne/data/raw/afts-db
+data_write_policy: read-only; Phase 0 scripts do not write to data_dir
+files:
+  name | size_bytes | mtime_utc | md5_actual | md5_expected | status
+  METADATA.xlsx | 22323 | 2026-12-01T11:44:35+00:00 | 4b8ce35d0336256aa6bf861a3959eaaf | 4b8ce35d0336256aa6bf861a3959eaaf | MATCH
+  africa_airport_network.gpkg | 671744 | 2026-12-01T11:45:18+00:00 | f7cc52ae43183825c2ab9e7ca753d93e | f7cc52ae43183825c2ab9e7ca753d93e | MATCH
+  africa_airport_ourairport.gpkg | 159744 | 2026-12-01T11:46:03+00:00 | 7198252a86cb9f53c54f08b3a63a8131 | 7198252a86cb9f53c54f08b3a63a8131 | MATCH
+  africa_corridors_costs.csv | 9066 | 2026-12-01T11:46:15+00:00 | 84109a246a1011e8572c60925321586a | 84109a246a1011e8572c60925321586a | MATCH
+  africa_iww_network.gpkg | 1564672 | 2026-12-01T11:44:47+00:00 | 05eb9309407af42a0375eec27ce5f2c9 | 05eb9309407af42a0375eec27ce5f2c9 | MATCH
+  africa_maritime_network.gpkg | 532480 | 2026-12-01T11:47:02+00:00 | 6ab2a3c7a1e073ca807973b0f9c2143f | 6ab2a3c7a1e073ca807973b0f9c2143f | MATCH
+  africa_multimodal.gpkg | 2441216 | 2026-12-01T11:47:14+00:00 | 5d49a52df057ee82e33d6f974029e0a6 | 5d49a52df057ee82e33d6f974029e0a6 | MATCH
+  africa_rails_costs.csv | 99099 | 2026-12-01T11:47:37+00:00 | 5e4c6234c5c90260536c6f03093afc87 | 5e4c6234c5c90260536c6f03093afc87 | MATCH
+  africa_railways_network.gpkg | 52715520 | 2026-12-01T11:49:28+00:00 | f243222394e1db6a5f719f34570a92a9 | f243222394e1db6a5f719f34570a92a9 | MATCH
+  africa_roads_network.gpkg | 1639739392 | 2026-12-01T12:14:54+00:00 | 36d858f938395f7fbfc270e35977f56c | 36d858f938395f7fbfc270e35977f56c | MATCH
+expected_file_count: 10
+actual_file_count: 10
+missing_files: NONE
+extra_files: NONE
+all_md5_match: True

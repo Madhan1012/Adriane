@@ -1,0 +1,6 @@
+mode,node_count,nodes_in_largest_component,fraction_in_largest_component
+airport,234,228,0.9743589743589743
+maritime,320,320,1.0
+inland_waterway,1445,1445,1.0
+rail,51348,50626,0.9859390823401106
+road,2110882,2066867,0.9791485265400909

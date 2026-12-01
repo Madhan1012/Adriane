@@ -1,0 +1,686 @@
+{
+  "generated_utc": "2026-12-01T12:45:39+00:00",
+  "airport_network": {
+    "file": "africa_airport_network.gpkg",
+    "nodes": {
+      "rows": 234,
+      "crs": "EPSG:4326",
+      "columns": [
+        "id",
+        "name",
+        "infra",
+        "country",
+        "iso3",
+        "iata_code",
+        "TotalSeats",
+        "source",
+        "geometry"
+      ],
+      "unique_ids": 234,
+      "duplicate_id_rows": 0,
+      "null_iata_code": 0,
+      "TotalSeats": {
+        "non_null": 233,
+        "null_or_non_numeric": 1,
+        "zeros": 0,
+        "negative": 0,
+        "min": 47.663,
+        "p25": 3917.032,
+        "median": 32237.52,
+        "p75": 315277.746,
+        "max": 11260448.74,
+        "mean": 434026.30748068664
+      },
+      "country": {
+        "non_null": 234,
+        "null": 0,
+        "distinct": 58,
+        "top_values": [
+          {
+            "value": "Algeria",
+            "count": 18
+          },
+          {
+            "value": "Morocco",
+            "count": 14
+          },
+          {
+            "value": "Egypt",
+            "count": 13
+          },
+          {
+            "value": "Mozambique",
+            "count": 12
+          },
+          {
+            "value": "Democratic Republic of the Congo",
+            "count": 10
+          },
+          {
+            "value": "Tunisia",
+            "count": 8
+          },
+          {
+            "value": "Madagascar",
+            "count": 8
+          },
+          {
+            "value": "Libya",
+            "count": 8
+          },
+          {
+            "value": "South Africa",
+            "count": 8
+          },
+          {
+            "value": "Nigeria",
+            "count": 7
+          },
+          {
+            "value": "Somalia",
+            "count": 7
+          },
+          {
+            "value": "Tanzania",
+            "count": 7
+          },
+          {
+            "value": "Sudan",
+            "count": 6
+          },
+          {
+            "value": "Cameroon",
+            "count": 6
+          },
+          {
+            "value": "Kenya",
+            "count": 6
+          },
+          {
+            "value": "Angola",
+            "count": 5
+          },
+          {
+            "value": "Senegal",
+            "count": 5
+          },
+          {
+            "value": "Ethiopia",
+            "count": 4
+          },
+          {
+            "value": "Cape Verde",
+            "count": 4
+          },
+          {
+            "value": "Mauritania",
+            "count": 4
+          }
+        ]
+      },
+      "iso3": {
+        "non_null": 234,
+        "null": 0,
+        "distinct": 57,
+        "top_values": [
+          {
+            "value": "DZA",
+            "count": 18
+          },
+          {
+            "value": "MAR",
+            "count": 14
+          },
+          {
+            "value": "EGY",
+            "count": 13
+          },
+          {
+            "value": "MOZ",
+            "count": 12
+          },
+          {
+            "value": "COD",
+            "count": 9
+          },
+          {
+            "value": "TUN",
+            "count": 8
+          },
+          {
+            "value": "MDG",
+            "count": 8
+          },
+          {
+            "value": "LBY",
+            "count": 8
+          },
+          {
+            "value": "ZAF",
+            "count": 8
+          },
+          {
+            "value": "NGA",
+            "count": 7
+          },
+          {
+            "value": "SOM",
+            "count": 7
+          },
+          {
+            "value": "TZA",
+            "count": 7
+          },
+          {
+            "value": "SDN",
+            "count": 6
+          },
+          {
+            "value": "CMR",
+            "count": 6
+          },
+          {
+            "value": "KEN",
+            "count": 6
+          },
+          {
+            "value": "AGO",
+            "count": 5
+          },
+          {
+            "value": "SEN",
+            "count": 5
+          },
+          {
+            "value": "ETH",
+            "count": 4
+          },
+          {
+            "value": "CPV",
+            "count": 4
+          },
+          {
+            "value": "MRT",
+            "count": 4
+          }
+        ]
+      },
+      "infra": {
+        "non_null": 234,
+        "null": 0,
+        "distinct": 1,
+        "top_values": [
+          {
+            "value": "airport",
+            "count": 234
+          }
+        ]
+      },
+      "source": {
+        "non_null": 234,
+        "null": 0,
+        "distinct": 1,
+        "top_values": [
+          {
+            "value": "['World Bank Group. Global Airports: Locations of airports with international travel. https://datacatalog.worldbank.org/search/dataset/0038117/Global-Airports (2020).', 'OurAirports. Airport data. https://ourairports.com/ (accessed June 2025).', 'Modelled']",
+            "count": 234
+          }
+        ]
+      }
+    },
+    "edges": {
+      "rows": 1034,
+      "crs": "EPSG:4326",
+      "columns": [
+        "id",
+        "from_id",
+        "to_id",
+        "name_1",
+        "name_2",
+        "Orig",
+        "Dest",
+        "from_iso3",
+        "to_iso3",
+        "TotalSeats",
+        "source",
+        "geometry"
+      ],
+      "duplicate_id_rows": 0,
+      "duplicate_from_to_pairs": 0,
+      "self_loops": 0,
+      "from_id_missing_in_nodes": 0,
+      "to_id_missing_in_nodes": 0,
+      "from_iata_missing_in_nodes": 0,
+      "to_iata_missing_in_nodes": 0,
+      "name_1_mismatch_vs_nodes": 0,
+      "name_2_mismatch_vs_nodes": 0,
+      "from_iso3_mismatch_vs_nodes": 0,
+      "to_iso3_mismatch_vs_nodes": 0,
+      "cross_border_edges": 1028,
+      "TotalSeats": {
+        "non_null": 1034,
+        "null_or_non_numeric": 0,
+        "zeros": 0,
+        "negative": 0,
+        "min": 47.663000000000004,
+        "p25": 6208.10575,
+        "median": 15967.105,
+        "p75": 41250.159999999996,
+        "max": 367369.07200000004,
+        "mean": 35739.443057059965
+      },
+      "source": {
+        "non_null": 1034,
+        "null": 0,
+        "distinct": 1,
+        "top_values": [
+          {
+            "value": "['World Bank Group. Global Airports: Locations of airports with international travel. https://datacatalog.worldbank.org/search/dataset/0038117/Global-Airports (2020).']",
+            "count": 1034
+          }
+        ]
+      },
+      "random_sample_seed": 20261201,
+      "random_sample": [
+        {
+          "id": "airporte_33530",
+          "from_id": "airportn_1554",
+          "to_id": "airportn_84",
+          "name_1": "Pamandzi International",
+          "name_2": "Ivato International",
+          "Orig": "DZA",
+          "Dest": "TNR",
+          "from_iso3": "COM",
+          "to_iso3": "MDG",
+          "TotalSeats": 7231.776999999999,
+          "source": "['World Bank Group. Global Airports: Locations of airports with international travel. https://datacatalog.worldbank.org/search/dataset/0038117/Global-Airports (2020).']"
+        },
+        {
+          "id": "airporte_75175",
+          "from_id": "airportn_162",
+          "to_id": "airportn_33",
+          "name_1": "Nsimalen Intl",
+          "name_2": "Bole International",
+          "Orig": "NSI",
+          "Dest": "ADD",
+          "from_iso3": "CMR",
+          "to_iso3": "ETH",
+          "TotalSeats": 31214.932,
+          "source": "['World Bank Group. Global Airports: Locations of airports with international travel. https://datacatalog.worldbank.org/search/dataset/0038117/Global-Airports (2020).']"
+        },
+        {
+          "id": "airporte_59095",
+          "from_id": "airportn_66",
+          "to_id": "airportn_108",
+          "name_1": "G. Eyadema International",
+          "name_2": "Leon M'ba International",
+          "Orig": "LFW",
+          "Dest": "LBV",
+          "from_iso3": "TGO",
+          "to_iso3": "GAB",
+          "TotalSeats": 18826.885,
+          "source": "['World Bank Group. Global Airports: Locations of airports with international travel. https://datacatalog.worldbank.org/search/dataset/0038117/Global-Airports (2020).']"
+        },
+        {
+          "id": "airporte_92524",
+          "from_id": "airportn_47",
+          "to_id": "airportn_198",
+          "name_1": "Carthage",
+          "name_2": "Senou International",
+          "Orig": "TUN",
+          "Dest": "BKO",
+          "from_iso3": "TUN",
+          "to_iso3": "MLI",
+          "TotalSeats": 14294.567,
+          "source": "['World Bank Group. Global Airports: Locations of airports with international travel. https://datacatalog.worldbank.org/search/dataset/0038117/Global-Airports (2020).']"
+        },
+        {
+          "id": "airporte_5255",
+          "from_id": "airportn_3",
+          "to_id": "airportn_145",
+          "name_1": "Agadir-Al Massira Airport",
+          "name_2": "Mpoko International Airport",
+          "Orig": "AGA",
+          "Dest": "BGF",
+          "from_iso3": "MAR",
+          "to_iso3": "CAF",
+          "TotalSeats": 4112.017,
+          "source": "['World Bank Group. Global Airports: Locations of airports with international travel. https://datacatalog.worldbank.org/search/dataset/0038117/Global-Airports (2020).']"
+        },
+        {
+          "id": "airporte_72507",
+          "from_id": "airportn_85",
+          "to_id": "airportn_164",
+          "name_1": "Jomo Kenyatta Intl",
+          "name_2": "O.R. Tambo International Airport",
+          "Orig": "NBO",
+          "Dest": "JNB",
+          "from_iso3": "KEN",
+          "to_iso3": "ZAF",
+          "TotalSeats": 273338.63899999997,
+          "source": "['World Bank Group. Global Airports: Locations of airports with international travel. https://datacatalog.worldbank.org/search/dataset/0038117/Global-Airports (2020).']"
+        },
+        {
+          "id": "airporte_10682",
+          "from_id": "airportn_29",
+          "to_id": "airportn_34",
+          "name_1": "Benina Intl",
+          "name_2": "Borg el Arab Airport",
+          "Orig": "BEN",
+          "Dest": "HBE",
+          "from_iso3": "LBY",
+          "to_iso3": "EGY",
+          "TotalSeats": 53438.889,
+          "source": "['World Bank Group. Global Airports: Locations of airports with international travel. https://datacatalog.worldbank.org/search/dataset/0038117/Global-Airports (2020).']"
+        },
+        {
+          "id": "airporte_73821",
+          "from_id": "airportn_55",
+          "to_id": "airportn_141",
+          "name_1": "Diori Hamani International Airport",
+          "name_2": "Mohammed V",
+          "Orig": "NIM",
+          "Dest": "CMN",
+          "from_iso3": "NER",
+          "to_iso3": "MAR",
+          "TotalSeats": 25023.075,
+          "source": "['World Bank Group. Global Airports: Locations of airports with international travel. https://datacatalog.worldbank.org/search/dataset/0038117/Global-Airports (2020).']"
+        },
+        {
+          "id": "airporte_75281",
+          "from_id": "airportn_162",
+          "to_id": "airportn_66",
+          "name_1": "Nsimalen Intl",
+          "name_2": "G. Eyadema International",
+          "Orig": "NSI",
+          "Dest": "LFW",
+          "from_iso3": "CMR",
+          "to_iso3": "TGO",
+          "TotalSeats": 8302.028,
+          "source": "['World Bank Group. Global Airports: Locations of airports with international travel. https://datacatalog.worldbank.org/search/dataset/0038117/Global-Airports (2020).']"
+        },
+        {
+          "id": "airporte_17852",
+          "from_id": "airportn_44",
+          "to_id": "airportn_96",
+          "name_1": "Cairo International Airport",
+          "name_2": "Kigali International Airport",
+          "Orig": "CAI",
+          "Dest": "KGL",
+          "from_iso3": "EGY",
+          "to_iso3": "RWA",
+          "TotalSeats": 10676.511999999999,
+          "source": "['World Bank Group. Global Airports: Locations of airports with international travel. https://datacatalog.worldbank.org/search/dataset/0038117/Global-Airports (2020).']"
+        },
+        {
+          "id": "airporte_59034",
+          "from_id": "airportn_66",
+          "to_id": "airportn_115",
+          "name_1": "G. Eyadema International",
+          "name_2": "Lungi International",
+          "Orig": "LFW",
+          "Dest": "FNA",
+          "from_iso3": "TGO",
+          "to_iso3": "SLE",
+          "TotalSeats": 8817.655,
+          "source": "['World Bank Group. Global Airports: Locations of airports with international travel. https://datacatalog.worldbank.org/search/dataset/0038117/Global-Airports (2020).']"
+        },
+        {
+          "id": "airporte_66914",
+          "from_id": "airportn_137",
+          "to_id": "airportn_55",
+          "name_1": "Mitiga, Tripoli Airport",
+          "name_2": "Diori Hamani International Airport",
+          "Orig": "MJI",
+          "Dest": "NIM",
+          "from_iso3": "LBY",
+          "to_iso3": "NER",
+          "TotalSeats": 5810.553000000001,
+          "source": "['World Bank Group. Global Airports: Locations of airports with international travel. https://datacatalog.worldbank.org/search/dataset/0038117/Global-Airports (2020).']"
+        },
+        {
+          "id": "airporte_72913",
+          "from_id": "airportn_85",
+          "to_id": "airportn_173",
+          "name_1": "Jomo Kenyatta Intl",
+          "name_2": "Pemba",
+          "Orig": "NBO",
+          "Dest": "POL",
+          "from_iso3": "KEN",
+          "to_iso3": "MOZ",
+          "TotalSeats": 6417.173000000001,
+          "source": "['World Bank Group. Global Airports: Locations of airports with international travel. https://datacatalog.worldbank.org/search/dataset/0038117/Global-Airports (2020).']"
+        },
+        {
+          "id": "airporte_1186",
+          "from_id": "airportn_158",
+          "to_id": "airportn_57",
+          "name_1": "Nnamdi Azikiwe International Airport",
+          "name_2": "Douala International",
+          "Orig": "ABV",
+          "Dest": "DLA",
+          "from_iso3": "NGA",
+          "to_iso3": "CMR",
+          "TotalSeats": 2690.7929999999997,
+          "source": "['World Bank Group. Global Airports: Locations of airports with international travel. https://datacatalog.worldbank.org/search/dataset/0038117/Global-Airports (2020).']"
+        },
+        {
+          "id": "airporte_71802",
+          "from_id": "airportn_85",
+          "to_id": "airportn_57",
+          "name_1": "Jomo Kenyatta Intl",
+          "name_2": "Douala International",
+          "Orig": "NBO",
+          "Dest": "DLA",
+          "from_iso3": "KEN",
+          "to_iso3": "CMR",
+          "TotalSeats": 17414.327,
+          "source": "['World Bank Group. Global Airports: Locations of airports with international travel. https://datacatalog.worldbank.org/search/dataset/0038117/Global-Airports (2020).']"
+        },
+        {
+          "id": "airporte_42265",
+          "from_id": "airportn_1731",
+          "to_id": "airportn_46",
+          "name_1": "Saint Helena",
+          "name_2": "Cape Town Intl.",
+          "Orig": "HLE",
+          "Dest": "CPT",
+          "from_iso3": "SHN",
+          "to_iso3": "ZAF",
+          "TotalSeats": 424.634,
+          "source": "['World Bank Group. Global Airports: Locations of airports with international travel. https://datacatalog.worldbank.org/search/dataset/0038117/Global-Airports (2020).']"
+        },
+        {
+          "id": "airporte_28009",
+          "from_id": "airportn_57",
+          "to_id": "airportn_108",
+          "name_1": "Douala International",
+          "name_2": "Leon M'ba International",
+          "Orig": "DLA",
+          "Dest": "LBV",
+          "from_iso3": "CMR",
+          "to_iso3": "GAB",
+          "TotalSeats": 42935.697,
+          "source": "['World Bank Group. Global Airports: Locations of airports with international travel. https://datacatalog.worldbank.org/search/dataset/0038117/Global-Airports (2020).']"
+        },
+        {
+          "id": "airporte_23089",
+          "from_id": "airportn_43",
+          "to_id": "airportn_63",
+          "name_1": "Cadjehoun",
+          "name_2": "Felix Houphouet-Boigny",
+          "Orig": "COO",
+          "Dest": "ABJ",
+          "from_iso3": "BEN",
+          "to_iso3": "CIV",
+          "TotalSeats": 114733.507,
+          "source": "['World Bank Group. Global Airports: Locations of airports with international travel. https://datacatalog.worldbank.org/search/dataset/0038117/Global-Airports (2020).']"
+        },
+        {
+          "id": "airporte_61683",
+          "from_id": "airportn_91",
+          "to_id": "airportn_113",
+          "name_1": "Kamuzu Intl",
+          "name_2": "Luano",
+          "Orig": "LLW",
+          "Dest": "FBM",
+          "from_iso3": "MWI",
+          "to_iso3": "COD",
+          "TotalSeats": 3193.421,
+          "source": "['World Bank Group. Global Airports: Locations of airports with international travel. https://datacatalog.worldbank.org/search/dataset/0038117/Global-Airports (2020).']"
+        },
+        {
+          "id": "airporte_53066",
+          "from_id": "airportn_96",
+          "to_id": "airportn_43",
+          "name_1": "Kigali International Airport",
+          "name_2": "Cadjehoun",
+          "Orig": "KGL",
+          "Dest": "COO",
+          "from_iso3": "RWA",
+          "to_iso3": "BEN",
+          "TotalSeats": 13804.938,
+          "source": "['World Bank Group. Global Airports: Locations of airports with international travel. https://datacatalog.worldbank.org/search/dataset/0038117/Global-Airports (2020).']"
+        }
+      ]
+    }
+  },
+  "ourairports": {
+    "file": "africa_airport_ourairport.gpkg",
+    "rows": 210,
+    "crs": "EPSG:4326",
+    "columns": [
+      "id",
+      "ident",
+      "type",
+      "name",
+      "latitude_deg",
+      "longitude_deg",
+      "elevation_ft",
+      "continent",
+      "iso_country",
+      "iso_region",
+      "municipality",
+      "scheduled_service",
+      "icao_code",
+      "iata_code",
+      "gps_code",
+      "local_code",
+      "home_link",
+      "wikipedia_link",
+      "keywords",
+      "geometry"
+    ],
+    "unique_ident": 210,
+    "null_iata_code": 0,
+    "scheduled_service": {
+      "non_null": 210,
+      "null": 0,
+      "distinct": 2,
+      "top_values": [
+        {
+          "value": "True",
+          "count": 189
+        },
+        {
+          "value": "False",
+          "count": 21
+        }
+      ]
+    },
+    "iso_country": {
+      "non_null": 210,
+      "null": 0,
+      "distinct": 58,
+      "top_values": [
+        {
+          "value": "DZ",
+          "count": 18
+        },
+        {
+          "value": "MZ",
+          "count": 12
+        },
+        {
+          "value": "MA",
+          "count": 12
+        },
+        {
+          "value": "EG",
+          "count": 10
+        },
+        {
+          "value": "TN",
+          "count": 8
+        },
+        {
+          "value": "MG",
+          "count": 8
+        },
+        {
+          "value": "NG",
+          "count": 7
+        },
+        {
+          "value": "ZA",
+          "count": 6
+        },
+        {
+          "value": "CM",
+          "count": 6
+        },
+        {
+          "value": "CD",
+          "count": 6
+        },
+        {
+          "value": "KE",
+          "count": 6
+        },
+        {
+          "value": "SD",
+          "count": 6
+        },
+        {
+          "value": "AO",
+          "count": 5
+        },
+        {
+          "value": "SN",
+          "count": 5
+        },
+        {
+          "value": "LY",
+          "count": 5
+        },
+        {
+          "value": "TZ",
+          "count": 5
+        },
+        {
+          "value": "NE",
+          "count": 4
+        },
+        {
+          "value": "BW",
+          "count": 4
+        },
+        {
+          "value": "ZM",
+          "count": 4
+        },
+        {
+          "value": "NA",
+          "count": 4
+        }
+      ]
+    }
+  },
+  "overlap": {
+    "airport_network_iata_codes": 234,
+    "ourairports_iata_codes": 210,
+    "iata_overlap_count": 210,
+    "iata_overlap_fraction_of_airport_network": 0.8974358974358975,
+    "ident_overlap_count": 3
+  }
+}

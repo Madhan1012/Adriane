@@ -1,0 +1,1249 @@
+{
+  "generated_utc": "2026-12-01T12:45:40+00:00",
+  "layers": {
+    "nodes": {
+      "file": "africa_roads_network.gpkg",
+      "layer": "nodes",
+      "full_feature_count_from_read_info": 2110882,
+      "sample_rows_requested": 5000,
+      "sample_rows_obtained": 5000,
+      "crs": "EPSG:4326",
+      "geometry_type": "Point",
+      "full_layer_bounds": [
+        -25.2456629,
+        -34.82845239999999,
+        57.80541030000001,
+        37.30106330000002
+      ],
+      "full_layer_schema": {
+        "id": "object",
+        "iso3": "object",
+        "component": "float64",
+        "source": "object"
+      },
+      "sample_columns": {
+        "id": {
+          "non_null": 5000,
+          "null": 0,
+          "distinct": 5000,
+          "top_values": [
+            {
+              "value": "africa-latest_5_0",
+              "count": 1
+            },
+            {
+              "value": "africa-latest_5_1",
+              "count": 1
+            },
+            {
+              "value": "africa-latest_5_2",
+              "count": 1
+            },
+            {
+              "value": "africa-latest_5_3",
+              "count": 1
+            },
+            {
+              "value": "africa-latest_5_4",
+              "count": 1
+            },
+            {
+              "value": "africa-latest_5_5",
+              "count": 1
+            },
+            {
+              "value": "africa-latest_5_6",
+              "count": 1
+            },
+            {
+              "value": "africa-latest_5_7",
+              "count": 1
+            },
+            {
+              "value": "africa-latest_5_8",
+              "count": 1
+            },
+            {
+              "value": "africa-latest_5_9",
+              "count": 1
+            },
+            {
+              "value": "africa-latest_5_10",
+              "count": 1
+            },
+            {
+              "value": "africa-latest_5_11",
+              "count": 1
+            },
+            {
+              "value": "africa-latest_5_12",
+              "count": 1
+            },
+            {
+              "value": "africa-latest_5_13",
+              "count": 1
+            },
+            {
+              "value": "africa-latest_5_14",
+              "count": 1
+            },
+            {
+              "value": "africa-latest_5_15",
+              "count": 1
+            },
+            {
+              "value": "africa-latest_5_16",
+              "count": 1
+            },
+            {
+              "value": "africa-latest_5_17",
+              "count": 1
+            },
+            {
+              "value": "africa-latest_5_18",
+              "count": 1
+            },
+            {
+              "value": "africa-latest_5_19",
+              "count": 1
+            }
+          ]
+        },
+        "iso3": {
+          "non_null": 5000,
+          "null": 0,
+          "distinct": 3,
+          "top_values": [
+            {
+              "value": "SEN",
+              "count": 2859
+            },
+            {
+              "value": "GMB",
+              "count": 1243
+            },
+            {
+              "value": "GNB",
+              "count": 898
+            }
+          ]
+        },
+        "component": {
+          "non_null": 5000,
+          "null": 0,
+          "distinct": 5,
+          "top_values": [
+            {
+              "value": "0.0",
+              "count": 4968
+            },
+            {
+              "value": "1.0",
+              "count": 26
+            },
+            {
+              "value": "2.0",
+              "count": 3
+            },
+            {
+              "value": "4.0",
+              "count": 2
+            },
+            {
+              "value": "3.0",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "non_null": 5000,
+            "null_or_non_numeric": 0,
+            "zeros": 4968,
+            "negative": 0,
+            "min": 0.0,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0,
+            "max": 4.0,
+            "mean": 0.0086
+          }
+        },
+        "source": {
+          "non_null": 5000,
+          "null": 0,
+          "distinct": 1,
+          "top_values": [
+            {
+              "value": "['Open Street Maps. Open Street Maps. https://download.geofabrik.de/ (2021).', 'Modelled']",
+              "count": 5000
+            }
+          ]
+        },
+        "geometry": {
+          "geometry_types": {
+            "Point": 5000
+          },
+          "null": 0
+        }
+      },
+      "sample_bounds": [
+        -16.8002717,
+        11.802209999999997,
+        -15.513932299999999,
+        13.333627499999993
+      ],
+      "load_policy": "schema from pyogrio.read_info plus first 5000 features only"
+    },
+    "edges": {
+      "file": "africa_roads_network.gpkg",
+      "layer": "edges",
+      "full_feature_count_from_read_info": 2246823,
+      "sample_rows_requested": 5000,
+      "sample_rows_obtained": 5000,
+      "crs": "EPSG:4326",
+      "geometry_type": "LineString",
+      "full_layer_bounds": [
+        -25.2456629,
+        -34.82845239999999,
+        57.80541030000001,
+        37.30106330000002
+      ],
+      "full_layer_schema": {
+        "id": "object",
+        "from_id": "object",
+        "to_id": "object",
+        "from_iso3": "object",
+        "to_iso3": "object",
+        "component": "float64",
+        "border_road": "int64",
+        "corridor_name": "object",
+        "length_m": "float64",
+        "osm_way_id": "float64",
+        "tag_highway": "object",
+        "tag_surface": "object",
+        "tag_bridge": "object",
+        "tag_maxspeed": "float64",
+        "tag_lanes": "float64",
+        "bridge": "bool",
+        "paved": "bool",
+        "material": "object",
+        "lanes": "float64",
+        "asset_type": "object",
+        "source": "object"
+      },
+      "sample_columns": {
+        "id": {
+          "non_null": 5000,
+          "null": 0,
+          "distinct": 5000,
+          "top_values": [
+            {
+              "value": "africa-latest_11_0",
+              "count": 1
+            },
+            {
+              "value": "africa-latest_11_1",
+              "count": 1
+            },
+            {
+              "value": "africa-latest_11_10",
+              "count": 1
+            },
+            {
+              "value": "africa-latest_11_100",
+              "count": 1
+            },
+            {
+              "value": "africa-latest_11_1000",
+              "count": 1
+            },
+            {
+              "value": "africa-latest_11_1001",
+              "count": 1
+            },
+            {
+              "value": "africa-latest_11_1002",
+              "count": 1
+            },
+            {
+              "value": "africa-latest_11_1003",
+              "count": 1
+            },
+            {
+              "value": "africa-latest_11_1004",
+              "count": 1
+            },
+            {
+              "value": "africa-latest_11_1005",
+              "count": 1
+            },
+            {
+              "value": "africa-latest_11_1006",
+              "count": 1
+            },
+            {
+              "value": "africa-latest_11_1007",
+              "count": 1
+            },
+            {
+              "value": "africa-latest_11_1008",
+              "count": 1
+            },
+            {
+              "value": "africa-latest_11_1009",
+              "count": 1
+            },
+            {
+              "value": "africa-latest_11_101",
+              "count": 1
+            },
+            {
+              "value": "africa-latest_11_1010",
+              "count": 1
+            },
+            {
+              "value": "africa-latest_11_1011",
+              "count": 1
+            },
+            {
+              "value": "africa-latest_11_1012",
+              "count": 1
+            },
+            {
+              "value": "africa-latest_11_1013",
+              "count": 1
+            },
+            {
+              "value": "africa-latest_11_1014",
+              "count": 1
+            }
+          ]
+        },
+        "from_id": {
+          "non_null": 5000,
+          "null": 0,
+          "distinct": 4359,
+          "top_values": [
+            {
+              "value": "africa-latest_11_1",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_11_514",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_11_839",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_11_135",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_11_456",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_11_1000",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_11_169",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_11_719",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_11_153",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_11_343",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_11_497",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_11_564",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_11_579",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_11_48",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_11_822",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_12_105",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_12_28",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_12_274",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_12_312",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_12_415",
+              "count": 3
+            }
+          ]
+        },
+        "to_id": {
+          "non_null": 5000,
+          "null": 0,
+          "distinct": 4430,
+          "top_values": [
+            {
+              "value": "africa-latest_11_350",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_11_177",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_11_30",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_11_332",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_11_337",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_11_381",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_11_395",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_11_413",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_11_447",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_11_114",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_11_89",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_11_765",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_12_144",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_12_27",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_12_249",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_12_275",
+              "count": 3
+            },
+            {
+              "value": "africa-latest_11_14",
+              "count": 2
+            },
+            {
+              "value": "africa-latest_11_694",
+              "count": 2
+            },
+            {
+              "value": "africa-latest_11_891",
+              "count": 2
+            },
+            {
+              "value": "africa-latest_11_9",
+              "count": 2
+            }
+          ]
+        },
+        "from_iso3": {
+          "non_null": 5000,
+          "null": 0,
+          "distinct": 10,
+          "top_values": [
+            {
+              "value": "SHN",
+              "count": 1988
+            },
+            {
+              "value": "CIV",
+              "count": 947
+            },
+            {
+              "value": "SLE",
+              "count": 666
+            },
+            {
+              "value": "GIN",
+              "count": 466
+            },
+            {
+              "value": "MLI",
+              "count": 339
+            },
+            {
+              "value": "BFA",
+              "count": 184
+            },
+            {
+              "value": "SEN",
+              "count": 163
+            },
+            {
+              "value": "GNB",
+              "count": 109
+            },
+            {
+              "value": "LBR",
+              "count": 93
+            },
+            {
+              "value": "GMB",
+              "count": 45
+            }
+          ]
+        },
+        "to_iso3": {
+          "non_null": 5000,
+          "null": 0,
+          "distinct": 10,
+          "top_values": [
+            {
+              "value": "SHN",
+              "count": 1988
+            },
+            {
+              "value": "CIV",
+              "count": 948
+            },
+            {
+              "value": "SLE",
+              "count": 666
+            },
+            {
+              "value": "GIN",
+              "count": 466
+            },
+            {
+              "value": "MLI",
+              "count": 338
+            },
+            {
+              "value": "BFA",
+              "count": 184
+            },
+            {
+              "value": "SEN",
+              "count": 163
+            },
+            {
+              "value": "GNB",
+              "count": 109
+            },
+            {
+              "value": "LBR",
+              "count": 93
+            },
+            {
+              "value": "GMB",
+              "count": 45
+            }
+          ]
+        },
+        "component": {
+          "non_null": 5000,
+          "null": 0,
+          "distinct": 4,
+          "top_values": [
+            {
+              "value": "0.0",
+              "count": 3011
+            },
+            {
+              "value": "26.0",
+              "count": 1182
+            },
+            {
+              "value": "27.0",
+              "count": 806
+            },
+            {
+              "value": "31.0",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "non_null": 5000,
+            "null_or_non_numeric": 0,
+            "zeros": 3011,
+            "negative": 0,
+            "min": 0.0,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 26.0,
+            "max": 31.0,
+            "mean": 10.505
+          }
+        },
+        "border_road": {
+          "non_null": 5000,
+          "null": 0,
+          "distinct": 2,
+          "top_values": [
+            {
+              "value": "0",
+              "count": 4997
+            },
+            {
+              "value": "1",
+              "count": 3
+            }
+          ],
+          "numeric": {
+            "non_null": 5000,
+            "null_or_non_numeric": 0,
+            "zeros": 4997,
+            "negative": 0,
+            "min": 0.0,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0,
+            "max": 1.0,
+            "mean": 0.0006
+          }
+        },
+        "corridor_name": {
+          "non_null": 293,
+          "null": 4707,
+          "distinct": 5,
+          "top_values": [
+            {
+              "value": "Bamako – San Pedro Corridor",
+              "count": 89
+            },
+            {
+              "value": "Dakar – Abidjan Corridor",
+              "count": 86
+            },
+            {
+              "value": "Dakar – Bamako – Ouagadougou – Niamey Corridor",
+              "count": 83
+            },
+            {
+              "value": "Tema – Ouagadougou Corridor",
+              "count": 25
+            },
+            {
+              "value": "Dakar - Ndjamena Corridor",
+              "count": 10
+            }
+          ]
+        },
+        "length_m": {
+          "non_null": 5000,
+          "null": 0,
+          "distinct": 5000,
+          "top_values": [
+            {
+              "value": "55.3389907964375",
+              "count": 1
+            },
+            {
+              "value": "103.43328884194085",
+              "count": 1
+            },
+            {
+              "value": "110.18616745509632",
+              "count": 1
+            },
+            {
+              "value": "574.7958283243879",
+              "count": 1
+            },
+            {
+              "value": "233.00731493974877",
+              "count": 1
+            },
+            {
+              "value": "20.016864763875816",
+              "count": 1
+            },
+            {
+              "value": "452.680950925772",
+              "count": 1
+            },
+            {
+              "value": "853.799742971508",
+              "count": 1
+            },
+            {
+              "value": "603.1763603830699",
+              "count": 1
+            },
+            {
+              "value": "603.3503989847782",
+              "count": 1
+            },
+            {
+              "value": "906.006118855533",
+              "count": 1
+            },
+            {
+              "value": "266.1161914558143",
+              "count": 1
+            },
+            {
+              "value": "23.236827081587222",
+              "count": 1
+            },
+            {
+              "value": "269.6490297512394",
+              "count": 1
+            },
+            {
+              "value": "371.52517526732674",
+              "count": 1
+            },
+            {
+              "value": "33.25334609245213",
+              "count": 1
+            },
+            {
+              "value": "72.82134458414917",
+              "count": 1
+            },
+            {
+              "value": "297.6629648487472",
+              "count": 1
+            },
+            {
+              "value": "283.3316535139621",
+              "count": 1
+            },
+            {
+              "value": "238.04937243780253",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "non_null": 5000,
+            "null_or_non_numeric": 0,
+            "zeros": 0,
+            "negative": 0,
+            "min": 1.1586807399717562,
+            "p25": 44.447857005365705,
+            "median": 107.88181196963083,
+            "p75": 294.0312939786753,
+            "max": 25747.294859321384,
+            "mean": 398.22239153464824
+          }
+        },
+        "osm_way_id": {
+          "non_null": 5000,
+          "null": 0,
+          "distinct": 1589,
+          "top_values": [
+            {
+              "value": "680261839.0",
+              "count": 79
+            },
+            {
+              "value": "684657239.0",
+              "count": 74
+            },
+            {
+              "value": "682693183.0",
+              "count": 67
+            },
+            {
+              "value": "149723157.0",
+              "count": 53
+            },
+            {
+              "value": "675468233.0",
+              "count": 49
+            },
+            {
+              "value": "682694705.0",
+              "count": 46
+            },
+            {
+              "value": "37791198.0",
+              "count": 44
+            },
+            {
+              "value": "146630799.0",
+              "count": 44
+            },
+            {
+              "value": "680541720.0",
+              "count": 44
+            },
+            {
+              "value": "143406899.0",
+              "count": 41
+            },
+            {
+              "value": "682408440.0",
+              "count": 39
+            },
+            {
+              "value": "682644709.0",
+              "count": 39
+            },
+            {
+              "value": "681392411.0",
+              "count": 36
+            },
+            {
+              "value": "143408467.0",
+              "count": 35
+            },
+            {
+              "value": "149736686.0",
+              "count": 35
+            },
+            {
+              "value": "684325380.0",
+              "count": 35
+            },
+            {
+              "value": "149274669.0",
+              "count": 33
+            },
+            {
+              "value": "146630740.0",
+              "count": 32
+            },
+            {
+              "value": "684296516.0",
+              "count": 32
+            },
+            {
+              "value": "678395329.0",
+              "count": 31
+            }
+          ],
+          "numeric": {
+            "non_null": 5000,
+            "null_or_non_numeric": 0,
+            "zeros": 0,
+            "negative": 0,
+            "min": 5009058.0,
+            "p25": 143408467.0,
+            "median": 676244851.0,
+            "p75": 682694705.0,
+            "max": 1359854487.0,
+            "mean": 484711160.3734
+          }
+        },
+        "tag_highway": {
+          "non_null": 5000,
+          "null": 0,
+          "distinct": 8,
+          "top_values": [
+            {
+              "value": "secondary",
+              "count": 1101
+            },
+            {
+              "value": "primary",
+              "count": 1042
+            },
+            {
+              "value": "trunk",
+              "count": 794
+            },
+            {
+              "value": "residential",
+              "count": 595
+            },
+            {
+              "value": "track",
+              "count": 510
+            },
+            {
+              "value": "service",
+              "count": 399
+            },
+            {
+              "value": "tertiary",
+              "count": 381
+            },
+            {
+              "value": "unclassified",
+              "count": 178
+            }
+          ]
+        },
+        "tag_surface": {
+          "non_null": 3194,
+          "null": 1806,
+          "distinct": 8,
+          "top_values": [
+            {
+              "value": "asphalt",
+              "count": 1394
+            },
+            {
+              "value": "paved",
+              "count": 892
+            },
+            {
+              "value": "unpaved",
+              "count": 492
+            },
+            {
+              "value": "ground",
+              "count": 354
+            },
+            {
+              "value": "dirt",
+              "count": 41
+            },
+            {
+              "value": "sand",
+              "count": 17
+            },
+            {
+              "value": "pebblestone",
+              "count": 2
+            },
+            {
+              "value": "concrete",
+              "count": 2
+            }
+          ]
+        },
+        "tag_bridge": {
+          "non_null": 173,
+          "null": 4827,
+          "distinct": 1,
+          "top_values": [
+            {
+              "value": "yes",
+              "count": 173
+            }
+          ]
+        },
+        "tag_maxspeed": {
+          "non_null": 269,
+          "null": 4731,
+          "distinct": 8,
+          "top_values": [
+            {
+              "value": "90.0",
+              "count": 210
+            },
+            {
+              "value": "50.0",
+              "count": 17
+            },
+            {
+              "value": "80.0",
+              "count": 17
+            },
+            {
+              "value": "70.0",
+              "count": 13
+            },
+            {
+              "value": "55.0",
+              "count": 4
+            },
+            {
+              "value": "60.0",
+              "count": 3
+            },
+            {
+              "value": "100.0",
+              "count": 3
+            },
+            {
+              "value": "40.0",
+              "count": 2
+            }
+          ],
+          "numeric": {
+            "non_null": 269,
+            "null_or_non_numeric": 4731,
+            "zeros": 0,
+            "negative": 0,
+            "min": 40.0,
+            "p25": 90.0,
+            "median": 90.0,
+            "p75": 90.0,
+            "max": 100.0,
+            "mean": 84.75836431226766
+          }
+        },
+        "tag_lanes": {
+          "non_null": 1023,
+          "null": 3977,
+          "distinct": 4,
+          "top_values": [
+            {
+              "value": "2.0",
+              "count": 979
+            },
+            {
+              "value": "4.0",
+              "count": 30
+            },
+            {
+              "value": "1.0",
+              "count": 13
+            },
+            {
+              "value": "3.0",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "non_null": 1023,
+            "null_or_non_numeric": 3977,
+            "zeros": 0,
+            "negative": 0,
+            "min": 1.0,
+            "p25": 2.0,
+            "median": 2.0,
+            "p75": 2.0,
+            "max": 4.0,
+            "mean": 2.0469208211143695
+          }
+        },
+        "bridge": {
+          "non_null": 5000,
+          "null": 0,
+          "distinct": 2,
+          "top_values": [
+            {
+              "value": "False",
+              "count": 4827
+            },
+            {
+              "value": "True",
+              "count": 173
+            }
+          ],
+          "numeric": {
+            "non_null": 5000,
+            "null_or_non_numeric": 0,
+            "zeros": 4827,
+            "negative": 0,
+            "min": 0.0,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0,
+            "max": 1.0,
+            "mean": 0.0346
+          }
+        },
+        "paved": {
+          "non_null": 5000,
+          "null": 0,
+          "distinct": 2,
+          "top_values": [
+            {
+              "value": "False",
+              "count": 2526
+            },
+            {
+              "value": "True",
+              "count": 2474
+            }
+          ],
+          "numeric": {
+            "non_null": 5000,
+            "null_or_non_numeric": 0,
+            "zeros": 2526,
+            "negative": 0,
+            "min": 0.0,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 1.0,
+            "max": 1.0,
+            "mean": 0.4948
+          }
+        },
+        "material": {
+          "non_null": 5000,
+          "null": 0,
+          "distinct": 7,
+          "top_values": [
+            {
+              "value": "asphalt",
+              "count": 2472
+            },
+            {
+              "value": "gravel",
+              "count": 2112
+            },
+            {
+              "value": "ground",
+              "count": 354
+            },
+            {
+              "value": "dirt",
+              "count": 41
+            },
+            {
+              "value": "sand",
+              "count": 17
+            },
+            {
+              "value": "pebblestone",
+              "count": 2
+            },
+            {
+              "value": "concrete",
+              "count": 2
+            }
+          ]
+        },
+        "lanes": {
+          "non_null": 5000,
+          "null": 0,
+          "distinct": 4,
+          "top_values": [
+            {
+              "value": "1.0",
+              "count": 2951
+            },
+            {
+              "value": "2.0",
+              "count": 2018
+            },
+            {
+              "value": "4.0",
+              "count": 30
+            },
+            {
+              "value": "3.0",
+              "count": 1
+            }
+          ],
+          "numeric": {
+            "non_null": 5000,
+            "null_or_non_numeric": 0,
+            "zeros": 0,
+            "negative": 0,
+            "min": 1.0,
+            "p25": 1.0,
+            "median": 1.0,
+            "p75": 2.0,
+            "max": 4.0,
+            "mean": 1.422
+          }
+        },
+        "asset_type": {
+          "non_null": 5000,
+          "null": 0,
+          "distinct": 9,
+          "top_values": [
+            {
+              "value": "road_secondary",
+              "count": 1039
+            },
+            {
+              "value": "road_primary",
+              "count": 974
+            },
+            {
+              "value": "road_unpaved",
+              "count": 809
+            },
+            {
+              "value": "road_trunk",
+              "count": 751
+            },
+            {
+              "value": "road_residential",
+              "count": 595
+            },
+            {
+              "value": "road_tertiary",
+              "count": 381
+            },
+            {
+              "value": "road_unclassified",
+              "count": 178
+            },
+            {
+              "value": "road_bridge",
+              "count": 173
+            },
+            {
+              "value": "road_paved",
+              "count": 100
+            }
+          ]
+        },
+        "source": {
+          "non_null": 5000,
+          "null": 0,
+          "distinct": 2,
+          "top_values": [
+            {
+              "value": "['Open Street Maps. Open Street Maps. https://download.geofabrik.de/ (2021).', 'Modelled']",
+              "count": 4707
+            },
+            {
+              "value": "['AfDB. Cross-border Road Corridors: The Quest to Integrate Africa.(2019)', 'Expanding Market Access in Africa and Nurturing Continental Integration. (2023).', 'Tripartite Transport and Transit Facilitation Programme (TTTFP). https://tttfp.org/corridors/all-corridors/ (2019).', 'Open Street Maps. Open Street Maps. https://download.geofabrik.de/ (2021).', 'Modelled']",
+              "count": 293
+            }
+          ]
+        },
+        "geometry": {
+          "geometry_types": {
+            "LineString": 5000
+          },
+          "null": 0
+        }
+      },
+      "sample_bounds": [
+        -15.361174,
+        -16.006436800000003,
+        -3.7658325,
+        13.31631969999999
+      ],
+      "load_policy": "schema from pyogrio.read_info plus first 5000 features only"
+    }
+  }
+}

@@ -1,0 +1,190 @@
+source_file,layer_or_sheet,column,dtype,geometry_type,crs,feature_count,load_policy
+africa_airport_network.gpkg,edges,id,object,LineString,EPSG:4326,1034,schema from pyogrio.read_info
+africa_airport_network.gpkg,edges,from_id,object,LineString,EPSG:4326,1034,schema from pyogrio.read_info
+africa_airport_network.gpkg,edges,to_id,object,LineString,EPSG:4326,1034,schema from pyogrio.read_info
+africa_airport_network.gpkg,edges,name_1,object,LineString,EPSG:4326,1034,schema from pyogrio.read_info
+africa_airport_network.gpkg,edges,name_2,object,LineString,EPSG:4326,1034,schema from pyogrio.read_info
+africa_airport_network.gpkg,edges,Orig,object,LineString,EPSG:4326,1034,schema from pyogrio.read_info
+africa_airport_network.gpkg,edges,Dest,object,LineString,EPSG:4326,1034,schema from pyogrio.read_info
+africa_airport_network.gpkg,edges,from_iso3,object,LineString,EPSG:4326,1034,schema from pyogrio.read_info
+africa_airport_network.gpkg,edges,to_iso3,object,LineString,EPSG:4326,1034,schema from pyogrio.read_info
+africa_airport_network.gpkg,edges,TotalSeats,float64,LineString,EPSG:4326,1034,schema from pyogrio.read_info
+africa_airport_network.gpkg,edges,source,object,LineString,EPSG:4326,1034,schema from pyogrio.read_info
+africa_airport_network.gpkg,nodes,id,object,Point,EPSG:4326,234,schema from pyogrio.read_info
+africa_airport_network.gpkg,nodes,name,object,Point,EPSG:4326,234,schema from pyogrio.read_info
+africa_airport_network.gpkg,nodes,infra,object,Point,EPSG:4326,234,schema from pyogrio.read_info
+africa_airport_network.gpkg,nodes,country,object,Point,EPSG:4326,234,schema from pyogrio.read_info
+africa_airport_network.gpkg,nodes,iso3,object,Point,EPSG:4326,234,schema from pyogrio.read_info
+africa_airport_network.gpkg,nodes,iata_code,object,Point,EPSG:4326,234,schema from pyogrio.read_info
+africa_airport_network.gpkg,nodes,TotalSeats,float64,Point,EPSG:4326,234,schema from pyogrio.read_info
+africa_airport_network.gpkg,nodes,source,object,Point,EPSG:4326,234,schema from pyogrio.read_info
+africa_airport_ourairport.gpkg,nodes,id,int32,Point,EPSG:4326,210,schema from pyogrio.read_info
+africa_airport_ourairport.gpkg,nodes,ident,object,Point,EPSG:4326,210,schema from pyogrio.read_info
+africa_airport_ourairport.gpkg,nodes,type,object,Point,EPSG:4326,210,schema from pyogrio.read_info
+africa_airport_ourairport.gpkg,nodes,name,object,Point,EPSG:4326,210,schema from pyogrio.read_info
+africa_airport_ourairport.gpkg,nodes,latitude_deg,float64,Point,EPSG:4326,210,schema from pyogrio.read_info
+africa_airport_ourairport.gpkg,nodes,longitude_deg,float64,Point,EPSG:4326,210,schema from pyogrio.read_info
+africa_airport_ourairport.gpkg,nodes,elevation_ft,float64,Point,EPSG:4326,210,schema from pyogrio.read_info
+africa_airport_ourairport.gpkg,nodes,continent,object,Point,EPSG:4326,210,schema from pyogrio.read_info
+africa_airport_ourairport.gpkg,nodes,iso_country,object,Point,EPSG:4326,210,schema from pyogrio.read_info
+africa_airport_ourairport.gpkg,nodes,iso_region,object,Point,EPSG:4326,210,schema from pyogrio.read_info
+africa_airport_ourairport.gpkg,nodes,municipality,object,Point,EPSG:4326,210,schema from pyogrio.read_info
+africa_airport_ourairport.gpkg,nodes,scheduled_service,bool,Point,EPSG:4326,210,schema from pyogrio.read_info
+africa_airport_ourairport.gpkg,nodes,icao_code,object,Point,EPSG:4326,210,schema from pyogrio.read_info
+africa_airport_ourairport.gpkg,nodes,iata_code,object,Point,EPSG:4326,210,schema from pyogrio.read_info
+africa_airport_ourairport.gpkg,nodes,gps_code,object,Point,EPSG:4326,210,schema from pyogrio.read_info
+africa_airport_ourairport.gpkg,nodes,local_code,object,Point,EPSG:4326,210,schema from pyogrio.read_info
+africa_airport_ourairport.gpkg,nodes,home_link,object,Point,EPSG:4326,210,schema from pyogrio.read_info
+africa_airport_ourairport.gpkg,nodes,wikipedia_link,object,Point,EPSG:4326,210,schema from pyogrio.read_info
+africa_airport_ourairport.gpkg,nodes,keywords,object,Point,EPSG:4326,210,schema from pyogrio.read_info
+africa_iww_network.gpkg,nodes,id,object,Point,EPSG:4326,1445,schema from pyogrio.read_info
+africa_iww_network.gpkg,nodes,name,object,Point,EPSG:4326,1445,schema from pyogrio.read_info
+africa_iww_network.gpkg,nodes,country,object,Point,EPSG:4326,1445,schema from pyogrio.read_info
+africa_iww_network.gpkg,nodes,iso3,object,Point,EPSG:4326,1445,schema from pyogrio.read_info
+africa_iww_network.gpkg,nodes,infra,object,Point,EPSG:4326,1445,schema from pyogrio.read_info
+africa_iww_network.gpkg,nodes,waterbody,object,Point,EPSG:4326,1445,schema from pyogrio.read_info
+africa_iww_network.gpkg,nodes,component,float64,Point,EPSG:4326,1445,schema from pyogrio.read_info
+africa_iww_network.gpkg,nodes,source,object,Point,EPSG:4326,1445,schema from pyogrio.read_info
+africa_iww_network.gpkg,edges,id,object,LineString,EPSG:4326,1463,schema from pyogrio.read_info
+africa_iww_network.gpkg,edges,from_id,object,LineString,EPSG:4326,1463,schema from pyogrio.read_info
+africa_iww_network.gpkg,edges,to_id,object,LineString,EPSG:4326,1463,schema from pyogrio.read_info
+africa_iww_network.gpkg,edges,from_infra,object,LineString,EPSG:4326,1463,schema from pyogrio.read_info
+africa_iww_network.gpkg,edges,to_infra,object,LineString,EPSG:4326,1463,schema from pyogrio.read_info
+africa_iww_network.gpkg,edges,from_iso_a3,object,LineString,EPSG:4326,1463,schema from pyogrio.read_info
+africa_iww_network.gpkg,edges,to_iso_a3,object,LineString,EPSG:4326,1463,schema from pyogrio.read_info
+africa_iww_network.gpkg,edges,component,float64,LineString,EPSG:4326,1463,schema from pyogrio.read_info
+africa_iww_network.gpkg,edges,length_m,float64,LineString,EPSG:4326,1463,schema from pyogrio.read_info
+africa_iww_network.gpkg,edges,from_waterbody,object,LineString,EPSG:4326,1463,schema from pyogrio.read_info
+africa_iww_network.gpkg,edges,to_waterbody,object,LineString,EPSG:4326,1463,schema from pyogrio.read_info
+africa_iww_network.gpkg,edges,source,object,LineString,EPSG:4326,1463,schema from pyogrio.read_info
+africa_maritime_network.gpkg,edges,id,object,LineString,EPSG:4326,754,schema from pyogrio.read_info
+africa_maritime_network.gpkg,edges,from_id,object,LineString,EPSG:4326,754,schema from pyogrio.read_info
+africa_maritime_network.gpkg,edges,to_id,object,LineString,EPSG:4326,754,schema from pyogrio.read_info
+africa_maritime_network.gpkg,edges,from_infra,object,LineString,EPSG:4326,754,schema from pyogrio.read_info
+africa_maritime_network.gpkg,edges,to_infra,object,LineString,EPSG:4326,754,schema from pyogrio.read_info
+africa_maritime_network.gpkg,edges,distance_km,float64,LineString,EPSG:4326,754,schema from pyogrio.read_info
+africa_maritime_network.gpkg,edges,source,object,LineString,EPSG:4326,754,schema from pyogrio.read_info
+africa_maritime_network.gpkg,nodes,id,object,Point,EPSG:3395,320,schema from pyogrio.read_info
+africa_maritime_network.gpkg,nodes,name,object,Point,EPSG:3395,320,schema from pyogrio.read_info
+africa_maritime_network.gpkg,nodes,fullname,object,Point,EPSG:3395,320,schema from pyogrio.read_info
+africa_maritime_network.gpkg,nodes,infra,object,Point,EPSG:3395,320,schema from pyogrio.read_info
+africa_maritime_network.gpkg,nodes,country,object,Point,EPSG:3395,320,schema from pyogrio.read_info
+africa_maritime_network.gpkg,nodes,iso3,object,Point,EPSG:3395,320,schema from pyogrio.read_info
+africa_maritime_network.gpkg,nodes,vessel_count_total,float64,Point,EPSG:3395,320,schema from pyogrio.read_info
+africa_maritime_network.gpkg,nodes,vessel_count_container,float64,Point,EPSG:3395,320,schema from pyogrio.read_info
+africa_maritime_network.gpkg,nodes,vessel_count_drybulk,float64,Point,EPSG:3395,320,schema from pyogrio.read_info
+africa_maritime_network.gpkg,nodes,vessel_count_generalcargo,float64,Point,EPSG:3395,320,schema from pyogrio.read_info
+africa_maritime_network.gpkg,nodes,vessel_count_roro,float64,Point,EPSG:3395,320,schema from pyogrio.read_info
+africa_maritime_network.gpkg,nodes,vessel_count_tanker,float64,Point,EPSG:3395,320,schema from pyogrio.read_info
+africa_maritime_network.gpkg,nodes,industry_top1,object,Point,EPSG:3395,320,schema from pyogrio.read_info
+africa_maritime_network.gpkg,nodes,industry_top2,object,Point,EPSG:3395,320,schema from pyogrio.read_info
+africa_maritime_network.gpkg,nodes,industry_top3,object,Point,EPSG:3395,320,schema from pyogrio.read_info
+africa_maritime_network.gpkg,nodes,share_country_maritime_import,float64,Point,EPSG:3395,320,schema from pyogrio.read_info
+africa_maritime_network.gpkg,nodes,share_country_maritime_export,float64,Point,EPSG:3395,320,schema from pyogrio.read_info
+africa_maritime_network.gpkg,nodes,call_container,float64,Point,EPSG:3395,320,schema from pyogrio.read_info
+africa_maritime_network.gpkg,nodes,call_drybulk,float64,Point,EPSG:3395,320,schema from pyogrio.read_info
+africa_maritime_network.gpkg,nodes,call_generalcargo,float64,Point,EPSG:3395,320,schema from pyogrio.read_info
+africa_maritime_network.gpkg,nodes,call_roro,float64,Point,EPSG:3395,320,schema from pyogrio.read_info
+africa_maritime_network.gpkg,nodes,call_tanker,float64,Point,EPSG:3395,320,schema from pyogrio.read_info
+africa_maritime_network.gpkg,nodes,capacity_container_tons,float64,Point,EPSG:3395,320,schema from pyogrio.read_info
+africa_maritime_network.gpkg,nodes,capacity_drybulk_tons,float64,Point,EPSG:3395,320,schema from pyogrio.read_info
+africa_maritime_network.gpkg,nodes,capacity_generalcargo_tons,float64,Point,EPSG:3395,320,schema from pyogrio.read_info
+africa_maritime_network.gpkg,nodes,capacity_roro_tons,float64,Point,EPSG:3395,320,schema from pyogrio.read_info
+africa_maritime_network.gpkg,nodes,capacity_tanker_tons,float64,Point,EPSG:3395,320,schema from pyogrio.read_info
+africa_maritime_network.gpkg,nodes,time_container_h,float64,Point,EPSG:3395,320,schema from pyogrio.read_info
+africa_maritime_network.gpkg,nodes,time_drybulk_h,float64,Point,EPSG:3395,320,schema from pyogrio.read_info
+africa_maritime_network.gpkg,nodes,time_generalcargo_h,float64,Point,EPSG:3395,320,schema from pyogrio.read_info
+africa_maritime_network.gpkg,nodes,time_roro_h,float64,Point,EPSG:3395,320,schema from pyogrio.read_info
+africa_maritime_network.gpkg,nodes,time_tanker_h,float64,Point,EPSG:3395,320,schema from pyogrio.read_info
+africa_maritime_network.gpkg,nodes,source,object,Point,EPSG:3395,320,schema from pyogrio.read_info
+africa_multimodal.gpkg,edges,id,object,LineString,EPSG:4326,8658,schema from pyogrio.read_info
+africa_multimodal.gpkg,edges,from_id,object,LineString,EPSG:4326,8658,schema from pyogrio.read_info
+africa_multimodal.gpkg,edges,to_id,object,LineString,EPSG:4326,8658,schema from pyogrio.read_info
+africa_multimodal.gpkg,edges,from_infra,object,LineString,EPSG:4326,8658,schema from pyogrio.read_info
+africa_multimodal.gpkg,edges,to_infra,object,LineString,EPSG:4326,8658,schema from pyogrio.read_info
+africa_multimodal.gpkg,edges,from_iso3,object,LineString,EPSG:4326,8658,schema from pyogrio.read_info
+africa_multimodal.gpkg,edges,to_iso3,object,LineString,EPSG:4326,8658,schema from pyogrio.read_info
+africa_multimodal.gpkg,edges,link_type,object,LineString,EPSG:4326,8658,schema from pyogrio.read_info
+africa_multimodal.gpkg,edges,usage_type,object,LineString,EPSG:4326,8658,schema from pyogrio.read_info
+africa_multimodal.gpkg,edges,length_m,float64,LineString,EPSG:4326,8658,schema from pyogrio.read_info
+africa_multimodal.gpkg,edges,source,object,LineString,EPSG:4326,8658,schema from pyogrio.read_info
+africa_railways_network.gpkg,nodes,id,object,Point,EPSG:4326,51348,schema from pyogrio.read_info
+africa_railways_network.gpkg,nodes,name,object,Point,EPSG:4326,51348,schema from pyogrio.read_info
+africa_railways_network.gpkg,nodes,infra,object,Point,EPSG:4326,51348,schema from pyogrio.read_info
+africa_railways_network.gpkg,nodes,facility,object,Point,EPSG:4326,51348,schema from pyogrio.read_info
+africa_railways_network.gpkg,nodes,component,float64,Point,EPSG:4326,51348,schema from pyogrio.read_info
+africa_railways_network.gpkg,nodes,country,object,Point,EPSG:4326,51348,schema from pyogrio.read_info
+africa_railways_network.gpkg,nodes,iso3,object,Point,EPSG:4326,51348,schema from pyogrio.read_info
+africa_railways_network.gpkg,nodes,comment,object,Point,EPSG:4326,51348,schema from pyogrio.read_info
+africa_railways_network.gpkg,nodes,source,object,Point,EPSG:4326,51348,schema from pyogrio.read_info
+africa_railways_network.gpkg,edges,id,object,LineString,EPSG:4326,51452,schema from pyogrio.read_info
+africa_railways_network.gpkg,edges,from_id,object,LineString,EPSG:4326,51452,schema from pyogrio.read_info
+africa_railways_network.gpkg,edges,to_id,object,LineString,EPSG:4326,51452,schema from pyogrio.read_info
+africa_railways_network.gpkg,edges,infra,object,LineString,EPSG:4326,51452,schema from pyogrio.read_info
+africa_railways_network.gpkg,edges,gauge,object,LineString,EPSG:4326,51452,schema from pyogrio.read_info
+africa_railways_network.gpkg,edges,line,object,LineString,EPSG:4326,51452,schema from pyogrio.read_info
+africa_railways_network.gpkg,edges,status,object,LineString,EPSG:4326,51452,schema from pyogrio.read_info
+africa_railways_network.gpkg,edges,mode,object,LineString,EPSG:4326,51452,schema from pyogrio.read_info
+africa_railways_network.gpkg,edges,structure,object,LineString,EPSG:4326,51452,schema from pyogrio.read_info
+africa_railways_network.gpkg,edges,speed_freight,float64,LineString,EPSG:4326,51452,schema from pyogrio.read_info
+africa_railways_network.gpkg,edges,speed_passenger,float64,LineString,EPSG:4326,51452,schema from pyogrio.read_info
+africa_railways_network.gpkg,edges,electrified,object,LineString,EPSG:4326,51452,schema from pyogrio.read_info
+africa_railways_network.gpkg,edges,length_m,float64,LineString,EPSG:4326,51452,schema from pyogrio.read_info
+africa_railways_network.gpkg,edges,component,float64,LineString,EPSG:4326,51452,schema from pyogrio.read_info
+africa_railways_network.gpkg,edges,country,object,LineString,EPSG:4326,51452,schema from pyogrio.read_info
+africa_railways_network.gpkg,edges,from_iso3,object,LineString,EPSG:4326,51452,schema from pyogrio.read_info
+africa_railways_network.gpkg,edges,to_iso3,object,LineString,EPSG:4326,51452,schema from pyogrio.read_info
+africa_railways_network.gpkg,edges,comment,object,LineString,EPSG:4326,51452,schema from pyogrio.read_info
+africa_railways_network.gpkg,edges,source,object,LineString,EPSG:4326,51452,schema from pyogrio.read_info
+africa_roads_network.gpkg,nodes,id,object,Point,EPSG:4326,2110882,schema only
+africa_roads_network.gpkg,nodes,iso3,object,Point,EPSG:4326,2110882,schema only
+africa_roads_network.gpkg,nodes,component,float64,Point,EPSG:4326,2110882,schema only
+africa_roads_network.gpkg,nodes,source,object,Point,EPSG:4326,2110882,schema only
+africa_roads_network.gpkg,edges,id,object,LineString,EPSG:4326,2246823,schema only
+africa_roads_network.gpkg,edges,from_id,object,LineString,EPSG:4326,2246823,schema only
+africa_roads_network.gpkg,edges,to_id,object,LineString,EPSG:4326,2246823,schema only
+africa_roads_network.gpkg,edges,from_iso3,object,LineString,EPSG:4326,2246823,schema only
+africa_roads_network.gpkg,edges,to_iso3,object,LineString,EPSG:4326,2246823,schema only
+africa_roads_network.gpkg,edges,component,float64,LineString,EPSG:4326,2246823,schema only
+africa_roads_network.gpkg,edges,border_road,int64,LineString,EPSG:4326,2246823,schema only
+africa_roads_network.gpkg,edges,corridor_name,object,LineString,EPSG:4326,2246823,schema only
+africa_roads_network.gpkg,edges,length_m,float64,LineString,EPSG:4326,2246823,schema only
+africa_roads_network.gpkg,edges,osm_way_id,float64,LineString,EPSG:4326,2246823,schema only
+africa_roads_network.gpkg,edges,tag_highway,object,LineString,EPSG:4326,2246823,schema only
+africa_roads_network.gpkg,edges,tag_surface,object,LineString,EPSG:4326,2246823,schema only
+africa_roads_network.gpkg,edges,tag_bridge,object,LineString,EPSG:4326,2246823,schema only
+africa_roads_network.gpkg,edges,tag_maxspeed,float64,LineString,EPSG:4326,2246823,schema only
+africa_roads_network.gpkg,edges,tag_lanes,float64,LineString,EPSG:4326,2246823,schema only
+africa_roads_network.gpkg,edges,bridge,bool,LineString,EPSG:4326,2246823,schema only
+africa_roads_network.gpkg,edges,paved,bool,LineString,EPSG:4326,2246823,schema only
+africa_roads_network.gpkg,edges,material,object,LineString,EPSG:4326,2246823,schema only
+africa_roads_network.gpkg,edges,lanes,float64,LineString,EPSG:4326,2246823,schema only
+africa_roads_network.gpkg,edges,asset_type,object,LineString,EPSG:4326,2246823,schema only
+africa_roads_network.gpkg,edges,source,object,LineString,EPSG:4326,2246823,schema only
+africa_corridors_costs.csv,,Unnamed: 0,UNKNOWN (full CSV inspected in cost_csv_summary.json),,,,header only
+africa_corridors_costs.csv,,corridor_name,UNKNOWN (full CSV inspected in cost_csv_summary.json),,,,header only
+africa_corridors_costs.csv,,length_km,UNKNOWN (full CSV inspected in cost_csv_summary.json),,,,header only
+africa_corridors_costs.csv,,min_capital_cost_USD_2025,UNKNOWN (full CSV inspected in cost_csv_summary.json),,,,header only
+africa_corridors_costs.csv,,max_capital_cost_USD_2025,UNKNOWN (full CSV inspected in cost_csv_summary.json),,,,header only
+africa_corridors_costs.csv,,median_capital_cost_USD_2025,UNKNOWN (full CSV inspected in cost_csv_summary.json),,,,header only
+africa_corridors_costs.csv,,min_OM_cost_USD_2025,UNKNOWN (full CSV inspected in cost_csv_summary.json),,,,header only
+africa_corridors_costs.csv,,max_OM_cost_USD_2025,UNKNOWN (full CSV inspected in cost_csv_summary.json),,,,header only
+africa_corridors_costs.csv,,median_OM_cost_USD_2025,UNKNOWN (full CSV inspected in cost_csv_summary.json),,,,header only
+africa_corridors_costs.csv,,investment_min_USD_2025,UNKNOWN (full CSV inspected in cost_csv_summary.json),,,,header only
+africa_corridors_costs.csv,,investment_max_USD_2025,UNKNOWN (full CSV inspected in cost_csv_summary.json),,,,header only
+africa_corridors_costs.csv,,investment_median_USD_2025,UNKNOWN (full CSV inspected in cost_csv_summary.json),,,,header only
+africa_rails_costs.csv,,Unnamed: 0,UNKNOWN (full CSV inspected in cost_csv_summary.json),,,,header only
+africa_rails_costs.csv,,line,UNKNOWN (full CSV inspected in cost_csv_summary.json),,,,header only
+africa_rails_costs.csv,,status,UNKNOWN (full CSV inspected in cost_csv_summary.json),,,,header only
+africa_rails_costs.csv,,length_km,UNKNOWN (full CSV inspected in cost_csv_summary.json),,,,header only
+africa_rails_costs.csv,,min_capital_cost_USD_2025,UNKNOWN (full CSV inspected in cost_csv_summary.json),,,,header only
+africa_rails_costs.csv,,max_capital_cost_USD_2025,UNKNOWN (full CSV inspected in cost_csv_summary.json),,,,header only
+africa_rails_costs.csv,,median_capital_cost_USD_2025,UNKNOWN (full CSV inspected in cost_csv_summary.json),,,,header only
+africa_rails_costs.csv,,min_OM_cost_USD_2025,UNKNOWN (full CSV inspected in cost_csv_summary.json),,,,header only
+africa_rails_costs.csv,,max_OM_cost_USD_2025,UNKNOWN (full CSV inspected in cost_csv_summary.json),,,,header only
+africa_rails_costs.csv,,median_OM_cost_USD_2025,UNKNOWN (full CSV inspected in cost_csv_summary.json),,,,header only
+africa_rails_costs.csv,,investment_min_USD_2025,UNKNOWN (full CSV inspected in cost_csv_summary.json),,,,header only
+africa_rails_costs.csv,,investment_max_USD_2025,UNKNOWN (full CSV inspected in cost_csv_summary.json),,,,header only
+africa_rails_costs.csv,,investment_median_USD_2025,UNKNOWN (full CSV inspected in cost_csv_summary.json),,,,header only
+METADATA.xlsx,edges,EDGES,UNKNOWN (full dump in metadata_dump.md),,,53,header only
+METADATA.xlsx,nodes,NODES,UNKNOWN (full dump in metadata_dump.md),,,49,header only

@@ -1,0 +1,85 @@
+{
+  "generated_utc": "2026-12-01T12:45:33+00:00",
+  "files": {
+    "METADATA.xlsx": {
+      "file": "METADATA.xlsx",
+      "size_bytes": 22323,
+      "mtime_utc": "2026-12-01T11:44:35+00:00",
+      "md5_actual": "4b8ce35d0336256aa6bf861a3959eaaf",
+      "md5_expected": "4b8ce35d0336256aa6bf861a3959eaaf",
+      "md5_status": "MATCH"
+    },
+    "africa_airport_network.gpkg": {
+      "file": "africa_airport_network.gpkg",
+      "size_bytes": 671744,
+      "mtime_utc": "2026-12-01T11:45:18+00:00",
+      "md5_actual": "f7cc52ae43183825c2ab9e7ca753d93e",
+      "md5_expected": "f7cc52ae43183825c2ab9e7ca753d93e",
+      "md5_status": "MATCH"
+    },
+    "africa_airport_ourairport.gpkg": {
+      "file": "africa_airport_ourairport.gpkg",
+      "size_bytes": 159744,
+      "mtime_utc": "2026-12-01T11:46:03+00:00",
+      "md5_actual": "7198252a86cb9f53c54f08b3a63a8131",
+      "md5_expected": "7198252a86cb9f53c54f08b3a63a8131",
+      "md5_status": "MATCH"
+    },
+    "africa_corridors_costs.csv": {
+      "file": "africa_corridors_costs.csv",
+      "size_bytes": 9066,
+      "mtime_utc": "2026-12-01T11:46:15+00:00",
+      "md5_actual": "84109a246a1011e8572c60925321586a",
+      "md5_expected": "84109a246a1011e8572c60925321586a",
+      "md5_status": "MATCH"
+    },
+    "africa_iww_network.gpkg": {
+      "file": "africa_iww_network.gpkg",
+      "size_bytes": 1564672,
+      "mtime_utc": "2026-12-01T11:44:47+00:00",
+      "md5_actual": "05eb9309407af42a0375eec27ce5f2c9",
+      "md5_expected": "05eb9309407af42a0375eec27ce5f2c9",
+      "md5_status": "MATCH"
+    },
+    "africa_maritime_network.gpkg": {
+      "file": "africa_maritime_network.gpkg",
+      "size_bytes": 532480,
+      "mtime_utc": "2026-12-01T11:47:02+00:00",
+      "md5_actual": "6ab2a3c7a1e073ca807973b0f9c2143f",
+      "md5_expected": "6ab2a3c7a1e073ca807973b0f9c2143f",
+      "md5_status": "MATCH"
+    },
+    "africa_multimodal.gpkg": {
+      "file": "africa_multimodal.gpkg",
+      "size_bytes": 2441216,
+      "mtime_utc": "2026-12-01T11:47:14+00:00",
+      "md5_actual": "5d49a52df057ee82e33d6f974029e0a6",
+      "md5_expected": "5d49a52df057ee82e33d6f974029e0a6",
+      "md5_status": "MATCH"
+    },
+    "africa_rails_costs.csv": {
+      "file": "africa_rails_costs.csv",
+      "size_bytes": 99099,
+      "mtime_utc": "2026-12-01T11:47:37+00:00",
+      "md5_actual": "5e4c6234c5c90260536c6f03093afc87",
+      "md5_expected": "5e4c6234c5c90260536c6f03093afc87",
+      "md5_status": "MATCH"
+    },
+    "africa_railways_network.gpkg": {
+      "file": "africa_railways_network.gpkg",
+      "size_bytes": 52715520,
+      "mtime_utc": "2026-12-01T11:49:28+00:00",
+      "md5_actual": "f243222394e1db6a5f719f34570a92a9",
+      "md5_expected": "f243222394e1db6a5f719f34570a92a9",
+      "md5_status": "MATCH"
+    },
+    "africa_roads_network.gpkg": {
+      "file": "africa_roads_network.gpkg",
+      "size_bytes": 1639739392,
+      "mtime_utc": "2026-12-01T12:14:54+00:00",
+      "md5_actual": "36d858f938395f7fbfc270e35977f56c",
+      "md5_expected": "36d858f938395f7fbfc270e35977f56c",
+      "md5_status": "MATCH"
+    }
+  }
+}

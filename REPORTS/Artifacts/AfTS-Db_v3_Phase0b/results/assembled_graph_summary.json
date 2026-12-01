@@ -1,0 +1,78 @@
+{
+  "task": "0b-1.2/1.3/0b-2",
+  "generated_utc": "2026-12-01T13:09:07+00:00",
+  "definition": "undirected graph from endpoints of all mode edge layers plus multimodal edges; all node-layer IDs included as possible isolated nodes",
+  "node_count": 2170173,
+  "edge_records": 2310184,
+  "sparse_matrix_nonzero_entries": 4608202,
+  "connected_components": 362,
+  "largest_component_label": 0,
+  "largest_component_node_count": 2119490,
+  "fraction_all_nodes_in_largest": 0.9766456406931613,
+  "top_10_component_sizes": [
+    2119490,
+    11338,
+    6493,
+    4593,
+    3937,
+    3547,
+    3055,
+    890,
+    885,
+    681
+  ],
+  "modes": [
+    {
+      "mode": "airport",
+      "node_count": 234,
+      "nodes_in_largest_component": 228,
+      "fraction_in_largest_component": 0.9743589743589743
+    },
+    {
+      "mode": "maritime",
+      "node_count": 320,
+      "nodes_in_largest_component": 320,
+      "fraction_in_largest_component": 1.0
+    },
+    {
+      "mode": "inland_waterway",
+      "node_count": 1445,
+      "nodes_in_largest_component": 1445,
+      "fraction_in_largest_component": 1.0
+    },
+    {
+      "mode": "rail",
+      "node_count": 51348,
+      "nodes_in_largest_component": 50626,
+      "fraction_in_largest_component": 0.9859390823401106
+    },
+    {
+      "mode": "road",
+      "node_count": 2110882,
+      "nodes_in_largest_component": 2066867,
+      "fraction_in_largest_component": 0.9791485265400909
+    }
+  ],
+  "hubs": {
+    "definition": "all airports + maritime nodes with infra='port' + IWW nodes with infra='IWW port'",
+    "airports": 234,
+    "seaports": 178,
+    "iww_ports": 58,
+    "total_hubs": 470,
+    "hubs_in_largest_component": 464,
+    "hub_pairs_total": 110215,
+    "hub_pairs_mutually_reachable": 107417,
+    "hub_pairs_mutually_reachable_pct": 97.46132559089054
+  },
+  "country_adjacency_pair_count": 359,
+  "candidate_group_enumeration": {
+    "size_range": [
+      3,
+      8
+    ],
+    "require_all_five_modes": true,
+    "top_groups_found": 10,
+    "scoring": "sum of hubs_in_largest_component across countries in group"
+  },
+  "build_seconds": 14.798192013000516
+}

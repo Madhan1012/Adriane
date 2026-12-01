@@ -1,0 +1,158 @@
+{
+  "generated_utc": "2026-12-01T12:45:40+00:00",
+  "flags": [
+    {
+      "flag_id": "DQ01",
+      "severity": "high",
+      "flag": "Maritime nodes and edges use different CRS",
+      "evidence": "nodes=EPSG:3395; edges=EPSG:4326",
+      "implication": "Any join, distance calculation or map overlay must handle the mismatch explicitly.",
+      "task": "T3/T5",
+      "source_outputs": "layer_inventory.json; edge_attribute_summary.json"
+    },
+    {
+      "flag_id": "DQ02",
+      "severity": "medium",
+      "flag": "Multimodal GeoPackage has edges but no nodes layer",
+      "evidence": "layers=['africa_multimodal.gpkg::edges']",
+      "implication": "Node attributes must be sourced from the mode-specific node layers; multimodal endpoints are inferred from edge IDs.",
+      "task": "T4/T7",
+      "source_outputs": "layer_inventory.json; multimodal_summary.json"
+    },
+    {
+      "flag_id": "DQ03",
+      "severity": "high",
+      "flag": "No edge-level capacity fields found in inspected edge layers",
+      "evidence": "africa_iww_network.gpkg::edges: []; africa_maritime_network.gpkg::edges: []; africa_multimodal.gpkg::edges: []; africa_railways_network.gpkg::edges: []; africa_roads_network.gpkg::edges: []",
+      "implication": "Edge capacities for the simulator must be assumed or inferred; do not treat node vessel/seat fields as edge capacity.",
+      "task": "T5/T6",
+      "source_outputs": "edge_attribute_summary.json; metadata_dump.md"
+    },
+    {
+      "flag_id": "DQ04",
+      "severity": "high",
+      "flag": "No edge-level cost, fare, tariff, rate or price fields found",
+      "evidence": "africa_airport_network.gpkg::edges: []; africa_iww_network.gpkg::edges: []; africa_maritime_network.gpkg::edges: []; africa_multimodal.gpkg::edges: []; africa_railways_network.gpkg::edges: []; africa_roads_network.gpkg::edges: []",
+      "implication": "Freight cost parameters cannot be read directly from the geopackages.",
+      "task": "T5/T6",
+      "source_outputs": "edge_attribute_summary.json"
+    },
+    {
+      "flag_id": "DQ05",
+      "severity": "high",
+      "flag": "Cost CSVs are capital/O&M/investment tables, not freight tariffs",
+      "evidence": "headers include: min_capital_cost_USD_2025 max_capital_cost_USD_2025 median_capital_cost_USD_2025 min_OM_cost_USD_2025 max_OM_cost_USD_2025 median_OM_cost_USD_2025 investment_min_USD_2025 investment_max_USD_2025 investment_median_USD_2025",
+      "implication": "Use them only as infrastructure-investment context; freight rates must come from cited assumptions or external sources.",
+      "task": "T6",
+      "source_outputs": "cost_csv_summary.json; metadata_dump.md"
+    },
+    {
+      "flag_id": "DQ06",
+      "severity": "medium",
+      "flag": "Speed attributes are sparse",
+      "evidence": "rail speed_freight non_null=1156/51452; road tag_maxspeed non_null=269/5000 (first 5000 road edges only)",
+      "implication": "Free-flow speeds for most edges must be assumed or derived from road class / mode defaults.",
+      "task": "T5/T9",
+      "source_outputs": "edge_attribute_summary.json; roads_sample_summary.json"
+    },
+    {
+      "flag_id": "DQ07",
+      "severity": "medium",
+      "flag": "Multimodal length_m contains effectively zero values",
+      "evidence": "min=5.531e-09 m; p25=47.714 m; max=2991.304 m",
+      "implication": "Filter or explicitly justify near-zero transfer lengths before using them in generalised cost.",
+      "task": "T4/T5",
+      "source_outputs": "multimodal_summary.json"
+    },
+    {
+      "flag_id": "DQ08",
+      "severity": "medium",
+      "flag": "Multimodal link_type is a canonical unordered pair, not a directional from-to label",
+      "evidence": "directional matches=4329/8658; canonical-order matches=8658/8658; inferred order=['air', 'IWW', 'sea', 'rail', 'road']",
+      "implication": "Do not infer direction from link_type; use from_infra/to_infra for direction.",
+      "task": "T4",
+      "source_outputs": "multimodal_summary.json"
+    },
+    {
+      "flag_id": "DQ09",
+      "severity": "medium",
+      "flag": "All multimodal transfer links are modelled",
+      "evidence": "source values=[{'value': \"['Modelled']\", 'count': 8658}]",
+      "implication": "Treat transfer links as synthetic connectivity, not observed transfers.",
+      "task": "T4",
+      "source_outputs": "multimodal_summary.json"
+    },
+    {
+      "flag_id": "DQ10",
+      "severity": "medium",
+      "flag": "Multimodal links are predominantly passenger-oriented",
+      "evidence": "passenger=6816, freight/passenger=1228, freight=614 of 8658",
+      "implication": "Freight-specific transfer links are a small subset; assumptions are needed for freight transfers.",
+      "task": "T4",
+      "source_outputs": "multimodal_summary.json"
+    },
+    {
+      "flag_id": "DQ11",
+      "severity": "low",
+      "flag": "One airport node lacks TotalSeats",
+      "evidence": "non_null=233; null_or_non_numeric=1",
+      "implication": "Handle missing gravity weight explicitly; do not silently coerce to zero without declaring it.",
+      "task": "T8",
+      "source_outputs": "airline_routes_summary.json"
+    },
+    {
+      "flag_id": "DQ12",
+      "severity": "low",
+      "flag": "OurAirports file does not contain every airport-network IATA code",
+      "evidence": "IATA overlap=210/234; network codes absent from OurAirports=24",
+      "implication": "Use the airport network as authoritative for routes; OurAirports is an auxiliary attribute source only.",
+      "task": "T8",
+      "source_outputs": "airline_routes_summary.json"
+    },
+    {
+      "flag_id": "DQ13",
+      "severity": "medium",
+      "flag": "Most rail cost-CSV rows have zero estimated cost",
+      "evidence": "median_capital_cost_USD_2025 zeros=967/1977",
+      "implication": "Zero may mean unknown/not estimated rather than free; do not use as a freight rate.",
+      "task": "T6",
+      "source_outputs": "cost_csv_summary.json"
+    },
+    {
+      "flag_id": "DQ14",
+      "severity": "low",
+      "flag": "Most IWW nodes have no name",
+      "evidence": "name_non_null=173/1445; infra values include 'IWW route'",
+      "implication": "Do not rely on names for hub selection; use IDs, geometry and country/waterbody attributes.",
+      "task": "T7",
+      "source_outputs": "node_coverage_summary.json"
+    },
+    {
+      "flag_id": "DQ15",
+      "severity": "high",
+      "flag": "Maritime capacity fields are node/vessel descriptors, not corridor capacity",
+      "evidence": "fields=['capacity_container_tons', 'capacity_drybulk_tons', 'capacity_generalcargo_tons', 'capacity_roro_tons', 'capacity_tanker_tons']",
+      "implication": "They may inform hub throughput assumptions (INFERRED) but cannot be used as observed edge capacity.",
+      "task": "T3/T5/T6",
+      "source_outputs": "layer_inventory.json; metadata_dump.md"
+    },
+    {
+      "flag_id": "DQ16",
+      "severity": "high",
+      "flag": "No observed shipment demand, delay records or historical cascade outcomes found in AfTS-Db schemas",
+      "evidence": "No column in the inspected layers contains shipment, date, delay, disruption or cascade outcome fields.",
+      "implication": "Demand is synthetic; ML-1 needs an external delay dataset; cascades cannot be backtested against real outcomes.",
+      "task": "T3/T5/T6/T7/T8",
+      "source_outputs": "column_inventory.csv; metadata_dump.md"
+    },
+    {
+      "flag_id": "DQ17",
+      "severity": "medium",
+      "flag": "Road network is too large for full loading in Phase 0",
+      "evidence": "nodes=2110882; edges=2246823; Phase 0 read schema and first 5000 features of each layer only",
+      "implication": "Road-derived facts in this report are explicitly sample-based; full-graph decisions belong to Phase 1.",
+      "task": "T3/T9",
+      "source_outputs": "layer_inventory.json; roads_sample_summary.json"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "task": "0b-1.1",
+  "generated_utc": "2026-12-01T13:08:51+00:00",
+  "multimodal_edges": 8658,
+  "endpoint_records": 17316,
+  "unique_endpoints": 8435,
+  "resolution": {
+    "unique_endpoints_resolved_any_layer": 8435,
+    "unique_endpoint_resolution_pct": 100.0,
+    "unique_endpoints_dangling": 0,
+    "endpoint_records_dangling": 0,
+    "unique_endpoints_in_multiple_layers": 0,
+    "layers_used": [
+      "airport",
+      "maritime",
+      "inland_waterway",
+      "rail",
+      "road"
+    ],
+    "note": "OurAirports layer not used as a resolution layer; multimodal IDs use mode-layer ID conventions."
+  },
+  "per_layer": {
+    "airport": {
+      "node_layer": "africa_airport_network.gpkg::nodes",
+      "node_layer_ids": 234,
+      "unique_multimodal_endpoints_matched": 234,
+      "unique_endpoint_match_pct": 2.774155305275637,
+      "endpoint_records_matched": 480,
+      "endpoint_record_match_pct": 2.772002772002772
+    },
+    "maritime": {
+      "node_layer": "africa_maritime_network.gpkg::nodes",
+      "node_layer_ids": 320,
+      "unique_multimodal_endpoints_matched": 175,
+      "unique_endpoint_match_pct": 2.0746887966804977,
+      "endpoint_records_matched": 460,
+      "endpoint_record_match_pct": 2.6565026565026564
+    },
+    "inland_waterway": {
+      "node_layer": "africa_iww_network.gpkg::nodes",
+      "node_layer_ids": 1445,
+      "unique_multimodal_endpoints_matched": 132,
+      "unique_endpoint_match_pct": 1.5649081209247184,
+      "endpoint_records_matched": 288,
+      "endpoint_record_match_pct": 1.6632016632016633
+    },
+    "rail": {
+      "node_layer": "africa_railways_network.gpkg::nodes",
+      "node_layer_ids": 51348,
+      "unique_multimodal_endpoints_matched": 3715,
+      "unique_endpoint_match_pct": 44.042679312388856,
+      "endpoint_records_matched": 7576,
+      "endpoint_record_match_pct": 43.75144375144375
+    },
+    "road": {
+      "node_layer": "africa_roads_network.gpkg::nodes",
+      "node_layer_ids": 2110882,
+      "unique_multimodal_endpoints_matched": 4179,
+      "unique_endpoint_match_pct": 49.54356846473029,
+      "endpoint_records_matched": 8512,
+      "endpoint_record_match_pct": 49.156849156849155
+    }
+  },
+  "dangling_endpoint_ids": [],
+  "dangling_endpoint_ids_truncated": false
+}

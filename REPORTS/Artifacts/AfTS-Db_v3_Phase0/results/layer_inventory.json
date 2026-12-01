@@ -1,0 +1,323 @@
+{
+  "generated_utc": "2026-12-01T12:45:35+00:00",
+  "layers": {
+    "africa_airport_network.gpkg::edges": {
+      "geometry_type": "LineString",
+      "crs": "EPSG:4326",
+      "features": 1034,
+      "fields": {
+        "id": "object",
+        "from_id": "object",
+        "to_id": "object",
+        "name_1": "object",
+        "name_2": "object",
+        "Orig": "object",
+        "Dest": "object",
+        "from_iso3": "object",
+        "to_iso3": "object",
+        "TotalSeats": "float64",
+        "source": "object"
+      },
+      "total_bounds": [
+        -23.4864976607962,
+        -33.96925676724036,
+        57.67366925600673,
+        36.84742001524208
+      ]
+    },
+    "africa_airport_network.gpkg::nodes": {
+      "geometry_type": "Point",
+      "crs": "EPSG:4326",
+      "features": 234,
+      "fields": {
+        "id": "object",
+        "name": "object",
+        "infra": "object",
+        "country": "object",
+        "iso3": "object",
+        "iata_code": "object",
+        "TotalSeats": "float64",
+        "source": "object"
+      },
+      "total_bounds": [
+        -25.05719321838619,
+        -33.96925676724036,
+        57.67366925600673,
+        36.97605475856659
+      ]
+    },
+    "africa_airport_ourairport.gpkg::nodes": {
+      "geometry_type": "Point",
+      "crs": "EPSG:4326",
+      "features": 210,
+      "fields": {
+        "id": "int32",
+        "ident": "object",
+        "type": "object",
+        "name": "object",
+        "latitude_deg": "float64",
+        "longitude_deg": "float64",
+        "elevation_ft": "float64",
+        "continent": "object",
+        "iso_country": "object",
+        "iso_region": "object",
+        "municipality": "object",
+        "scheduled_service": "bool",
+        "icao_code": "object",
+        "iata_code": "object",
+        "gps_code": "object",
+        "local_code": "object",
+        "home_link": "object",
+        "wikipedia_link": "object",
+        "keywords": "object"
+      },
+      "total_bounds": [
+        -25.0553,
+        -33.96480179,
+        57.683601,
+        36.98
+      ]
+    },
+    "africa_iww_network.gpkg::nodes": {
+      "geometry_type": "Point",
+      "crs": "EPSG:4326",
+      "features": 1445,
+      "fields": {
+        "id": "object",
+        "name": "object",
+        "country": "object",
+        "iso3": "object",
+        "infra": "object",
+        "waterbody": "object",
+        "component": "float64",
+        "source": "object"
+      },
+      "total_bounds": [
+        12.3715778441971,
+        -10.3661077000156,
+        34.745756000024,
+        31.5269704725917
+      ]
+    },
+    "africa_iww_network.gpkg::edges": {
+      "geometry_type": "LineString",
+      "crs": "EPSG:4326",
+      "features": 1463,
+      "fields": {
+        "id": "object",
+        "from_id": "object",
+        "to_id": "object",
+        "from_infra": "object",
+        "to_infra": "object",
+        "from_iso_a3": "object",
+        "to_iso_a3": "object",
+        "component": "float64",
+        "length_m": "float64",
+        "from_waterbody": "object",
+        "to_waterbody": "object",
+        "source": "object"
+      },
+      "total_bounds": [
+        12.3715778441971,
+        -10.3661077000156,
+        34.745756000024,
+        31.5269704725917
+      ]
+    },
+    "africa_maritime_network.gpkg::edges": {
+      "geometry_type": "LineString",
+      "crs": "EPSG:4326",
+      "features": 754,
+      "fields": {
+        "id": "object",
+        "from_id": "object",
+        "to_id": "object",
+        "from_infra": "object",
+        "to_infra": "object",
+        "distance_km": "float64",
+        "source": "object"
+      },
+      "total_bounds": [
+        -24.99565966,
+        -35.0000190606327,
+        63.42005419719779,
+        37.4999809138429
+      ]
+    },
+    "africa_maritime_network.gpkg::nodes": {
+      "geometry_type": "Point",
+      "crs": "EPSG:3395",
+      "features": 320,
+      "fields": {
+        "id": "object",
+        "name": "object",
+        "fullname": "object",
+        "infra": "object",
+        "country": "object",
+        "iso3": "object",
+        "vessel_count_total": "float64",
+        "vessel_count_container": "float64",
+        "vessel_count_drybulk": "float64",
+        "vessel_count_generalcargo": "float64",
+        "vessel_count_roro": "float64",
+        "vessel_count_tanker": "float64",
+        "industry_top1": "object",
+        "industry_top2": "object",
+        "industry_top3": "object",
+        "share_country_maritime_import": "float64",
+        "share_country_maritime_export": "float64",
+        "call_container": "float64",
+        "call_drybulk": "float64",
+        "call_generalcargo": "float64",
+        "call_roro": "float64",
+        "call_tanker": "float64",
+        "capacity_container_tons": "float64",
+        "capacity_drybulk_tons": "float64",
+        "capacity_generalcargo_tons": "float64",
+        "capacity_roro_tons": "float64",
+        "capacity_tanker_tons": "float64",
+        "time_container_h": "float64",
+        "time_drybulk_h": "float64",
+        "time_generalcargo_h": "float64",
+        "time_roro_h": "float64",
+        "time_tanker_h": "float64",
+        "source": "object"
+      },
+      "total_bounds": [
+        -2782438.779932003,
+        -4139375.342117565,
+        7059888.139313872,
+        4483014.505401147
+      ]
+    },
+    "africa_multimodal.gpkg::edges": {
+      "geometry_type": "LineString",
+      "crs": "EPSG:4326",
+      "features": 8658,
+      "fields": {
+        "id": "object",
+        "from_id": "object",
+        "to_id": "object",
+        "from_infra": "object",
+        "to_infra": "object",
+        "from_iso3": "object",
+        "to_iso3": "object",
+        "link_type": "object",
+        "usage_type": "object",
+        "length_m": "float64",
+        "source": "object"
+      },
+      "total_bounds": [
+        -25.05719321838619,
+        -34.52656900000001,
+        57.6741824,
+        37.26909860000001
+      ]
+    },
+    "africa_railways_network.gpkg::nodes": {
+      "geometry_type": "Point",
+      "crs": "EPSG:4326",
+      "features": 51348,
+      "fields": {
+        "id": "object",
+        "name": "object",
+        "infra": "object",
+        "facility": "object",
+        "component": "float64",
+        "country": "object",
+        "iso3": "object",
+        "comment": "object",
+        "source": "object"
+      },
+      "total_bounds": [
+        -17.44161878478887,
+        -34.5265806,
+        43.1411633,
+        37.26882
+      ]
+    },
+    "africa_railways_network.gpkg::edges": {
+      "geometry_type": "LineString",
+      "crs": "EPSG:4326",
+      "features": 51452,
+      "fields": {
+        "id": "object",
+        "from_id": "object",
+        "to_id": "object",
+        "infra": "object",
+        "gauge": "object",
+        "line": "object",
+        "status": "object",
+        "mode": "object",
+        "structure": "object",
+        "speed_freight": "float64",
+        "speed_passenger": "float64",
+        "electrified": "object",
+        "length_m": "float64",
+        "component": "float64",
+        "country": "object",
+        "from_iso3": "object",
+        "to_iso3": "object",
+        "comment": "object",
+        "source": "object"
+      },
+      "total_bounds": [
+        -17.4419413,
+        -34.52659149999999,
+        43.1412153,
+        37.26882
+      ]
+    },
+    "africa_roads_network.gpkg::nodes": {
+      "geometry_type": "Point",
+      "crs": "EPSG:4326",
+      "features": 2110882,
+      "fields": {
+        "id": "object",
+        "iso3": "object",
+        "component": "float64",
+        "source": "object"
+      },
+      "total_bounds": [
+        -25.2456629,
+        -34.82845239999999,
+        57.80541030000001,
+        37.30106330000002
+      ]
+    },
+    "africa_roads_network.gpkg::edges": {
+      "geometry_type": "LineString",
+      "crs": "EPSG:4326",
+      "features": 2246823,
+      "fields": {
+        "id": "object",
+        "from_id": "object",
+        "to_id": "object",
+        "from_iso3": "object",
+        "to_iso3": "object",
+        "component": "float64",
+        "border_road": "int64",
+        "corridor_name": "object",
+        "length_m": "float64",
+        "osm_way_id": "float64",
+        "tag_highway": "object",
+        "tag_surface": "object",
+        "tag_bridge": "object",
+        "tag_maxspeed": "float64",
+        "tag_lanes": "float64",
+        "bridge": "bool",
+        "paved": "bool",
+        "material": "object",
+        "lanes": "float64",
+        "asset_type": "object",
+        "source": "object"
+      },
+      "total_bounds": [
+        -25.2456629,
+        -34.82845239999999,
+        57.80541030000001,
+        37.30106330000002
+      ]
+    }
+  }
+}

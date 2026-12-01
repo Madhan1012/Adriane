@@ -1,0 +1,15 @@
+mode,file_layer,column,value,count
+rail,africa_railways_network.gpkg::edges,status,open,42498
+rail,africa_railways_network.gpkg::edges,status,disused,4646
+rail,africa_railways_network.gpkg::edges,status,rehabilitation,1964
+rail,africa_railways_network.gpkg::edges,status,proposed,515
+rail,africa_railways_network.gpkg::edges,status,abandoned,508
+rail,africa_railways_network.gpkg::edges,status,unknown,471
+rail,africa_railways_network.gpkg::edges,status,construction,435
+rail,africa_railways_network.gpkg::edges,status,razed,172
+rail,africa_railways_network.gpkg::edges,status,planned,125
+rail,africa_railways_network.gpkg::edges,status,suspended,118
+rail,africa_railways_network.gpkg::edges,electrified,tbc,45419
+rail,africa_railways_network.gpkg::edges,electrified,y,4639
+rail,africa_railways_network.gpkg::edges,electrified,UNKNOWN,1002
+rail,africa_railways_network.gpkg::edges,electrified,n,392

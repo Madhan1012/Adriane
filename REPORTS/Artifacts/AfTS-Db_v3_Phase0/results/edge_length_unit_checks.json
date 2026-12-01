@@ -1,0 +1,220 @@
+{
+  "generated_utc": "2026-12-01T12:45:39+00:00",
+  "checks": [
+    {
+      "file": "africa_iww_network.gpkg",
+      "layer": "edges",
+      "scope": "full_layer",
+      "length_field": "length_m",
+      "reported_km_summary": {
+        "non_null": 1463,
+        "null_or_non_numeric": 0,
+        "zeros": 0,
+        "negative": 0,
+        "min": 2.916540976124655e-08,
+        "p25": 1.12700570224878,
+        "median": 3.832754217009689,
+        "p75": 10.860774791705445,
+        "max": 378.8007109724733,
+        "mean": 11.90554210712637
+      },
+      "endpoint_haversine_km_summary": {
+        "non_null": 1463,
+        "null_or_non_numeric": 0,
+        "zeros": 0,
+        "negative": 0,
+        "min": 2.764211789448228e-08,
+        "p25": 1.0727338782594342,
+        "median": 3.5803386116994447,
+        "p75": 9.823247410496514,
+        "max": 376.9343061201295,
+        "mean": 10.693200471267575
+      },
+      "reported_km_div_endpoint_haversine_km": {
+        "non_null": 1463,
+        "null_or_non_numeric": 0,
+        "zeros": 0,
+        "negative": 0,
+        "min": 0.9944221898282977,
+        "p25": 1.0084622237737293,
+        "median": 1.0460493525552221,
+        "p75": 1.137107448271463,
+        "max": 2.5297716054583455,
+        "mean": 1.094549155636498
+      },
+      "note": "Endpoint straight-line check; not route length. Ratio near/above 1 expected."
+    },
+    {
+      "file": "africa_maritime_network.gpkg",
+      "layer": "edges",
+      "scope": "full_layer",
+      "length_field": "distance_km",
+      "reported_km_summary": {
+        "non_null": 754,
+        "null_or_non_numeric": 0,
+        "zeros": 0,
+        "negative": 0,
+        "min": 0.018297501700560152,
+        "p25": 80.75663702330748,
+        "median": 182.71017803650346,
+        "p75": 395.6546162943811,
+        "max": 4824.926418613544,
+        "mean": 300.21825004828537
+      },
+      "endpoint_haversine_km_summary": {
+        "non_null": 754,
+        "null_or_non_numeric": 0,
+        "zeros": 0,
+        "negative": 0,
+        "min": 0.0213460253495677,
+        "p25": 81.62739180610949,
+        "median": 178.9308681912565,
+        "p75": 369.6309507005549,
+        "max": 4856.44552067787,
+        "mean": 296.6868046827658
+      },
+      "reported_km_div_endpoint_haversine_km": {
+        "non_null": 754,
+        "null_or_non_numeric": 0,
+        "zeros": 0,
+        "negative": 0,
+        "min": 0.8109632779641881,
+        "p25": 0.9723478181214391,
+        "median": 0.9975295236235703,
+        "p75": 1.0227547453027632,
+        "max": 1.261578227100805,
+        "mean": 1.0072307451066425
+      },
+      "note": "Endpoint straight-line check; not route length. Ratio near/above 1 expected."
+    },
+    {
+      "file": "africa_multimodal.gpkg",
+      "layer": "edges",
+      "scope": "full_layer",
+      "length_field": "length_m",
+      "reported_km_summary": {
+        "non_null": 8658,
+        "null_or_non_numeric": 0,
+        "zeros": 0,
+        "negative": 0,
+        "min": 5.5306467787454385e-12,
+        "p25": 0.047714396340955256,
+        "median": 0.07783394446477476,
+        "p75": 0.14862825959857795,
+        "max": 2.9913041006887853,
+        "mean": 0.16849208749369796
+      },
+      "endpoint_haversine_km_summary": {
+        "non_null": 8658,
+        "null_or_non_numeric": 0,
+        "zeros": 0,
+        "negative": 0,
+        "min": 5.577934911028872e-12,
+        "p25": 0.04292524262962397,
+        "median": 0.07046769113392412,
+        "p75": 0.13446269070846398,
+        "max": 2.822712555352072,
+        "mean": 0.15429381097855668
+      },
+      "reported_km_div_endpoint_haversine_km": {
+        "non_null": 8658,
+        "null_or_non_numeric": 0,
+        "zeros": 0,
+        "negative": 0,
+        "min": 0.9915222868251952,
+        "p25": 1.0181467336754615,
+        "median": 1.111891911216656,
+        "p75": 1.1692804880121626,
+        "max": 1.2569388274729336,
+        "mean": 1.105369516147253
+      },
+      "note": "Endpoint straight-line check; not route length. Ratio near/above 1 expected."
+    },
+    {
+      "file": "africa_railways_network.gpkg",
+      "layer": "edges",
+      "scope": "full_layer",
+      "length_field": "length_m",
+      "reported_km_summary": {
+        "non_null": 51452,
+        "null_or_non_numeric": 0,
+        "zeros": 11,
+        "negative": 0,
+        "min": 0.0,
+        "p25": 0.11081003838713158,
+        "median": 0.5016284991483209,
+        "p75": 1.692126569439819,
+        "max": 1171.4152178591653,
+        "mean": 1.9312236584222178
+      },
+      "endpoint_haversine_km_summary": {
+        "non_null": 51452,
+        "null_or_non_numeric": 0,
+        "zeros": 11,
+        "negative": 0,
+        "min": 0.0,
+        "p25": 0.10054209063714667,
+        "median": 0.4506402249695314,
+        "p75": 1.4618982940671448,
+        "max": 847.6029531334516,
+        "mean": 1.668489665506511
+      },
+      "reported_km_div_endpoint_haversine_km": {
+        "non_null": 51441,
+        "null_or_non_numeric": 11,
+        "zeros": 0,
+        "negative": 0,
+        "min": 0.9922623185922279,
+        "p25": 1.0329137068482337,
+        "median": 1.119134192823137,
+        "p75": 1.1964230022628983,
+        "max": 21.178788238954617,
+        "mean": 1.1351487626445476
+      },
+      "note": "Endpoint straight-line check; not route length. Ratio near/above 1 expected."
+    },
+    {
+      "file": "africa_roads_network.gpkg",
+      "layer": "edges",
+      "scope": "sample_first_5000",
+      "length_field": "length_m",
+      "reported_km_summary": {
+        "non_null": 5000,
+        "null_or_non_numeric": 0,
+        "zeros": 0,
+        "negative": 0,
+        "min": 0.0011586807399717562,
+        "p25": 0.0444478570053657,
+        "median": 0.10788181196963081,
+        "p75": 0.2940312939786753,
+        "max": 25.747294859321386,
+        "mean": 0.3982223915346482
+      },
+      "endpoint_haversine_km_summary": {
+        "non_null": 5000,
+        "null_or_non_numeric": 0,
+        "zeros": 7,
+        "negative": 0,
+        "min": 0.0,
+        "p25": 0.04240448496169717,
+        "median": 0.10010667452674946,
+        "p75": 0.2689838863946915,
+        "max": 23.233442801388552,
+        "mean": 0.370159232333336
+      },
+      "reported_km_div_endpoint_haversine_km": {
+        "non_null": 4993,
+        "null_or_non_numeric": 7,
+        "zeros": 0,
+        "negative": 0,
+        "min": 0.9984449709868156,
+        "p25": 1.010154618911012,
+        "median": 1.022633114279387,
+        "p75": 1.046953645328268,
+        "max": 10.810100116729084,
+        "mean": 1.075527160495392
+      },
+      "note": "Endpoint straight-line check; not route length. Ratio near/above 1 expected."
+    }
+  ]
+}
