@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ariadne — Phase 0 Progress &amp; Phase 0c Status Report</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #273449;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.14);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.14);
+      --blue-bg: rgba(56, 189, 248, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 2rem 1.25rem 4rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    h1 {
+      margin: 0 0 0.4rem;
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      margin-top: 1rem;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    h2 {
+      margin-top: 2.25rem;
+      margin-bottom: 0.9rem;
+      font-size: 1.35rem;
+      border-left: 4px solid var(--accent);
+      padding-left: 0.75rem;
+    }
+
+    h3 {
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+      font-size: 1.05rem;
+      color: #f8fafc;
+    }
+
+    .banner {
+      background: var(--green-bg);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .banner-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #86efac;
+      margin: 0 0 0.4rem;
+    }
+
+    .banner p {
+      margin: 0;
+      color: var(--text);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.25rem;
+    }
+
+    .card-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .card-value {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .card-note {
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-done { background: var(--green-bg); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.35); }
+    .badge-pending { background: var(--amber-bg); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .badge-rejected { background: var(--red-bg); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+    .badge-next { background: var(--blue-bg); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0 1.5rem;
+      background: var(--surface);
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.7rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      color: #f8fafc;
+      font-weight: 600;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--amber);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin: 1rem 0;
+    }
+
+    .callout-red {
+      border-left-color: var(--red);
+    }
+
+    .callout-blue {
+      border-left-color: var(--accent);
+    }
+
+    ul, ol {
+      padding-left: 1.35rem;
+      margin: 0.5rem 0 1rem;
+    }
+
+    li { margin-bottom: 0.45rem; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: rgba(148, 163, 184, 0.15);
+      padding: 0.12rem 0.38rem;
+      border-radius: 4px;
+      font-size: 0.88em;
+      color: #f8fafc;
+    }
+
+    footer {
+      margin-top: 3rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Ariadne — Phase 0 Progress &amp; Phase 0c Status Report</h1>
+      <p class="subtitle">Simulation-based multimodal transport digital twin prototype (AfTS-Db v3, Africa)</p>
+      <div class="meta">
+        <span><strong>Updated:</strong> 2026-12-02</span>
+        <span><strong>Seed:</strong> <code>20261201</code></span>
+        <span><strong>Conda env:</strong> <code>adr</code></span>
+        <span><strong>Raw data:</strong> <code>data/raw/afts-db/</code> (read-only)</span>
+      </div>
+    </header>
+
+    <div class="banner">
+      <div class="banner-title">Direct Answer: Is Phase 0c Complete? — YES (Execution &amp; Reporting Done)</div>
+      <p>
+        All 9 Phase 0c scripts ran and produced <code>REPORTS/Claude/phase0c_answers.md</code> with all 13 required answers
+        (Q13 confirms nothing is blocked or unfinished). Two Phase 0c outputs were later <strong>rejected in review</strong>
+        (the edge-derived region groups and the fragmented-graph circuity check), and a set of <strong>proposed decisions</strong>
+        is now recorded in <code>README.md</code> pending your approval so the project can close Phase 0 and move directly into Phase 1.
+      </p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card-label">Phase 0 (Data Audit)</div>
+        <div class="card-value"><span class="badge badge-done">Complete</span></div>
+        <div class="card-note">10/10 AfTS-Db v3 files verified (MD5), CC BY 4.0 confirmed, 17 quality flags logged.</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Phase 0b (Connectivity)</div>
+        <div class="card-value"><span class="badge badge-done">Complete</span></div>
+        <div class="card-note">All 8,435 multimodal endpoints resolved; road Dijkstra feasible (0.34 s/source, 1.08 GiB RAM).</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Phase 0c (Freight Filters)</div>
+        <div class="card-value"><span class="badge badge-done">Complete</span></div>
+        <div class="card-note">All 13 answers delivered in <code>phase0c_answers.md</code>; 2 outputs rejected in review.</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Phase 1 (Network &amp; Demand)</div>
+        <div class="card-value"><span class="badge badge-pending">Pending Approval</span></div>
+        <div class="card-note">Codebase is scaffolded; awaiting approval of 0c decisions &amp; frozen parameter table.</div>
+      </div>
+    </div>
+
+    <h2>1. Roadmap &amp; Current Project Progress</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Phase</th>
+          <th>Goal</th>
+          <th>Status</th>
+          <th>Key Artifact / Evidence</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Phase 0</strong></td>
+          <td>Read-only dataset inspection, schema &amp; metadata dump, quality flags</td>
+          <td><span class="badge badge-done">Done</span></td>
+          <td><code>REPORTS/Claude/phase0_answers_for_claude.md</code></td>
+        </tr>
+        <tr>
+          <td><strong>Phase 0b</strong></td>
+          <td>Endpoint resolution, full-graph connectivity, road offsets, cost CSV joins, Dijkstra benchmark</td>
+          <td><span class="badge badge-done">Done</span></td>
+          <td><code>REPORTS/Claude/phase0b_answers.md</code></td>
+        </tr>
+        <tr>
+          <td><strong>Phase 0c</strong></td>
+          <td>Freight-realistic graph variants (V-A to V-D), port/airport transfer fields, directionality, unit sanity</td>
+          <td><span class="badge badge-done">Done (Review Complete)</span></td>
+          <td><code>REPORTS/Claude/phase0c_answers.md</code> &amp; <code>README.md</code></td>
+        </tr>
+        <tr>
+          <td><strong>Phase 1</strong></td>
+          <td>Network Builder (hub graph) + Synthetic Shipment Generator</td>
+          <td><span class="badge badge-next">Next Up</span></td>
+          <td><code>ariadne/</code>, <code>config/</code>, <code>tests/</code> (currently empty scaffolds)</td>
+        </tr>
+        <tr>
+          <td><strong>Phase 2</strong></td>
+          <td>Disruption Injector (ML-1 + fallback) &amp; Cascade Engine (tests T1–T5)</td>
+          <td><span class="badge badge-pending">Not Started</span></td>
+          <td>Planned Week 2</td>
+        </tr>
+        <tr>
+          <td><strong>Phase 3</strong></td>
+          <td>Rerouting (P0–P2), Verification (V1–V6), Cost Engine &amp; Sensitivity</td>
+          <td><span class="badge badge-pending">Not Started</span></td>
+          <td>Planned Week 3</td>
+        </tr>
+        <tr>
+          <td><strong>Phase 4–6</strong></td>
+          <td>Reports/CLI exports (P4), Streamlit Dashboard (P5), Stretch P3/ML-2 (P6)</td>
+          <td><span class="badge badge-pending">Not Started</span></td>
+          <td>Planned Week 4+</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>2. Summary of Phase 0c Results</h2>
+    <p>
+      Phase 0c tested how the assembled AfTS-Db v3 network (2,170,173 nodes; 470 hubs: 234 airports, 178 seaports, 58 IWW ports)
+      behaves under progressively stricter freight-realistic filters.
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Variant</th>
+          <th>Filter Applied</th>
+          <th class="num">Largest Component</th>
+          <th class="num">Hubs in Largest</th>
+          <th class="num">Reachable Hub Pairs</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>V-A</strong></td>
+          <td>All edges (reproduces Phase 0b exactly; all diffs = 0)</td>
+          <td class="num">97.66%</td>
+          <td class="num">464 / 470 (98.7%)</td>
+          <td class="num">97.46%</td>
+        </tr>
+        <tr>
+          <td><strong>V-B (open)</strong></td>
+          <td>Rail restricted to <code>status == 'open'</code></td>
+          <td class="num">97.27%</td>
+          <td class="num">464 / 470 (98.7%)</td>
+          <td class="num">97.46%</td>
+        </tr>
+        <tr>
+          <td><strong>V-C</strong></td>
+          <td>Multimodal restricted to freight-usable (1,842 links)</td>
+          <td class="num">97.17%</td>
+          <td class="num">464 / 470 (98.7%)</td>
+          <td class="num">97.46%</td>
+        </tr>
+        <tr>
+          <td><strong>V-D</strong></td>
+          <td>Roads restricted to motorway/trunk/primary/secondary</td>
+          <td class="num">86.23%</td>
+          <td class="num">373 / 470 (79.4%)</td>
+          <td class="num">62.95%</td>
+        </tr>
+        <tr>
+          <td><strong>V-D + tertiary</strong></td>
+          <td>V-D plus tertiary roads</td>
+          <td class="num">88.49%</td>
+          <td class="num">373 / 470 (79.4%)</td>
+          <td class="num">62.95%</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Key Technical Findings from Phase 0c</h3>
+    <ul>
+      <li><strong>Why local roads must be kept:</strong> Dropping roads below <code>secondary</code> strands <strong>97 hubs</strong> (all airports) because hubs attach to the road network through local access roads. Keeping all road classes with class-based speeds preserves connectivity.</li>
+      <li><strong>Freight-usable transfers:</strong> <code>1,842</code> transfer links (<code>614</code> freight + <code>1,228</code> freight/passenger; <code>6,816</code> passenger-only excluded) touch <strong>467 of 470 hubs</strong>.</li>
+      <li><strong>Seaport turnaround &amp; capacity fields:</strong> ~69% populated across 178 seaports (<code>time_*_h</code> mean 69.21%, <code>capacity_*_tons</code> mean 68.88%; medians: container 40.5 h, general cargo 47.6 h, tanker 37.9 h, dry bulk 94.4 h, roro 26.3 h). <code>vessel_count_total</code> is 100% populated.</li>
+      <li><strong>Airline reciprocity:</strong> 1,010 / 1,034 edges (97.68%) have reciprocal A&rarr;B and B&rarr;A rows; 0 self-loops.</li>
+      <li><strong>Rail gauge breaks:</strong> Only <strong>2 nodes</strong> (<code>railn_555076508</code>, <code>railn_556042215</code>) have differing incident gauges &rarr; gauge-break modelling can be dropped.</li>
+      <li><strong>Data limits confirmed (Phase 0 + 0b):</strong> No edge-level capacities, no freight tariffs (cost CSVs are capital/O&amp;M), no observed shipment demand or historical cascades, and maritime CRS mismatch (nodes EPSG:3395 vs edges EPSG:4326).</li>
+    </ul>
+
+    <h2>3. What Was Rejected in Phase 0c Review</h2>
+    <div class="callout callout-red">
+      <ul>
+        <li>
+          <strong>Top connected country groups (Q9) — <span class="badge badge-rejected">Rejected</span>:</strong>
+          The edge-derived <code>country_adjacency.csv</code> contained <strong>317 country pairs</strong> (far too many for real African land borders), producing non-contiguous groups (e.g., AGO + BEN + BFA + DZA + EGY + LBY + TUN), and enumeration hit the 1,000,000 cap.
+          <br /><em>Fix:</em> Use free <strong>Natural Earth admin-0 country boundaries</strong> (public domain) for authoritative land-border adjacency.
+        </li>
+        <li>
+          <strong>Circuity / unit sanity check (Q12) — <span class="badge badge-rejected">Rejected</span>:</strong>
+          One of five sampled ratios was <code>2.375</code> (&gt; 2.0), and the test only ran on 5 lake-port pairs over the fragmented V-D graph.
+        </li>
+      </ul>
+    </div>
+
+    <h2>4. Proposed Decisions Pending Your Approval</h2>
+    <div class="callout">
+      <p style="margin-top:0;">Recorded in <code>README.md</code> (Phase 0c findings) — once approved, Phase 0 closes with no further discovery rounds:</p>
+      <ol>
+        <li><strong>End Phase 0:</strong> No Phase 0d; move into Phase 1.</li>
+        <li><strong>Network definition:</strong> Open rail + <strong>all road classes</strong> (with class-based free-flow speeds) + freight-usable transfer links (keep passenger links as a sensitivity run).</li>
+        <li><strong>Hub set:</strong> Seaports + inland waterway (IWW) ports + airports with at least one airline route.</li>
+        <li><strong>Region selection:</strong> Choose the study region after the Network Builder runs, using <strong>Natural Earth admin-0 boundaries</strong> (via <code>ADM0_A3</code> / <code>ISO_A3_EH</code>, mapping Somaliland to <code>SOM</code>).</li>
+        <li><strong>Sea-to-land transfer times:</strong> Use AfTS-Db seaport turnaround-time fields (<code>time_*_h</code>), with a documented fill rule for the ~31% missing values.</li>
+      </ol>
+    </div>
+
+    <h2>5. Repository &amp; Hardware Split</h2>
+    <div class="callout callout-blue">
+      <ul>
+        <li><strong>This machine (CPU / light dev):</strong> Used for code editing, configuration, lightweight Phase 0/0b scripts, unit tests, and documentation (<code>requirements.txt</code>, conda env <code>adr</code>).</li>
+        <li><strong>GPU / high-headroom machine:</strong> Reserved for heavy full-road-graph (~2.2M edges) or GPU-accelerated workloads (<code>requirements-gpu-cu12.txt</code>). Heavy jobs receive a dedicated handoff file in <code>REPORTS/AGENT/</code>.</li>
+        <li><strong>Note on Phase 0c artifacts:</strong> <code>REPORTS/Claude/phase0c_answers.md</code> and all 9 scripts are in this repo; the heavy generated <code>results/</code> and <code>prepared_graph.npz</code> are gitignored and live on the machine where 0c ran.</li>
+        <li><strong>Uncommitted local change:</strong> <code>README.md</code> has uncommitted updates containing the latest Phase 0c findings and proposed decisions.</li>
+      </ul>
+    </div>
+
+    <h2>6. Immediate Next Steps</h2>
+    <ol>
+      <li>Review and approve (or adjust) the 5 proposed Phase 0c decisions in <code>README.md</code>.</li>
+      <li>Download the free Natural Earth admin-0 country boundaries dataset into <code>data/raw/</code>.</li>
+      <li>Freeze the initial parameter table (<code>config/</code>) with cited/assumed speeds, capacities, costs, and transfer times.</li>
+      <li>Begin <strong>Phase 1</strong>: implement and test the Network Builder and Synthetic Shipment Generator in <code>ariadne/</code> and <code>tests/</code>.</li>
+    </ol>
+
+    <footer>
+      Generated for the user in <code>REPORTS/User/phase0_user_report.html</code>. Operating rules are stored in <code>REPORTS/AGENT/INSTRUCTION.md</code> and session updates in <code>REPORTS/AGENT/session_log.md</code>.
+    </footer>
+  </div>
+</body>
+</html>
