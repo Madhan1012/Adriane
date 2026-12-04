@@ -1,3 +1,33 @@
-"""Ariadne: simulation-based digital twin prototype."""
+"""Ariadne: reactive, simulation-based multimodal transport digital twin prototype."""
 
-__all__ = []
+from ariadne.config import find_project_root, load_config
+from ariadne.network_builder import (
+    NetworkBuildResult,
+    build_multimodal_network,
+    build_networkx_multigraph,
+    load_network_artifacts,
+    save_network_artifacts,
+    validate_hub_graph,
+)
+
+from ariadne.shipment_generator import (
+    ShipmentGenerationResult,
+    build_study_region_dataset,
+    extract_region_subgraph,
+    generate_synthetic_shipments,
+)
+
+__all__ = [
+    "NetworkBuildResult",
+    "ShipmentGenerationResult",
+    "build_multimodal_network",
+    "build_networkx_multigraph",
+    "build_study_region_dataset",
+    "extract_region_subgraph",
+    "find_project_root",
+    "generate_synthetic_shipments",
+    "load_config",
+    "load_network_artifacts",
+    "save_network_artifacts",
+    "validate_hub_graph",
+]

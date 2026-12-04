@@ -15,3 +15,43 @@
 - **Phase 0 / 0b / 0c:** Complete (execution & reporting done).
 - **Pending before Phase 1:** User approval of Phase 0c proposed decisions in `README.md`, downloading Natural Earth admin-0 boundaries, and freezing the parameter table.
 - **Core package (`ariadne/`, `tests/`, `config/`, `scripts/`):** Empty scaffolds; ready for Phase 1 once decisions are frozen.
+
+## 2026-12-04 — Natural Earth Dataset Organization & User Report Redesign
+
+### What was done
+- Verified extracted Natural Earth admin-0 datasets in `data/raw/ne_countries/` (`ne_10m_admin_0_countries.shp`, lakes filled in — authoritative for country adjacency) and `data/raw/ne_countries_lakes/` (`ne_10m_admin_0_countries_lakes.shp`, lakes carved out — suitable for visual plotting).
+- Updated `REPORTS/User/user_report.html` (renamed by user from `phase0_user_report.html`):
+  - Switched to a macOS-inspired light theme with Apple system font stack (`-apple-system`, `SF Pro Text`, `SF Mono`) and rounded card/table corners.
+  - Added a dedicated **Section 2: Why Each Completed Phase Was Run** containing the Phase 0 / 0b / 0c rationale table.
+  - Removed unconfirmed/proposed decisions and stale notes (uncommitted `README.md` note, un-downloaded Natural Earth task, unapproved Phase 1 design proposals), keeping only confirmed facts and workspace state.
+
+### Current state
+- **Phase 0 / 0b / 0c:** Complete and documented in `REPORTS/User/user_report.html`.
+- **Datasets ready:** `data/raw/afts-db/` (read-only), `data/raw/ne_countries/`, and `data/raw/ne_countries_lakes/`.
+- **Core package (`ariadne/`, `tests/`, `config/`, `scripts/`):** Clean scaffolds ready for Phase 1.
+- **Confirmed Phase 0c → Phase 1 Decisions (approved 2026-12-04, Option A for all 5):**
+  1. Close Phase 0 (no Phase 0d).
+  2. Network = open rail + all road classes (class-based speeds) + freight-usable transfers (`1,842` links; passenger links as optional sensitivity run).
+  3. Hubs = all seaports + all IWW ports + airports with ≥1 airline route.
+  4. Region = selected after building the hub graph using `data/raw/ne_countries/` (`ADM0_A3`/`ISO_A3_EH`, Somaliland → `SOM`).
+  5. Sea-to-land transfer times = AfTS-Db seaport `time_*_h` where present, with a documented fill rule for missing ~31%.
+- **Frozen parameter config (`config/parameters.yaml`):** Created and frozen on 2026-12-04 with full provenance tags (`dataset`, `cited`, `assumed`) covering network rules, road-class speed ladder, low/base/high linehaul & transfer costs, seaport `time_*_h` median fill, load-factor capacity calibration (`50%–75%`, base `65%`, sweep `0.7×/1.0×/1.3×`), BPR defaults (`0.15, 4.0`), and simulation scale (`seed=20261201`).
+- **User Report (`REPORTS/User/user_report.html`):** Upgraded to a multi-page macOS light-theme report with a sticky frosted-glass navbar switching between 4 dedicated pages (`Overview`, `Why Each Phase`, `Phase 0c Evidence`, and `Decisions & Config`).
+- **Phase 1 Network Builder implemented (2026-12-04):**
+  - Created `ariadne/config.py` (loads & validates `config/parameters.yaml`), `ariadne/regions.py` (Natural Earth Admin-0 adjacency with `ADM0_A3`/`ISO_A3_EH` & `SOL -> SOM` + contiguous 4–7 country region ranking), and `ariadne/network_builder.py` (read-only AfTS-Db v3 loader, in-memory `EPSG:3395 -> EPSG:4326` maritime reprojection, single-pass low-RAM `scipy.sparse` hub-to-hub corridor contraction with direct-corridor pruning, NetworkX abstracted multigraph, validation + road circuity checks, CSV/JSON persistence).
+  - Created `tests/test_network_builder.py` (unit + acceptance tests) and `scripts/build_network.py` (CLI runner).
+  - Updated `requirements.txt` with `pyyaml`, `networkx`, and `pytest`.
+- **Phase 1a Network Builder executed & verified (2026-12-04):**
+  - `pytest -v tests/test_network_builder.py`: **5/5 PASSED**.
+  - `scripts/build_network.py` completed in `301.9s` on CPU and saved `data/processed/network/{hubs.csv, corridors.csv, region_candidates.csv, network_summary.json}`.
+  - **Verified network metrics:** `371` active hubs, `4,106` multimodal corridors (`1,726` road, `1,064` maritime, `1,034` air, `142` rail, `140` IWW), **1 connected component (100% hub connectivity, 0 orphans)**, valid WGS84 coordinates, positive edge attributes, road circuity `min=1.0651`, `median=1.4556` (`all_ge_one=true`).
+  - Missing Natural Earth `ADM0_A3` codes reported cleanly: `['ESH', 'MYT', 'REU', 'SSD']` (`ESH`/`SSD` use `SAH`/`SDS` in Natural Earth).
+- **Study Region Locked & Phase 1b Shipment Generator Implemented (2026-12-04):**
+  - Locked study region in `config/parameters.yaml`: **North-West Africa Multimodal Corridor** (`DZA;EGY;LBY;MAR;NER;NGA;TUN` — `111/111` hubs, 100% connected, all 5 modes active, `16,016 km` open rail, `1,217` internal corridors).
+  - Created `ariadne/shipment_generator.py` (mode-expanded routing graph with intermodal transfer times & handling fees, within-type normalized gravity OD model, deterministic `1,000` synthetic shipments with `seed=20261201`, and 95th-percentile load-factor capacity calibration at `65%` target utilization).
+  - Created `tests/test_shipment_generator.py` and `scripts/generate_shipments.py`.
+- **Phase 1b Executed & Verified (2026-12-04):**
+  - `scripts/generate_shipments.py` completed in `0.27s`, saving `data/processed/study_region/{hubs.csv, corridors.csv, shipments.csv, study_region_summary.json}`.
+  - **Verified study-region demand metrics:** `1,000` shipments (`seed=20261201`), `179` multimodal (`17.9%`), `314` cross-border (`31.4%`), all 5 modes active (`1,642` maritime, `1,127` road, `92` rail, `49` air, `9` IWW legs), `561` corridors with baseline flow (`max_active_corridor_p95_util = 0.65`), `23` active transfer hubs, total planned base cost `$4,588,444.93`.
+- **Phase 1 Status:** **100% COMPLETE.**
+- **Next milestone:** Phase 2 — Disruption Injector (`ML-1` + parametric fallback) & Time-Stepped Cascade Engine (`T1`–`T5` passing).

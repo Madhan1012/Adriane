@@ -4,7 +4,7 @@ Read this file at the start of every session before making any changes or runnin
 
 ## Mandatory Ground Rules
 
-1. **Conda environment (`adr`):** Only use the conda environment `adr` (`conda run -n adr python ...`) to run any Python scripts.
+1. **Conda environment (`ard`):** Only use the conda environment `ard` (`conda run -n ard python ...`) to run any Python scripts.
 2. **No unwanted artifacts or temp files:** Do not create unnecessary scratch files, temporary files, or extra artifacts in the repository. Only create files that are explicitly requested or directly part of the deliverable.
 3. **Agent progress log:** After each significant milestone or time interval, update `REPORTS/AGENT/session_log.md` with a concise record of what was done, decisions made, and current state.
 4. **User progress report:** After every session, create or update a human-readable report in `REPORTS/User/` so the user can easily understand the current progress.

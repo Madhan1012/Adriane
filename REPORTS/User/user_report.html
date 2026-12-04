@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ariadne — User Progress &amp; Decisions Report</title>
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --surface-subtle: #fafafa;
+      --nav-bg: rgba(255, 255, 255, 0.82);
+      --text: #1d1d1f;
+      --muted: #6e6e73;
+      --border: #e5e5ea;
+      --border-strong: #d2d2d7;
+      --accent: #0071e3;
+      --accent-soft: rgba(0, 113, 227, 0.1);
+      --green: #1d8348;
+      --green-bg: #eafaf1;
+      --green-border: #b7ebc9;
+      --red: #c0392b;
+      --red-bg: #fef2f2;
+      --red-border: #fecaca;
+      --blue: #005bb5;
+      --blue-bg: #eff6ff;
+      --blue-border: #bfdbfe;
+      --purple: #6b21a8;
+      --purple-bg: #f5f3ff;
+      --purple-border: #ddd6fe;
+      --gray-badge: #515154;
+      --gray-badge-bg: #f0f0f5;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.03);
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Sticky macOS-style translucent top navigation bar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .brand-sub {
+      font-weight: 500;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(0, 0, 0, 0.045);
+      padding: 0.25rem;
+      border-radius: 999px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 550;
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .nav-btn:hover {
+      color: var(--text);
+    }
+
+    .nav-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    /* Individual pages controlled by nav bar */
+    .page {
+      display: none;
+      animation: fadeIn 0.18s ease-out;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.65rem 1.9rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kicker {
+      font-size: 0.74rem;
+      font-weight: 650;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin: 0 0 0.3rem;
+    }
+
+    h1 {
+      margin: 0 0 0.35rem;
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin: 0;
+      font-size: 0.96rem;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.25rem;
+      margin-top: 1.1rem;
+      padding-top: 0.95rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .meta strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .banner {
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      border-radius: var(--radius-lg);
+      padding: 1.3rem 1.6rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .banner-title {
+      font-weight: 650;
+      font-size: 1.02rem;
+      color: var(--green);
+      margin: 0 0 0.3rem;
+    }
+
+    .banner p {
+      margin: 0;
+      color: var(--text);
+      font-size: 0.94rem;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.55rem 1.8rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    h2 {
+      margin: 0 0 0.45rem;
+      font-size: 1.3rem;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    .panel-intro {
+      margin: 0 0 1.15rem;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    h3 {
+      margin: 1.25rem 0 0.55rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0 1.25rem;
+    }
+
+    .card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.2rem;
+    }
+
+    .card-label {
+      font-size: 0.74rem;
+      font-weight: 650;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .card-value {
+      margin-bottom: 0.45rem;
+    }
+
+    .card-note {
+      font-size: 0.87rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    .badge-done {
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid var(--green-border);
+    }
+
+    .badge-rejected {
+      background: var(--red-bg);
+      color: var(--red);
+      border: 1px solid var(--red-border);
+    }
+
+    .badge-next {
+      background: var(--blue-bg);
+      color: var(--blue);
+      border: 1px solid var(--blue-border);
+    }
+
+    .badge-cited {
+      background: var(--purple-bg);
+      color: var(--purple);
+      border: 1px solid var(--purple-border);
+    }
+
+    .badge-not-started {
+      background: var(--gray-badge-bg);
+      color: var(--gray-badge);
+      border: 1px solid var(--border-strong);
+    }
+
+    .table-wrap {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+      margin: 0.75rem 0 1.15rem;
+      background: var(--surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.83rem;
+      letter-spacing: 0.01em;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .callout {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.3rem;
+      margin: 0.85rem 0;
+    }
+
+    .callout-green {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+    }
+
+    .callout-red {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+    }
+
+    .callout-blue {
+      background: var(--blue-bg);
+      border-color: var(--blue-border);
+    }
+
+    ul {
+      padding-left: 1.25rem;
+      margin: 0.4rem 0 0.5rem;
+    }
+
+    li {
+      margin-bottom: 0.5rem;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    code {
+      font-family: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
+      background: rgba(0, 0, 0, 0.055);
+      padding: 0.14rem 0.42rem;
+      border-radius: 6px;
+      font-size: 0.85em;
+      color: var(--text);
+    }
+
+    footer {
+      max-width: 1100px;
+      margin: 0 auto 2.5rem;
+      padding: 0 1.5rem;
+      font-size: 0.83rem;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar" aria-label="Report Sections">
+    <div class="nav-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>Ariadne</span>
+        <span class="brand-sub">· Progress Report</span>
+      </div>
+      <div class="nav-links" role="tablist">
+        <button class="nav-btn active" role="tab" data-page="overview" aria-selected="true">Overview</button>
+        <button class="nav-btn" role="tab" data-page="phases" aria-selected="false">Why Each Phase</button>
+        <button class="nav-btn" role="tab" data-page="evidence" aria-selected="false">Phase 0c Evidence</button>
+        <button class="nav-btn" role="tab" data-page="decisions" aria-selected="false">Decisions &amp; Config</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <!-- ========================================================= -->
+    <!-- PAGE 1: OVERVIEW                                          -->
+    <!-- ========================================================= -->
+    <main id="page-overview" class="page active">
+      <div class="page-header">
+        <div class="kicker">Project Overview</div>
+        <h1>Ariadne — Simulation-Based Digital Twin Prototype</h1>
+        <p class="subtitle">Reactive multimodal freight disruption, cascade simulation, rerouting, and cost analysis (AfTS-Db v3, Africa)</p>
+        <div class="meta">
+          <span><strong>Updated:</strong> 2026-12-04</span>
+          <span><strong>Seed:</strong> <code>20261201</code></span>
+          <span><strong>Conda env:</strong> <code>ard</code></span>
+          <span><strong>Frozen Config:</strong> <code>config/parameters.yaml</code></span>
+        </div>
+      </div>
+
+      <div class="banner">
+        <div class="banner-title">Confirmed Status: Phase 0 Closed · Phase 1 Parameters Frozen</div>
+        <p>
+          All Phase 0 / 0b / 0c data audits are complete, the 5 Phase 0c &rarr; Phase 1 decisions were approved on <strong>2026-12-04</strong>,
+          and the baseline parameter table is frozen in <code>config/parameters.yaml</code>. Core package implementation in
+          <code>ariadne/</code> is ready to begin.
+        </p>
+      </div>
+
+      <section class="panel">
+        <h2>Roadmap &amp; Current Project Status</h2>
+        <p class="panel-intro">Confirmed completion status across all project phases.</p>
+
+        <div class="grid">
+          <div class="card">
+            <div class="card-label">Phase 0 · Initial Audit</div>
+            <div class="card-value"><span class="badge badge-done">Complete</span></div>
+            <div class="card-note">10/10 AfTS-Db v3 files MD5-verified, CC BY 4.0 confirmed, 17 quality flags logged.</div>
+          </div>
+          <div class="card">
+            <div class="card-label">Phase 0b · Connectivity</div>
+            <div class="card-value"><span class="badge badge-done">Complete</span></div>
+            <div class="card-note">All 8,435 multimodal endpoints resolved; road Dijkstra feasible (0.34 s/source, ~1.1 GiB RAM).</div>
+          </div>
+          <div class="card">
+            <div class="card-label">Phase 0c · Freight Filters</div>
+            <div class="card-value"><span class="badge badge-done">Complete</span></div>
+            <div class="card-note">All 13 answers delivered in <code>phase0c_answers.md</code>; 5 decisions approved.</div>
+          </div>
+          <div class="card">
+            <div class="card-label">Phase 1 · Network &amp; Demand</div>
+            <div class="card-value"><span class="badge badge-done">Complete</span></div>
+            <div class="card-note"><code>111</code>-hub study region (<code>1,217</code> corridors), <code>1,000</code> shipments across all 5 modes (<code>17.9%</code> multimodal), capacities calibrated.</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Phase</th>
+                <th>Scope</th>
+                <th>Status</th>
+                <th>Confirmed Artifact / Evidence</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Phase 0</strong></td>
+                <td>Read-only dataset inspection, schema &amp; metadata dump, quality flags</td>
+                <td><span class="badge badge-done">Done</span></td>
+                <td><code>REPORTS/Claude/phase0_answers_for_claude.md</code></td>
+              </tr>
+              <tr>
+                <td><strong>Phase 0b</strong></td>
+                <td>Endpoint resolution, full-graph connectivity, road offsets, cost CSV joins, Dijkstra benchmark</td>
+                <td><span class="badge badge-done">Done</span></td>
+                <td><code>REPORTS/Claude/phase0b_answers.md</code></td>
+              </tr>
+              <tr>
+                <td><strong>Phase 0c</strong></td>
+                <td>Freight-realistic graph variants (V-A to V-D), port/airport transfer fields, directionality, unit sanity</td>
+                <td><span class="badge badge-done">Done</span></td>
+                <td><code>REPORTS/Claude/phase0c_answers.md</code></td>
+              </tr>
+              <tr>
+                <td><strong>Phase 1a</strong></td>
+                <td>Network Builder (abstracted multimodal hub graph + Natural Earth region ranking)</td>
+                <td><span class="badge badge-done">Done</span></td>
+                <td><code>data/processed/network/</code> (<code>371</code> hubs, <code>4,106</code> corridors, 100% connected)</td>
+              </tr>
+              <tr>
+                <td><strong>Phase 1b</strong></td>
+                <td>Synthetic Shipment Generator (gravity model + planned routes + capacity calibration)</td>
+                <td><span class="badge badge-done">Done</span></td>
+                <td><code>data/processed/study_region/</code> (<code>1,000</code> shipments, <code>17.9%</code> multimodal, all 5 modes active)</td>
+              </tr>
+              <tr>
+                <td><strong>Phase 2</strong></td>
+                <td>Disruption Injector (ML-1 + parametric fallback) &amp; Cascade Engine (tests T1–T5)</td>
+                <td><span class="badge badge-next">Next Up</span></td>
+                <td><code>ariadne/disruption.py</code>, <code>ariadne/cascade.py</code></td>
+              </tr>
+              <tr>
+                <td><strong>Phase 3</strong></td>
+                <td>Rerouting (P0–P2), Verification (V1–V6), Cost Engine &amp; Sensitivity Sweeps</td>
+                <td><span class="badge badge-not-started">Not Started</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><strong>Phase 4</strong></td>
+                <td>Backtest-style scenario reports, structured CLI tables, JSON/CSV exports, final figures</td>
+                <td><span class="badge badge-not-started">Not Started</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><strong>Phase 5</strong></td>
+                <td>Interactive Streamlit dashboard built over exported results</td>
+                <td><span class="badge badge-not-started">Not Started</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><strong>Phase 6</strong></td>
+                <td>Stretch goals (only after core completion): P3 OR-Tools optimiser, ML-2 cascade surrogate</td>
+                <td><span class="badge badge-not-started">Not Started</span></td>
+                <td>—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Confirmed Workspace, Datasets &amp; Hardware Split</h2>
+        <div class="callout callout-blue">
+          <ul>
+            <li><strong>Confirmed raw datasets present locally (read-only):</strong>
+              <ul>
+                <li><code>data/raw/afts-db/</code> — All 10 AfTS-Db v3 files (<code>1.6 GB</code>, CC BY 4.0, MD5-verified).</li>
+                <li><code>data/raw/ne_countries_lakes/ne_10m_admin_0_countries.shp</code> — Natural Earth 1:10m Admin-0 countries with boundary lakes filled into country polygons (authoritative for country adjacency).</li>
+                <li><code>data/raw/ne_countries/ne_10m_admin_0_countries_lakes.shp</code> — Natural Earth 1:10m Admin-0 countries with boundary lakes carved out (useful for visual map plotting).</li>
+              </ul>
+            </li>
+            <li><strong>CPU / light dev machine (16 cores, 15 GiB RAM):</strong> Handles almost all of Phases 1–6 (coding, tests, simulation, rerouting, sensitivity sweeps, dashboard) via <code>requirements.txt</code> and conda env <code>ard</code>.</li>
+            <li><strong>GPU / high-headroom machine:</strong> Optional for the single one-time full-continent road corridor contraction (<code>~2.25M</code> edges) via <code>requirements-gpu-cu12.txt</code>, coordinated through handoff files in <code>REPORTS/AGENT/</code>.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 2: WHY EACH PHASE WAS RUN                            -->
+    <!-- ========================================================= -->
+    <main id="page-phases" class="page">
+      <div class="page-header">
+        <div class="kicker">Context &amp; Rationale</div>
+        <h1>Why Each Completed Phase Was Run</h1>
+        <p class="subtitle">What each completed discovery round inspected and why it was required before building the simulator.</p>
+      </div>
+
+      <section class="panel">
+        <h2>Completed Rounds Breakdown</h2>
+        <p class="panel-intro">
+          Every Phase 0 round was read-only against <code>data/raw/afts-db/</code> and existed to verify real dataset properties before freezing any Phase 1 code or assumptions.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 21%;">Completed Round</th>
+                <th style="width: 39%;">What it did</th>
+                <th style="width: 40%;">Why we ran it</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Phase 0</strong><br /><span style="color: var(--muted); font-size: 0.84rem;">Initial Audit</span></td>
+                <td>
+                  Read-only check of all 10 AfTS-Db v3 files (MD5 checksums, CC BY 4.0 licence), full dump of <code>METADATA.xlsx</code>, schema/CRS inventory, multimodal transfer inspection (<code>8,658</code> links), road sample (<code>2.11M</code> nodes / <code>2.25M</code> edges), and <code>17</code> data-quality flags.
+                </td>
+                <td>
+                  To avoid building on false assumptions (a lesson from PallasNet). It proved up front that <strong>edge capacities, freight tariffs, shipment demand, and cascade ground truth do not exist</strong> in the dataset, that maritime has a CRS mismatch (<code>EPSG:3395</code> nodes vs. <code>EPSG:4326</code> edges), and that node weights (<code>TotalSeats</code>, <code>vessel_count_total</code>, port fields) do exist.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Phase 0b</strong><br /><span style="color: var(--muted); font-size: 0.84rem;">Connectivity &amp; Compute</span></td>
+                <td>
+                  Resolved all <code>8,435</code> multimodal endpoints against the 5 mode layers, built the full assembled graph (<code>2.17M</code> nodes, <code>470</code> hubs), checked road/rail speed coverage (<code>8.6%</code> / <code>2.2%</code>), checked the two cost CSVs, and benchmarked single-source road Dijkstra (<code>0.34 s</code>, <code>~1.1 GiB RAM</code>).
+                </td>
+                <td>
+                  To prove the 5 transport layers actually connect into one usable network, confirm the cost CSVs are infrastructure capital/O&amp;M tables (not freight tariffs), and verify full-road shortest paths are feasible on a single machine using <code>scipy.sparse</code> (not NetworkX).
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Phase 0c</strong><br /><span style="color: var(--muted); font-size: 0.84rem;">Freight Filters &amp; Regions</span></td>
+                <td>
+                  Tested stricter freight-realistic graph variants (V-A baseline &rarr; V-B open rail &rarr; V-C freight-usable transfers &rarr; V-D secondary+ roads), checked seaport turnaround/capacity coverage (<code>~69%</code>), airline reciprocity (<code>97.7%</code>), and rail gauge breaks (<code>2</code> shared nodes).
+                </td>
+                <td>
+                  Phase 0b's <code>98.7%</code> hub connectivity was artificially optimistic (it included disused rail and <code>6,816</code> passenger-only links). Phase 0c proved a critical build constraint: <strong>dropping local roads strands 97 airport hubs</strong>, so Phase 1 must keep all road classes with class-based speeds. It also exposed noisy edge-derived country adjacency (<code>317</code> pairs), motivating the switch to Natural Earth boundaries.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 3: PHASE 0C EVIDENCE                                 -->
+    <!-- ========================================================= -->
+    <main id="page-evidence" class="page">
+      <div class="page-header">
+        <div class="kicker">Confirmed Evidence</div>
+        <h1>Phase 0c Graph Variants &amp; Quality Review</h1>
+        <p class="subtitle">Measured metrics on the AfTS-Db v3 node universe (<code>2,170,173</code> nodes; <code>470</code> hubs) with seed <code>20261201</code>.</p>
+      </div>
+
+      <section class="panel">
+        <h2>Graph Variant Comparison (V-A through V-D)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Variant</th>
+                <th>Filter Applied</th>
+                <th class="num">Largest Component</th>
+                <th class="num">Hubs in Largest</th>
+                <th class="num">Reachable Hub Pairs</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>V-A</strong></td>
+                <td>All edges (reproduces Phase 0b exactly; all differences = 0)</td>
+                <td class="num">97.66%</td>
+                <td class="num">464 / 470 (98.7%)</td>
+                <td class="num">97.46%</td>
+              </tr>
+              <tr>
+                <td><strong>V-B (open)</strong></td>
+                <td>Rail restricted to <code>status == 'open'</code></td>
+                <td class="num">97.27%</td>
+                <td class="num">464 / 470 (98.7%)</td>
+                <td class="num">97.46%</td>
+              </tr>
+              <tr>
+                <td><strong>V-C</strong></td>
+                <td>Multimodal restricted to freight-usable (<code>1,842</code> links)</td>
+                <td class="num">97.17%</td>
+                <td class="num">464 / 470 (98.7%)</td>
+                <td class="num">97.46%</td>
+              </tr>
+              <tr>
+                <td><strong>V-D</strong></td>
+                <td>Roads restricted to motorway / trunk / primary / secondary</td>
+                <td class="num">86.23%</td>
+                <td class="num">373 / 470 (79.4%)</td>
+                <td class="num">62.95%</td>
+              </tr>
+              <tr>
+                <td><strong>V-D + tertiary</strong></td>
+                <td>V-D plus tertiary roads</td>
+                <td class="num">88.49%</td>
+                <td class="num">373 / 470 (79.4%)</td>
+                <td class="num">62.95%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Confirmed Technical Facts</h3>
+        <ul>
+          <li><strong>Local access roads are required for hub connectivity:</strong> Dropping roads below <code>secondary</code> strands <strong>97 hubs</strong> (all airports) because hubs connect to highways through local access links.</li>
+          <li><strong>Freight-usable transfer links:</strong> <code>1,842</code> links (<code>614</code> freight + <code>1,228</code> freight/passenger; <code>6,816</code> passenger-only excluded) touch <strong>467 of 470 hubs</strong>.</li>
+          <li><strong>Seaport turnaround &amp; capacity fields:</strong> Across <code>178</code> seaports, <code>time_*_h</code> mean coverage is <code>69.21%</code> and <code>capacity_*_tons</code> mean coverage is <code>68.88%</code> (medians: container 40.5 h, general cargo 47.6 h, tanker 37.9 h, dry bulk 94.4 h, roro 26.3 h). <code>vessel_count_total</code> is <code>100%</code> populated.</li>
+          <li><strong>Airline reciprocity:</strong> <code>1,010 / 1,034</code> edges (<code>97.68%</code>) have reciprocal A&rarr;B and B&rarr;A rows; <code>0</code> self-loops.</li>
+          <li><strong>Rail gauge breaks:</strong> Only <strong>2 shared nodes</strong> (<code>railn_555076508</code>, <code>railn_556042215</code>) have differing incident gauges.</li>
+          <li><strong>Confirmed dataset limitations:</strong> No edge-level capacities, no freight tariffs (cost CSVs hold capital/O&amp;M values), no observed shipment demand or historical cascade ground truth, and a maritime CRS mismatch (nodes <code>EPSG:3395</code> vs. edges <code>EPSG:4326</code>).</li>
+        </ul>
+      </section>
+
+      <section class="panel">
+        <h2>Rejected Phase 0c Outputs</h2>
+        <p class="panel-intro">Two Phase 0c outputs were rejected during review based on verified numerical defects.</p>
+        <div class="callout callout-red">
+          <ul>
+            <li>
+              <strong>Top connected country groups (Q9) — <span class="badge badge-rejected">Rejected</span>:</strong>
+              The edge-derived <code>country_adjacency.csv</code> produced <strong>317 country pairs</strong> (far more than actual African land borders), yielding non-contiguous country groups (e.g., AGO + BEN + BFA + DZA + EGY + LBY + TUN), and enumeration hit the <code>1,000,000</code> cap.
+            </li>
+            <li>
+              <strong>Circuity / unit sanity check (Q12) — <span class="badge badge-rejected">Rejected</span>:</strong>
+              One of the five sampled road shortest-path / great-circle ratios was <code>2.375</code> (&gt; 2.0), and the check ran only on 5 lake-port pairs over the fragmented V-D graph.
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 4: DECISIONS & FROZEN CONFIG LOG                     -->
+    <!-- ========================================================= -->
+    <main id="page-decisions" class="page">
+      <div class="page-header">
+        <div class="kicker">Decision Log · Frozen 2026-12-04</div>
+        <h1>Locked Design Decisions &amp; Frozen Config</h1>
+        <p class="subtitle">All approved Phase 0c &rarr; Phase 1 decisions and the defensible baseline parameters frozen in <code>config/parameters.yaml</code> before running experiments.</p>
+      </div>
+
+      <section class="panel">
+        <h2>1. Locked Phase 0c &rarr; Phase 1 Design Decisions</h2>
+        <p class="panel-intro">Approved by user on <strong>2026-12-04</strong> (Option A selected for all 5 items).</p>
+
+        <div class="callout callout-green">
+          <ul>
+            <li><strong>D1 — Close Phase 0:</strong> No Phase 0d; proceed directly into Phase 1 implementation and validation tests.</li>
+            <li><strong>D2 — Freight Network Definition:</strong> Open rail (<code>status == 'open'</code>) + <strong>all road classes</strong> (with class-based free-flow speeds) + freight-usable transfer links (<code>1,842</code> links; passenger links reserved for optional sensitivity runs).</li>
+            <li><strong>D3 — Hub Universe:</strong> All seaports + all inland waterway (IWW) ports + airports with at least 1 airline route.</li>
+            <li><strong>D4 — Study Region Selection:</strong> Build the hub graph first, then choose the best contiguous 4–7 country region using <code>data/raw/ne_countries_lakes/ne_10m_admin_0_countries.shp</code> (<code>ADM0_A3</code> / <code>ISO_A3_EH</code>, mapping Somaliland &rarr; <code>SOM</code>).</li>
+            <li><strong>D5 — Sea-to-Land Transfer Times:</strong> Use AfTS-Db seaport <code>time_*_h</code> fields where present (~69%), with a documented median fill rule (<code>40.5 h</code> container median fallback) for the missing ~31%.</li>
+          <li><strong>D6 — Locked Study Region:</strong> <strong>North–West Africa Multimodal Corridor</strong> (<code>DZA;EGY;LBY;MAR;NER;NGA;TUN</code>) — <code>111/111</code> hubs in 1 connected component (100%), all 5 modes active, <code>16,016 km</code> open rail, and highest corridor density (<code>1,217</code> internal corridors).</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>2. Frozen Parameter Config Log (<code>config/parameters.yaml</code>)</h2>
+        <p class="panel-intro">
+          Frozen prior to simulation so parameters are never tuned after seeing results. Uncertain inputs declare explicit <code>low / base / high</code> ranges for sensitivity sweeps.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 19%;">Parameter Group</th>
+                <th style="width: 14%;">Provenance</th>
+                <th style="width: 34%;">Frozen Values / Ranges</th>
+                <th style="width: 33%;">Rationale (Why Defensible)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Free-Flow Speeds</strong><br /><span style="color: var(--muted); font-size: 0.82rem;"><code>speeds_kmh</code></span></td>
+                <td><span class="badge badge-cited">Cited</span></td>
+                <td>
+                  Road ladder: motorway <code>80</code>, trunk <code>70</code>, primary <code>60</code>, secondary <code>50</code>, tertiary <code>40</code>, unclassified <code>30</code>, local/other <code>25 km/h</code>.<br />
+                  Rail <code>40</code> (or dataset <code>speed_freight</code>), Maritime <code>28</code>, IWW <code>18</code>, Air <code>780 km/h</code>.
+                </td>
+                <td>
+                  Monotonic road-class ladder naturally prefers highways while keeping local access roads connected (fixing the 97 stranded hubs from V-D). Grounded in World Bank African corridor benchmarks.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Linehaul Freight Costs</strong><br /><span style="color: var(--muted); font-size: 0.82rem;"><code>USD / tonne-km</code></span></td>
+                <td><span class="badge badge-cited">Cited Range</span></td>
+                <td>
+                  Maritime: <code>0.01 / 0.02 / 0.03</code><br />
+                  IWW: <code>0.02 / 0.035 / 0.05</code><br />
+                  Rail: <code>0.03 / 0.055 / 0.08</code><br />
+                  Road: <code>0.08 / 0.13 / 0.18</code><br />
+                  Air: <code>0.80 / 1.25 / 1.80</code>
+                </td>
+                <td>
+                  Preserves realistic multimodal cost ordering (World Bank / ITF-OECD / UNCTAD). Low/base/high bands prevent fake single-point price claims.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Transfer Times &amp; Fees</strong><br /><span style="color: var(--muted); font-size: 0.82rem;"><code>transfers</code></span></td>
+                <td><span class="badge badge-done">Dataset</span> + <span class="badge badge-next">Assumed</span></td>
+                <td>
+                  Seaports: dataset <code>time_container_h</code> (median fill <code>40.5 h</code>).<br />
+                  Air–land <code>8 h</code>, Rail–road <code>12 h</code>, IWW–land <code>18 h</code>.<br />
+                  Handling fees (<code>USD/t</code>) &amp; expedite premiums stored as <code>low / base / high</code>.
+                </td>
+                <td>
+                  Uses real AfTS-Db seaport turnaround heterogeneity wherever available (~69%) while transparently imputing missing ports (~31%).
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Capacity Calibration</strong><br /><span style="color: var(--muted); font-size: 0.82rem;"><code>capacity</code></span></td>
+                <td><span class="badge badge-next">Assumed</span></td>
+                <td>
+                  Calibrated to <strong>50%–75%</strong> baseline utilization (base target <code>65%</code>).<br />
+                  Sensitivity multipliers: <code>0.70× / 1.00× / 1.30×</code>.
+                </td>
+                <td>
+                  Avoids trivial uncongested networks (too high) or baseline gridlock (too low), ensuring disruptions realistically trigger spillover and herding.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>BPR Congestion</strong><br /><span style="color: var(--muted); font-size: 0.82rem;"><code>congestion_bpr</code></span></td>
+                <td><span class="badge badge-cited">Cited</span></td>
+                <td>
+                  <code>alpha</code>: <code>0.10 / 0.15 / 0.25</code><br />
+                  <code>beta</code>: <code>3.0 / 4.0 / 5.0</code>
+                </td>
+                <td>
+                  Textbook US Bureau of Public Roads link-performance defaults (<code>0.15, 4.0</code>), swept across realistic ranges in Phase 3.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Business &amp; Scale</strong><br /><span style="color: var(--muted); font-size: 0.82rem;"><code>business</code>, <code>simulation</code></span></td>
+                <td><span class="badge badge-next">Assumed</span></td>
+                <td>
+                  Step <code>1 h</code>, horizon <code>21 days</code>, <code>1,000</code> shipments, seed <code>20261201</code>.<br />
+                  Deadline slack <code>20% / 25% / 35%</code>; holding <code>0.05–0.20%/day</code>; SLA penalty <code>0.5–2.0%/late day</code>.<br />
+                  Non-air ML-1 duration multipliers: road <code>1.5×</code>, rail <code>2.0×</code>, IWW <code>2.5×</code>, sea <code>3.0×</code>.
+                </td>
+                <td>
+                  Deterministic, reproducible experiment scale; explicitly declares air-to-surface delay scaling multipliers required by BTS air-only calibration.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+  <footer>
+    Ariadne User Progress Report · <code>REPORTS/User/user_report.html</code> · Config: <code>config/parameters.yaml</code> · Rules: <code>REPORTS/AGENT/INSTRUCTION.md</code>
+  </footer>
+
+  <script>
+    (function () {
+      const buttons = document.querySelectorAll(".nav-btn");
+      const pages = document.querySelectorAll(".page");
+      const validPages = new Set(Array.from(buttons).map((b) => b.dataset.page));
+
+      function showPage(pageId, updateHash) {
+        const target = validPages.has(pageId) ? pageId : "overview";
+        pages.forEach((p) => {
+          p.classList.toggle("active", p.id === "page-" + target);
+        });
+        buttons.forEach((b) => {
+          const isActive = b.dataset.page === target;
+          b.classList.toggle("active", isActive);
+          b.setAttribute("aria-selected", String(isActive));
+        });
+        if (updateHash) {
+          history.replaceState(null, "", "#" + target);
+        }
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => showPage(btn.dataset.page, true));
+      });
+
+      window.addEventListener("hashchange", () => {
+        showPage(window.location.hash.replace("#", ""), false);
+      });
+
+      const initial = window.location.hash.replace("#", "");
+      showPage(initial || "overview", false);
+    })();
+  </script>
+</body>
+</html>

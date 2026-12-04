@@ -1,0 +1,244 @@
+# Ariadne — Frozen Baseline Parameter Configuration
+# Status: FROZEN (2026-12-04) — Do NOT tune parameters after seeing simulation results.
+# Every parameter group declares its provenance: `dataset`, `cited`, or `assumed`.
+# Sensitivity sweeps vary uncertain parameters across their declared `low / base / high` ranges.
+
+meta:
+  project: Ariadne
+  version: "1.0.0"
+  frozen_date: "2026-12-04"
+  seed: 20261201
+  currency: "USD"
+  notes: >
+    Simulation-based digital twin prototype over AfTS-Db v3 (Africa, CC BY 4.0).
+    AfTS-Db v3 lacks edge capacities, freight tariffs, observed shipment demand, and
+    historical cascade ground truth; therefore capacity, cost, and demand parameters
+    below are cited benchmarks or declared assumptions evaluated via sensitivity sweeps.
+
+# ---------------------------------------------------------------------------
+# 1. Locked Phase 0c -> Phase 1 Network & Region Rules (Approved 2026-12-04)
+# ---------------------------------------------------------------------------
+network_rules:
+  source: "decision: Phase 0c -> Phase 1 (2026-12-04)"
+  rail_allowed_status:
+    - "open"
+  road_keep_all_classes: true
+  multimodal_allowed_usage_types:
+    - "freight"
+    - "freight/passenger"
+  multimodal_sensitivity_include_passenger: false
+  hub_types:
+    seaport_infra: "port"
+    iww_infra: "IWW port"
+    airports_require_min_routes: 1
+  rail_gauge_modelling: false  # Only 2 shared gauge-break nodes in Africa (Phase 0c)
+  maritime_target_crs: "EPSG:4326"  # Reproject maritime nodes from EPSG:3395 in memory
+  region_selection:
+    boundary_shapefile: "data/raw/ne_countries_lakes/ne_10m_admin_0_countries.shp"
+    plot_shapefile: "data/raw/ne_countries/ne_10m_admin_0_countries_lakes.shp"
+    iso_columns_priority: ["ADM0_A3", "ISO_A3_EH"]
+    iso_overrides:
+      SOL: "SOM"  # Map Somaliland to SOM
+    min_countries: 4
+    max_countries: 7
+    require_contiguous: true
+    min_seaports: 1
+    min_iww_ports: 1
+    min_airports: 1
+    min_open_rail_km: 500.0
+    selected_study_region:
+      name: "North-West Africa Multimodal Corridor"
+      countries: ["DZA", "EGY", "LBY", "MAR", "NER", "NGA", "TUN"]
+      selected_date: "2026-12-04"
+      rationale: >
+        Top-density 7-country contiguous region from Natural Earth adjacency:
+        111/111 hubs in 1 connected component (100%), all 5 modes active,
+        16,016 km open rail, and 1,217 internal corridors for rich rerouting alternatives.
+
+# ---------------------------------------------------------------------------
+# 2. Free-Flow Speeds (km/h)
+# ---------------------------------------------------------------------------
+speeds_kmh:
+  source: "cited: World Bank Sub-Saharan Africa Transport Corridor Studies (Teravaninthorn & Raballand) + standard freight averages"
+  road_by_highway_class:
+    motorway: 80.0
+    motorway_link: 60.0
+    trunk: 70.0
+    trunk_link: 55.0
+    primary: 60.0
+    primary_link: 45.0
+    secondary: 50.0
+    secondary_link: 40.0
+    tertiary: 40.0
+    tertiary_link: 35.0
+    unclassified: 30.0
+    residential: 25.0
+    service: 25.0
+    track: 20.0
+    default_other: 25.0
+  rail:
+    use_dataset_field_if_present: "speed_freight"
+    default_kmh: 40.0
+    min_valid_kmh: 10.0
+    max_valid_kmh: 120.0
+  maritime:
+    default_kmh: 28.0   # ~15 knots container/general cargo average
+  iww:
+    default_kmh: 18.0   # ~10 knots lake/river barge average
+  air:
+    default_kmh: 780.0  # Commercial cargo jet cruise speed (paired with airport handling time)
+
+# ---------------------------------------------------------------------------
+# 3. Freight Linehaul Cost Rates (USD per tonne-km)
+# ---------------------------------------------------------------------------
+linehaul_cost_usd_per_tkm:
+  source: "cited: World Bank Africa Logistics / ITF-OECD / UNCTAD multimodal freight cost benchmarks"
+  maritime:
+    low: 0.010
+    base: 0.020
+    high: 0.030
+  iww:
+    low: 0.020
+    base: 0.035
+    high: 0.050
+  rail:
+    low: 0.030
+    base: 0.055
+    high: 0.080
+  road:
+    low: 0.080
+    base: 0.130
+    high: 0.180
+  air:
+    low: 0.800
+    base: 1.250
+    high: 1.800
+
+# ---------------------------------------------------------------------------
+# 4. Intermodal Transfer Times (hours) & Handling Fees (USD per tonne)
+# ---------------------------------------------------------------------------
+transfers:
+  seaport_time_h:
+    source: "dataset: AfTS-Db v3 seaport time_*_h (~69% populated) + documented median fill for missing ~31%"
+    preferred_field: "time_container_h"
+    fallback_fields:
+      - "time_generalcargo_h"
+      - "time_drybulk_h"
+      - "time_roro_h"
+      - "time_tanker_h"
+    missing_fill_rule: "dataset_median_container_h"
+    missing_fill_fallback_h: 40.5  # Phase 0c observed container turnaround median
+  mode_transfer_time_h:
+    source: "assumed: standard multimodal terminal handling times"
+    air_land: 8.0
+    rail_road: 12.0
+    iww_land: 18.0
+    rail_iww: 16.0
+    default_other: 12.0
+  handling_fee_usd_per_tonne:
+    source: "assumed: terminal lift/handling ranges (low/base/high)"
+    sea_land:
+      low: 12.0
+      base: 22.0
+      high: 38.0
+    air_land:
+      low: 45.0
+      base: 75.0
+      high: 120.0
+    rail_road:
+      low: 8.0
+      base: 15.0
+      high: 25.0
+    iww_land:
+      low: 10.0
+      base: 18.0
+      high: 30.0
+    default_other:
+      low: 10.0
+      base: 18.0
+      high: 30.0
+  expedite_premium_usd_per_tonne:
+    source: "assumed: mode-upgrade surcharge when rerouting onto a faster mode"
+    to_air:
+      low: 150.0
+      base: 250.0
+      high: 400.0
+    to_road_from_rail_or_water:
+      low: 15.0
+      base: 30.0
+      high: 50.0
+
+# ---------------------------------------------------------------------------
+# 5. Capacity Calibration (Load-Factor Anchored)
+# ---------------------------------------------------------------------------
+capacity:
+  source: "assumed: calibrated to target baseline utilization (AfTS-Db v3 has no edge capacities)"
+  calibration_mode: "target_baseline_utilization"
+  target_baseline_utilization_min: 0.50
+  target_baseline_utilization_max: 0.75
+  target_baseline_utilization_base: 0.65
+  min_corridor_capacity_tonnes_per_step: 200.0
+  min_hub_transfer_capacity_tonnes_per_step: 150.0
+  sensitivity_multipliers:
+    low: 0.70
+    base: 1.00
+    high: 1.30
+
+# ---------------------------------------------------------------------------
+# 6. Congestion Model (Bureau of Public Roads — BPR)
+# ---------------------------------------------------------------------------
+congestion_bpr:
+  source: "cited: US Bureau of Public Roads (BPR) standard link-performance function"
+  alpha:
+    low: 0.10
+    base: 0.15
+    high: 0.25
+  beta:
+    low: 3.0
+    base: 4.0
+    high: 5.0
+
+# ---------------------------------------------------------------------------
+# 7. Business Costs, Demand & Simulation Scale
+# ---------------------------------------------------------------------------
+business:
+  source: "assumed: standard freight holding, SLA penalty, and deadline slack parameters"
+  deadline_slack_fraction:
+    low: 0.20
+    base: 0.25
+    high: 0.35
+  holding_rate_per_day_of_value:
+    low: 0.0005    # 0.05% / day
+    base: 0.0010   # 0.10% / day
+    high: 0.0020   # 0.20% / day
+  sla_penalty_rate_per_late_day_of_value:
+    low: 0.0050    # 0.5% / late day
+    base: 0.0100   # 1.0% / late day
+    high: 0.0200   # 2.0% / late day
+  generalised_cost_weights:
+    w_time_usd_per_hour_per_tonne: 1.50
+    w_cost: 1.00
+
+simulation:
+  source: "assumed: fixed per experiment, deterministic with seed"
+  step_hours: 1.0
+  horizon_days: 21
+  num_shipments: 1000
+  shipment_volume_tonnes:
+    min: 5.0
+    median: 25.0
+    max: 150.0
+  shipment_value_usd_per_tonne:
+    min: 500.0
+    median: 2500.0
+    max: 15000.0
+  gravity_distance_exponent: 1.0
+  k_shortest_paths: 5
+  disruption_scenarios_random_count: 30
+  disruption_non_air_duration_multipliers:
+    source: "assumed: scaling multipliers applied to BTS air-only ML-1 delay durations"
+    air: 1.0
+    road: 1.5
+    rail: 2.0
+    iww: 2.5
+    maritime: 3.0
