@@ -70,4 +70,18 @@
     - `SCRIPT_ROAD_CAPACITY_CUT_36H`: `4` ETAs changed, `5` late, `11.0` delay-h.
     - `SCRIPT_RAIL_OUTAGE_48H`: `2` ETAs changed, `6` late, `24.0` delay-h.
 - **Phase 2 Status:** **100% COMPLETE.**
-- **Next milestone:** Phase 3 — Rerouting Policies (`P0`–`P2`), Automated Verification (`V1`–`V6`), Cost Engine (`low/base/high`), Sensitivity Sweeps, and tests `T4`, `T6`, `T7`.
+- **Phase 3 Implemented (2026-12-05):**
+  - Created `ariadne/verifier.py` (automated route & cost verification checks V1–V6).
+  - Created `ariadne/cost_engine.py` (config-driven itemised cost engine across `low / base / high` tiers + net saving vs. `P0`).
+  - Created `ariadne/rerouter.py` (policies `P0` baseline wait, `P1` greedy shortest alternative, and `P2` capacity-aware deadline-slack sequential rerouting with live time-indexed ledger guaranteeing T4).
+  - Created `ariadne/sensitivity.py` (capacity scale & BPR congestion parameter sweeps).
+  - Created `tests/test_phase3.py` (acceptance tests T4, T6, T7 mutation tests for V1–V6, and study-region integration) and `scripts/run_phase3_eval.py`.
+- **Phase 3 Executed & Verified (2026-12-05):**
+  - `pytest -v tests/`: **18/18 PASSED** (`8.92s`) — all acceptance tests **T1–T7** passing!
+  - `scripts/run_phase3_eval.py` completed in `9.21s`, saving `data/processed/phase3/{scripted_policy_comparison.csv, sensitivity_sweep.csv}`.
+  - **Key verified findings (no post-hoc tuning):**
+    - `SCRIPT_MARITIME_CORRIDOR_72H` (base): `P0` = `56` late / `6,757.0 h` delay; `P1` = `8` late / `79.5 h` delay (saves `$265.9k` base); `P2` = `7` late / `53.2 h` delay / `3` secondary overloads (saves `$125.9k–$523.4k` low–high, `$256.6k` base) — clear delay-vs-cost Pareto trade-off.
+    - **Herding confirmed under `cap_low` (`0.7×`):** `P1` increases secondary overloaded edges from `16 -> 22` (`177.7 h` delay), whereas `P2` cuts delay to `39.0 h` and reduces secondary overloads to `18`. Under `cap_high` (`1.3×`), `P1` and `P2` converge (`64.7 h`, `0` overloads).
+    - `SCRIPT_SEAPORT_CLOSURE_48H`: `P1`/`P2` cut delay `895.0 h -> 30.2 h` (`27 -> 11` late) and explicitly flag `6` infeasible shipments originating/terminating at closed `port_733`.
+- **Phase 3 Status:** **100% COMPLETE.**
+- **Next milestone:** Phase 4 — Full Backtest-Style Evaluation (30 seeded ML-1 random disruptions + scripted suite), Bottleneck Ranking, Publication Figures, and Exportable Final Report (`ariadne/evaluation.py`, `scripts/run_phase4_study.py`).
