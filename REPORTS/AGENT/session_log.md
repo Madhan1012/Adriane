@@ -54,4 +54,11 @@
   - `scripts/generate_shipments.py` completed in `0.27s`, saving `data/processed/study_region/{hubs.csv, corridors.csv, shipments.csv, study_region_summary.json}`.
   - **Verified study-region demand metrics:** `1,000` shipments (`seed=20261201`), `179` multimodal (`17.9%`), `314` cross-border (`31.4%`), all 5 modes active (`1,642` maritime, `1,127` road, `92` rail, `49` air, `9` IWW legs), `561` corridors with baseline flow (`max_active_corridor_p95_util = 0.65`), `23` active transfer hubs, total planned base cost `$4,588,444.93`.
 - **Phase 1 Status:** **100% COMPLETE.**
-- **Next milestone:** Phase 2 — Disruption Injector (`ML-1` + parametric fallback) & Time-Stepped Cascade Engine (`T1`–`T5` passing).
+- **Phase 1 Commit & Claude Report (2026-12-04):**
+  - Committed Phase 1 cleanly (`d5004b8`: `Phase 1: Freeze config, build multimodal network and shipment generator`).
+  - Wrote factual Phase 1 report for Claude in `REPORTS/Claude/phase1_report_for_claude.md`.
+- **Phase 2 Implemented (2026-12-04):**
+  - Created `ariadne/disruption.py` (`Disruption`, `DelaySeverityModel` ML-1 with log-normal/Weibull MLE fitting + held-out KS/pinball validation + parametric fallback, `build_scripted_scenarios`, `sample_random_disruptions`).
+  - Created `ariadne/cascade.py` (deterministic time-stepped BPR congestion + hub transfer queue cascade engine with `route_overrides` / `infeasible_ids` hooks for Phase 3).
+  - Created `tests/test_cascade.py` (acceptance tests T1, T2, T3, T5, ML-1 validation, and 1,000-shipment study-region integration test) and `scripts/run_cascade_smoke.py`.
+- **Next milestone:** User runs `pytest` and `scripts/run_cascade_smoke.py` in conda env `ard`, then we start **Phase 3 (Rerouting P0–P2, Verification V1–V6, Cost Engine & Sensitivity)**.
