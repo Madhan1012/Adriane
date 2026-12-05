@@ -19,9 +19,9 @@ Ariadne is a **reactive, simulation-based digital twin prototype** of an African
 | **Phase 3** | Rerouting (`P0`–`P2`), Automated Verification (`V1`–`V6`), Cost Engine (`low/base/high`), Sensitivity | **Done** | `data/processed/phase3/` (`T4, T6, T7` passing) |
 | **Phase 4** | 34-scenario backtest-style study, bottleneck ranking, 4 PNG figures, Markdown/CSV/JSON exports | **Done** | `data/processed/phase4/` (`45.2s` on CPU) |
 | **Phase 5** | Interactive Web Dashboard (Google Stitch UI + FastAPI + offline proportional SVG map) | **Done** | `app/server.py`, `app/static/index.html`, `tests/test_api.py` |
-| **Phase 6** | Stretch goals (post-core): `P3` OR-Tools optimiser, `ML-2` cascade surrogate | **Next Up** | — |
+| **Phase 6** | Stretch goals: `P3` OR-Tools MILP, `ML-2` Cascade Surrogate, Multi-OD Cascade Lab | **Done** | `data/processed/phase6/` (`23/23` tests passing; `P3` OPTIMAL, `ML-2` `12,155×` speedup) |
 
-**Automated Test Suite:** `conda run -n ard pytest -v tests/` → **19 / 19 PASSED** (`11.58s`), covering all behavioral and mutation acceptance tests **T1–T7**.
+**Automated Test Suite:** `conda run -n ard pytest -v tests/` → **23 / 23 PASSED** (`16.15s`), covering all acceptance tests **T1–T7**, FastAPI endpoints, `P3` MILP, `ML-2` surrogate, and the Multi-OD Cascade Lab.
 
 ---
 

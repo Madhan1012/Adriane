@@ -105,4 +105,15 @@
   - Integrated Google Stitch UI (`app/static/index.html`, `docs/DESIGN.md`) with live FastAPI backend (`app/server.py`) serving `/` and 8 live `/api/*` endpoints over the real 111-hub / 1,000-shipment study region.
   - Added full-width layout, floating toggleable Disruption Parameters drawer, 100% offline proportional Natural Earth SVG map with scroll-zoom/drag-pan (`Zoom to Route` / `Full Region`), hover highlighting for hubs & corridors, live hub-name badge on selection, purple dashed pre-cascade route vs. green/orange active path, Expected vs. Actual & Cost charts, 15-run Backtest (`5 x P0/P1/P2`), and Top 10 Bottlenecks table.
   - Updated `tests/test_api.py` and `requirements.txt` (`fastapi`, `uvicorn`, `httpx`).
-- **Next milestone:** Phase 6 (Stretch Goals) — `P3` OR-Tools global min-cost / capacity-constrained optimiser and `ML-2` gradient-boosted cascade surrogate.
+- **Phase 6 Stretch Components Implemented (2026-12-05):**
+  - Created `ariadne/optimizer_p3.py` (Policy `P3` Google OR-Tools CBC/SCIP MILP global multi-shipment rerouting optimiser with strict time-indexed corridor & hub capacity constraints guaranteeing T4).
+  - Created `ariadne/surrogate_ml2.py` (`ML-2` scikit-learn `GradientBoostingRegressor` trained on `log1p(delay)` across leakage-free disruption features with held-out `R²`, `MAE`, `RMSE`, Spearman rank, and speedup evaluation).
+  - Created `ariadne/cascade_lab.py` (Controlled Multi-OD Single-Point Cascade Stress-Test Lab separating Primary Choke-Point Impact vs. Secondary Background Spillover across `P0`, `P1`, `P2`, and `P3`).
+  - Created `tests/test_phase6.py` and `scripts/run_phase6_stretch.py`; added `ortools` and `scikit-learn` to `requirements.txt`.
+- **Phase 6 Executed & Verified (2026-12-05):**
+  - `pytest -v tests/`: **23/23 PASSED** (`16.15s`), covering Phases 1–6 (T1–T7, API, P3 MILP, ML-2, Cascade Lab).
+  - `scripts/run_phase6_stretch.py` completed in `25.4s`, saving outputs to `data/processed/phase6/`.
+  - **`P3` OR-Tools MILP (`OPTIMAL` on all scenarios, `0` capacity violations):** matches `P2` identically (`0.0%` gap) on `SCRIPT_MARITIME_CORRIDOR_72H` (`53.2 h`, `+$256.6k` saving) and beats `P2` on `SCRIPT_RAIL_OUTAGE_48H` (`+$850` vs `-$319`).
+  - **Multi-OD Single-Point Cascade Lab (`20` origins -> `17` dests on `port_115|port_733|maritime` + `40` background):** `P0` = `3,820.7 h` (`6` overloads); `P1` = `55.8 h` (`2` secondary spillover delayed, `8` overloads — herding); `P2` = `33.4 h` (`5` overloads, `$999.3k`); `P3` (`OPTIMAL` in `0.25s`) = `32.4 h` (`5` overloads, `$994.5k`, `+$369.0k` vs `P0`). `P2` is within `0.5%` of global MILP optimality.
+  - **`ML-2` Surrogate (90 train / 30 test):** `MAE = 1.10 h`, `RMSE = 3.67 h`, `Spearman = 0.6136`, `R² = 0.1469`, **`12,155×` speedup** (`0.0116 ms` vs `140.5 ms`); top features: `duration_h` (`43.1%`), `baseline_tonnes_in_window` (`28.6%`), `baseline_shipments_in_window` (`12.4%`).
+- **Project Status:** **ALL PHASES (0–6) 100% COMPLETE.**

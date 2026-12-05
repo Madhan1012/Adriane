@@ -15,9 +15,9 @@ Project framing: Reactive, simulation-based digital twin prototype (NOT a live t
 - Phase 3 (Rerouting P0-P2, Verifier V1-V6, Cost Engine & Sensitivity): COMPLETE
 - Phase 4 (Backtest-Style Suite, Bottleneck Ranking, Figures & Exports): COMPLETE
 - Phase 5 (Interactive Web Dashboard: FastAPI + Stitch UI): COMPLETE
-- Phase 6 (Stretch: P3 OR-Tools, ML-2 Surrogate): NEXT UP
+- Phase 6 (Stretch: P3 OR-Tools MILP, ML-2 Surrogate, Multi-OD Cascade Lab): COMPLETE
 
-Automated pytest suite: 19 / 19 PASSED (11.58s, all T1-T7 behavioral & mutation tests passing).
+Automated pytest suite: 23 / 23 PASSED (16.15s, all T1-T7, API, P3, ML-2, Cascade Lab passing).
 
 -----------------------------------------------------------------
 2. PHASE 0 / 0b / 0c — CONFIRMED DATA AUDIT FACTS
@@ -127,8 +127,25 @@ Top 10 Network Bottlenecks (standardized 48h full closure, P0 vs P2):
 10. node | Derna (LBY) [seaport]                 | P0: 459.38 h | P2:  78.53 h (-82.9%) | P2 infeasible:  1
 
 -----------------------------------------------------------------
-7. DECLARED LIMITATIONS & NEXT STEP
+7. PHASE 6 — P3 OR-TOOLS MILP, MULTI-OD CASCADE LAB & ML-2 SURROGATE
+-----------------------------------------------------------------
+Executed via scripts/run_phase6_stretch.py (25.4s on CPU, outputs in data/processed/phase6/):
+- P3 OR-Tools MILP (CBC/SCIP, T4 = 0 capacity violations, OPTIMAL on all scenarios):
+  - SCRIPT_MARITIME_CORRIDOR_72H: P3 matches P2 identically (53.2 h delay, 7 late, 3 overloads, +$256,573 saving vs P0; 0.0% optimality gap).
+  - SCRIPT_RAIL_OUTAGE_48H: P3 achieves +$850 saving vs -$319 for P2 ($1,169 better).
+- Multi-OD Single-Point Cascade Lab (20 distinct origins -> 17 distinct dests on port_115|port_733|maritime + 40 unrelated background shipments):
+  - P0: 18 primary delayed (3,820.7 h), 0 spillover, 6 overloads, $1,363,466
+  - P1 (Greedy): 10 primary (54.7 h), 2 secondary spillover (1.05 h), 8 overloads (HERDING), $986,378
+  - P2 (Cap-Aware): 8 primary (32.4 h), 2 secondary spillover (1.05 h), 5 overloads, $999,318 (0 violations)
+  - P3 (OR-Tools OPTIMAL in 0.25s, 72 vars, 1,981 constraints): 7 primary (31.4 h), 2 spillover (1.05 h), 5 overloads, $994,480 (0 violations; P2 within ~0.5% of global optimum).
+- ML-2 Gradient-Boosted Cascade Surrogate (90 train / 30 held-out test, log1p target):
+  - held_out_mae = 1.10 h, held_out_rmse = 3.67 h, held_out_spearman = 0.6136, held_out_r2 = 0.1469
+  - mean_simulator_ms = 140.48 ms vs mean_surrogate_ms = 0.0116 ms (12,155x speedup)
+  - Top features: duration_h (0.4309), baseline_tonnes_in_window (0.2862), baseline_shipments_in_window (0.1237).
+
+-----------------------------------------------------------------
+8. DECLARED LIMITATIONS & COMPLETION STATUS
 -----------------------------------------------------------------
 - Synthetic gravity-model demand, assumed load-factor capacities, cited/assumed cost ranges, and parametric ML-1 fallback (BTS air-only scaling multipliers declared).
-- All claims are bounded to relative policy rankings, herding/Pareto mechanics, and robustness across parameter sweeps.
-- Ready to implement Phase 5: Interactive Streamlit Dashboard (app/dashboard.py).
+- All claims are bounded to relative policy rankings, herding/Pareto mechanics, optimality gaps, and robustness across parameter sweeps.
+- ALL PHASES (0 through 6) ARE COMPLETE AND VERIFIED.

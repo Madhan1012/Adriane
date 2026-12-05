@@ -11,6 +11,7 @@ from ariadne.network_builder import (
 )
 
 from ariadne.cascade import CascadeResult, run_cascade_simulation
+from ariadne.cascade_lab import CascadeLabResult, run_multi_od_cascade_lab
 from ariadne.cost_engine import compute_policy_costs, evaluate_cost_range
 from ariadne.disruption import (
     DelaySeverityModel,
@@ -26,6 +27,7 @@ from ariadne.evaluation import (
     rank_network_bottlenecks,
     run_backtest_suite,
 )
+from ariadne.optimizer_p3 import run_policy_p3_ortools
 from ariadne.rerouter import PolicyRunResult, compare_policies_on_scenario, run_policy
 from ariadne.sensitivity import run_sensitivity_sweep
 from ariadne.shipment_generator import (
@@ -34,6 +36,7 @@ from ariadne.shipment_generator import (
     extract_region_subgraph,
     generate_synthetic_shipments,
 )
+from ariadne.surrogate_ml2 import SurrogateEvaluationResult, train_and_evaluate_surrogate
 from ariadne.verifier import VerificationResult, verify_cost_breakdown, verify_route
 
 __all__ = [
