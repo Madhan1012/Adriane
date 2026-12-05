@@ -1,0 +1,134 @@
+ARIADNE — PROJECT PROGRESS & VERIFIED RESULTS REPORT (FOR CLAUDE)
+=================================================================
+Date: 2026-12-05
+Seed: 20261201
+Conda env: ard (Python 3.12.16)
+Raw data: data/raw/afts-db/ (AfTS-Db v3, CC BY 4.0, strictly read-only)
+Project framing: Reactive, simulation-based digital twin prototype (NOT a live twin or forecasting model).
+
+-----------------------------------------------------------------
+1. CURRENT STATUS SUMMARY
+-----------------------------------------------------------------
+- Phase 0 / 0b / 0c (Data Audit, Connectivity & Freight Filters): COMPLETE
+- Phase 1a / 1b (Network Builder, Study Region & Synthetic Demand): COMPLETE
+- Phase 2 (Disruption Injector ML-1 & Cascade Engine): COMPLETE
+- Phase 3 (Rerouting P0-P2, Verifier V1-V6, Cost Engine & Sensitivity): COMPLETE
+- Phase 4 (Backtest-Style Suite, Bottleneck Ranking, Figures & Exports): COMPLETE
+- Phase 5 (Streamlit Interactive Dashboard): NEXT UP
+- Phase 6 (Stretch: P3 OR-Tools, ML-2 Surrogate): NOT STARTED (post-core)
+
+Automated pytest suite: 19 / 19 PASSED (11.58s, all T1-T7 behavioral & mutation tests passing).
+
+-----------------------------------------------------------------
+2. PHASE 0 / 0b / 0c — CONFIRMED DATA AUDIT FACTS
+-----------------------------------------------------------------
+- All 10 AfTS-Db v3 files present and MD5-verified; licence CC BY 4.0 (Zenodo DOI 10.5281/zenodo.17861120).
+- Full node universe: 2,170,173 nodes; 470 raw hubs (234 airports, 178 seaports, 58 IWW ports); 2,246,823 road edges.
+- Missing attributes confirmed: edge capacities absent; freight tariffs absent (cost CSVs are capital/O&M); observed shipment demand absent; historical cascade ground truth absent.
+- Maritime CRS mismatch confirmed: nodes EPSG:3395 vs edges EPSG:4326 (reprojected in memory in Phase 1).
+- Freight filter findings (Phase 0c):
+  - Restricting roads to secondary+ (V-D) stranded 97 airport hubs (reachable hub pairs dropped 97.5% -> 62.9%), proving all road classes must be kept with class-based speeds.
+  - Freight-usable multimodal transfer links: 1,842 (614 freight + 1,228 freight/passenger; 6,816 passenger-only excluded), touching 467/470 hubs.
+  - Seaport turnaround time_*_h coverage: 69.21% mean (container median 40.5 h); capacity_*_tons: 68.88% mean; vessel_count_total: 100%.
+  - Airline reciprocity: 1,010 / 1,034 edges (97.68%); 0 self-loops.
+  - Rail gauge breaks: only 2 shared nodes (railn_555076508, railn_556042215) -> gauge modelling dropped.
+- Rejected Phase 0c outputs: edge-derived country adjacency (317 pairs, non-contiguous groups) replaced by Natural Earth 1:10m Admin-0 boundaries (data/raw/ne_countries_lakes/ne_10m_admin_0_countries.shp, lakes filled into polygons for authoritative adjacency; ADM0_A3/ISO_A3_EH, SOL -> SOM); V-D circuity check replaced by connected-graph validation in Phase 1.
+
+-----------------------------------------------------------------
+3. LOCKED DECISIONS & FROZEN CONFIG (config/parameters.yaml)
+-----------------------------------------------------------------
+Frozen on 2026-12-04 prior to running any simulation (no post-hoc tuning):
+- Network: open rail (status=='open') + all road classes (monotonic speed ladder 80->25 km/h) + 1,842 freight-usable transfers.
+- Hubs: all seaports + all IWW ports + airports with >= 1 airline route.
+- Sea-to-land transfer times: AfTS-Db time_container_h (fallback through other time_*_h fields), missing ~31% filled with dataset container median (40.5 h).
+- Freight linehaul rates (USD/tonne-km, low/base/high): maritime 0.01/0.02/0.03, iww 0.02/0.035/0.05, rail 0.03/0.055/0.08, road 0.08/0.13/0.18, air 0.80/1.25/1.80.
+- Capacity calibration: target baseline 95th-percentile utilization = 0.65 (50%-75% band), sensitivity sweep multipliers 0.70x / 1.00x / 1.30x.
+- BPR congestion: alpha = 0.10 / 0.15 / 0.25; beta = 3.0 / 4.0 / 5.0.
+- Simulation scale: step = 1.0 h, horizon = 21 days, 1,000 synthetic shipments, deadline slack 20% / 25% / 35%, seed = 20261201.
+
+-----------------------------------------------------------------
+4. PHASE 1 — NETWORK BUILDER & SHIPMENT GENERATOR RESULTS
+-----------------------------------------------------------------
+Phase 1a (scripts/build_network.py, 301.9s on CPU, low-RAM scipy.sparse Dijkstra):
+- Continental abstracted hub graph (data/processed/network/):
+  - n_hubs: 371; n_corridors: 4,106 (road: 1,726, maritime: 1,064, air: 1,034, rail: 142, iww: 140)
+  - Connected components: 1 (371 / 371 = 100.0%, 0 orphans)
+  - WGS84 coordinates valid: true; positive edge attributes: true
+  - Road circuity (n=1,726): min=1.0651, median=1.4556, p95=2.5929, all_ge_one=true
+  - Unmatched Natural Earth ISO3 codes: ['ESH', 'MYT', 'REU', 'SSD'] (SAH/SDS in NE; French islands)
+
+Phase 1b (scripts/generate_shipments.py, 0.27s on CPU):
+- Locked study region: North-West Africa Multimodal Corridor (DZA, EGY, LBY, MAR, NER, NGA, TUN)
+  - 111 / 111 hubs (100% connected), 1,217 internal corridors, all 5 modes active, 16,016 km open rail.
+- Synthetic demand (data/processed/study_region/, seed=20261201):
+  - 1,000 shipments; 179 multimodal (17.9%); 314 cross-border (31.4%)
+  - Planned mode legs: maritime 1,642, road 1,127, rail 92, air 49, iww 9
+  - Total planned base cost: $4,588,444.93
+  - Capacity calibration: 561 active corridors (max p95 util = 0.65), 23 active transfer hubs.
+
+-----------------------------------------------------------------
+5. PHASE 2 & PHASE 3 — CASCADE, REROUTING, VERIFICATION & SENSITIVITY
+-----------------------------------------------------------------
+- Acceptance tests verified (pytest -v tests/, 19/19 PASSED):
+  - T1 (zero disruption -> zero ETA delta): PASSED
+  - T2 (monotonicity under P0 for duration & severity): PASSED
+  - T3 (conservation: delivered + held + infeasible == N): PASSED
+  - T4 (zero capacity violations after P2): PASSED (0 violations across all 34 Phase 4 scenarios)
+  - T5 (determinism with identical seed): PASSED
+  - T6 (cost components sum to total across low/base/high): PASSED
+  - T7 (mutation tests deliberately breaking V1-V6 all caught): PASSED
+
+- Sensitivity Sweep on SCRIPT_MARITIME_CORRIDOR_72H (port_115 -> port_733, 72h closure):
+  - cap_low (0.7x):
+    - P0: 69 late, 10,603.0 h delay, 16 secondary overloads
+    - P1 (greedy): 30 late, 177.7 h delay, 22 secondary overloads (HERDING CONFIRMED: +6 overloads vs P0)
+    - P2 (cap-aware): 28 late, 39.0 h delay, 18 secondary overloads (4.5x less delay than P1; suppresses herding)
+  - base (1.0x):
+    - P0: 56 late, 6,757.0 h delay, 4 overloads
+    - P1: 8 late, 79.5 h delay, 4 overloads, net saving $132.3k / $265.9k / $534.8k (low/base/high)
+    - P2: 7 late, 53.2 h delay, 3 overloads, net saving $125.9k / $256.6k / $523.4k (low/base/high)
+  - cap_high (1.3x):
+    - P1 and P2 converge identically (7 late, 64.7 h delay, 0 secondary overloads).
+  - bpr_steep (alpha=0.25, beta=5.0):
+    - P0: 65 late, 11,262.8 h; P1: 8 late, 108.4 h, 4 overloads; P2: 7 late, 52.0 h, 3 overloads.
+
+-----------------------------------------------------------------
+6. PHASE 4 — FULL BACKTEST-STYLE STUDY & BOTTLENECK RANKING
+-----------------------------------------------------------------
+Executed via scripts/run_phase4_study.py (45.2s on CPU).
+Outputs saved to data/processed/phase4/ (CSVs, JSON, Markdown report, 4 PNG figures).
+
+Aggregate Policy Comparison across 34 scenarios (4 scripted + 30 ML-1 random; 19 with affected shipments):
+- P0 (Wait):
+  - mean_late = 7.74, mean_delay = 258.41 h, mean_sec_overloads = 4.21, mean_infeasible = 0.00
+  - mean_cost_base = $4,597,574.83
+- P1 (Greedy):
+  - mean_late = 5.50, mean_delay = 6.62 h (-97.4%), mean_sec_overloads = 4.00, mean_infeasible = 0.32
+  - mean_cost_base = $4,593,714.87; mean_saving_vs_p0 = $1,807.83 / $3,859.95 / $8,246.57 (low/base/high)
+- P2 (Capacity-Aware):
+  - mean_late = 5.56, mean_delay = 5.56 h (-97.8%, LOWEST), mean_sec_overloads = 3.91 (LOWEST), mean_infeasible = 0.44
+  - mean_cost_base = $4,596,447.66; mean_saving_vs_p0 = $449.22 / $1,127.17 / $2,537.36 (low/base/high)
+  - total_p2_cap_violations = 0
+- Pairwise findings (on 19 affected scenarios):
+  - P2 strictly lower delay than P1: 4 scenarios
+  - P2 lower or equal delay vs P0: 17 scenarios
+  - P1 lower base cost than P2: 3 scenarios (honest finding: P2's strict T4 capacity enforcement flags slightly more infeasible shipments under tight capacity, incurring horizon SLA penalties in exchange for lower delay and zero capacity violations).
+
+Top 10 Network Bottlenecks (standardized 48h full closure, P0 vs P2):
+ 1. node | Sfax (TUN) [seaport]                  | P0: 895.00 h | P2:  30.25 h (-96.6%) | P2 infeasible:  6
+ 2. node | Tangier-Mediterranean (MAR) [seaport] | P0: 816.53 h | P2:  79.64 h (-90.2%) | P2 infeasible:  6
+ 3. node | Oran (DZA) [seaport]                  | P0: 656.70 h | P2:   0.00 h (-100.0%)| P2 infeasible:  8
+ 4. node | Port Nador (MAR) [seaport]            | P0: 605.56 h | P2:  62.74 h (-89.6%) | P2 infeasible:  2
+ 5. node | Bizerte (TUN) [seaport]               | P0: 585.45 h | P2:  27.86 h (-95.2%) | P2 infeasible:  5
+ 6. node | Alexandria (EGY) [seaport]            | P0: 567.20 h | P2:   3.02 h (-99.5%) | P2 infeasible: 12
+ 7. node | Alger (DZA) [seaport]                 | P0: 550.16 h | P2: 130.10 h (-76.4%) | P2 infeasible:  3
+ 8. node | Annaba (DZA) [seaport]                | P0: 521.49 h | P2:  40.73 h (-92.2%) | P2 infeasible:  7
+ 9. edge | Bizerte -> Sfax [maritime]            | P0: 476.08 h | P2:  29.10 h (-93.9%) | P2 infeasible:  0
+10. node | Derna (LBY) [seaport]                 | P0: 459.38 h | P2:  78.53 h (-82.9%) | P2 infeasible:  1
+
+-----------------------------------------------------------------
+7. DECLARED LIMITATIONS & NEXT STEP
+-----------------------------------------------------------------
+- Synthetic gravity-model demand, assumed load-factor capacities, cited/assumed cost ranges, and parametric ML-1 fallback (BTS air-only scaling multipliers declared).
+- All claims are bounded to relative policy rankings, herding/Pareto mechanics, and robustness across parameter sweeps.
+- Ready to implement Phase 5: Interactive Streamlit Dashboard (app/dashboard.py).

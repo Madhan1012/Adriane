@@ -1,0 +1,5151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ariadne — Multimodal Freight Digital Twin</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {};
+      globalThis.tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#1d1d1f",
+              "on-primary": "#ffffff",
+              secondary: "#48484a",
+              "on-secondary": "#ffffff",
+              surface: "#f5f5f7",
+              "on-surface": "#1d1d1f",
+              "on-surface-variant": "#6e6e73",
+              "surface-card": "#ffffff",
+              "on-surface-card": "#1d1d1f",
+              "surface-container": "#e5e5ea",
+              "on-surface-container": "#1d1d1f",
+              "surface-container-high": "#d1d1d6",
+              "on-surface-container-high": "#1d1d1f",
+              outline: "#d2d2d7",
+              "outline-variant": "#e5e5ea",
+              "hub-blue": "#0071e3",
+              "on-hub-blue": "#ffffff",
+              "origin-green": "#16a34a",
+              "on-origin-green": "#272727",
+              "origin-tint": "#dcfce7",
+              "on-origin-tint": "#14532d",
+              "dest-orange": "#ea580c",
+              "on-dest-orange": "#212121",
+              "dest-tint": "#ffedd5",
+              "on-dest-tint": "#7c2d12",
+              "disruption-red": "#dc2626",
+              "on-disruption-red": "#ffffff",
+              "disruption-tint": "#fee2e2",
+              "on-disruption-tint": "#7f1d1d",
+            },
+            borderRadius: {
+              sm: "8px",
+              DEFAULT: "12px",
+              md: "12px",
+              lg: "16px",
+              xl: "18px",
+              full: "9999px",
+            },
+            spacing: {
+              "gutter-xs": "4px",
+              "gutter-sm": "8px",
+              "gutter-md": "16px",
+              "gutter-lg": "20px",
+              "gutter-xl": "24px",
+              section: "32px",
+              "page-margin": "24px",
+            },
+            fontFamily: {
+              display: ['"Inter"', "sans-serif"],
+              headline: ['"Inter"', "sans-serif"],
+              title: ['"Inter"', "sans-serif"],
+              body: ['"Inter"', "sans-serif"],
+              label: ['"Inter"', "sans-serif"],
+              mono: ['"JetBrains Mono"', "monospace"],
+            },
+            fontSize: {
+              "display-lg": [
+                "36px",
+                {
+                  lineHeight: "42px",
+                  letterSpacing: "-0.75px",
+                  fontWeight: "700",
+                },
+              ],
+              "display-lg-mobile": [
+                "28px",
+                {
+                  lineHeight: "34px",
+                  letterSpacing: "-0.5px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-lg": [
+                "24px",
+                {
+                  lineHeight: "30px",
+                  letterSpacing: "-0.4px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-md": [
+                "18px",
+                {
+                  lineHeight: "24px",
+                  letterSpacing: "-0.2px",
+                  fontWeight: "600",
+                },
+              ],
+              "title-md": [
+                "15px",
+                {
+                  lineHeight: "20px",
+                  letterSpacing: "-0.1px",
+                  fontWeight: "600",
+                },
+              ],
+              "body-md": [
+                "14px",
+                { lineHeight: "20px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-sm": [
+                "13px",
+                { lineHeight: "18px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "label-lg": [
+                "13px",
+                { lineHeight: "18px", letterSpacing: "0px", fontWeight: "500" },
+              ],
+              "label-sm": [
+                "11px",
+                {
+                  lineHeight: "14px",
+                  letterSpacing: "0.2px",
+                  fontWeight: "600",
+                },
+              ],
+              "mono-md": [
+                "13px",
+                { lineHeight: "18px", letterSpacing: "0px", fontWeight: "500" },
+              ],
+              "mono-sm": [
+                "11px",
+                { lineHeight: "16px", letterSpacing: "0px", fontWeight: "500" },
+              ],
+            },
+            transitionDuration: {
+              "state-change": "150ms",
+              "surface-enter": "200ms",
+              "button-press": "100ms",
+            },
+            transitionDelay: {
+              "state-change": "0ms",
+              "surface-enter": "0ms",
+              "button-press": "0ms",
+            },
+            transitionTimingFunction: {
+              "state-change": "cubic-bezier(0.2, 0, 0, 1)",
+              "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
+              "button-press": "ease-out",
+            },
+          },
+        },
+      };
+      if (typeof module !== "undefined")
+        module.exports = globalThis.tailwind.config;
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+      rel="stylesheet"
+    />
+    <style>
+      .material-symbols-outlined,
+      .material-symbols-rounded,
+      .material-symbols-sharp,
+      .material-icons {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        line-height: 1 !important;
+        box-sizing: content-box;
+        overflow: hidden;
+        white-space: nowrap;
+        direction: ltr;
+        vertical-align: middle;
+      }
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+          "Inter", "Helvetica Neue", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      .font-mono,
+      code,
+      .tabular-nums {
+        font-family:
+          "SF Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo,
+          Monaco, Consolas, monospace;
+        font-variant-numeric: tabular-nums;
+      }
+      .frosted-nav {
+        background: rgba(255, 255, 255, 0.78);
+        backdrop-filter: blur(20px) saturate(180%);
+        -webkit-backdrop-filter: blur(20px) saturate(180%);
+      }
+      .page-panel {
+        animation: pageFadeIn 180ms cubic-bezier(0.2, 0, 0, 1) forwards;
+      }
+      @keyframes pageFadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(4px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes disruptionPulse {
+        0% {
+          transform: scale(1);
+          opacity: 0.75;
+        }
+        70% {
+          transform: scale(2.2);
+          opacity: 0;
+        }
+        100% {
+          transform: scale(2.2);
+          opacity: 0;
+        }
+      }
+      .disruption-ring {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: disruptionPulse 1.8s cubic-bezier(0.2, 0, 0, 1) infinite;
+      }
+      input[type="range"] {
+        accent-color: #1d1d1f;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-surface text-on-surface min-h-[1024px] flex flex-col"
+    data-stitch-vh="min-h-[1024px]===min-h-screen"
+  >
+    <!-- Sticky Translucent macOS Frosted-Glass Top Navigation Bar -->
+    <header
+      class="sticky top-0 z-40 frosted-nav border-b border-outline-variant"
+    >
+      <div
+        class="w-full px-4 h-16 flex items-center justify-between gap-4"
+      >
+        <!-- Brand -->
+        <div class="flex items-center gap-3 shrink-0">
+          <div
+            class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center shadow-sm"
+          >
+            <span
+              class="material-symbols-outlined text-[20px]"
+              aria-hidden="true"
+              >hub</span
+            >
+          </div>
+          <div class="flex flex-col">
+            <span
+              class="font-title text-title-md text-on-surface leading-tight"
+              data-design-text-token="title-md"
+              >Ariadne</span
+            >
+            <span
+              class="font-body text-label-sm text-on-surface-variant leading-tight"
+              data-design-text-token="label-sm"
+              >NW Africa Freight Digital Twin</span
+            >
+          </div>
+        </div>
+
+        <!-- 5-Page Pill Navigation -->
+        <nav
+          aria-label="Primary pages"
+          class="flex items-center gap-1 p-1 rounded-full bg-surface-container border border-outline-variant overflow-x-auto"
+        >
+          <button
+            type="button"
+            data-nav-page="overview"
+            aria-current="page"
+            class="nav-pill px-4 py-1.5 rounded-full bg-surface-card text-on-surface shadow-sm font-label text-label-lg whitespace-nowrap transition-transform duration-state-change hover:-translate-y-0.5 active:scale-[0.98]"
+          >
+            <span data-design-text-token="label-lg">Overview</span>
+          </button>
+          <button
+            type="button"
+            data-nav-page="simulator"
+            class="nav-pill px-4 py-1.5 rounded-full text-secondary hover:text-on-surface font-label text-label-lg whitespace-nowrap transition-transform duration-state-change hover:-translate-y-0.5 active:scale-[0.98]"
+          >
+            <span data-design-text-token="label-lg">Live Simulator</span>
+          </button>
+          <button
+            type="button"
+            data-nav-page="backtest"
+            class="nav-pill px-4 py-1.5 rounded-full text-secondary hover:text-on-surface font-label text-label-lg whitespace-nowrap transition-transform duration-state-change hover:-translate-y-0.5 active:scale-[0.98]"
+          >
+            <span data-design-text-token="label-lg">Backtest (15)</span>
+          </button>
+          <button
+            type="button"
+            data-nav-page="bottlenecks"
+            class="nav-pill px-4 py-1.5 rounded-full text-secondary hover:text-on-surface font-label text-label-lg whitespace-nowrap transition-transform duration-state-change hover:-translate-y-0.5 active:scale-[0.98]"
+          >
+            <span data-design-text-token="label-lg">Bottlenecks</span>
+          </button>
+          <button
+            type="button"
+            data-nav-page="sensitivity"
+            class="nav-pill px-4 py-1.5 rounded-full text-secondary hover:text-on-surface font-label text-label-lg whitespace-nowrap transition-transform duration-state-change hover:-translate-y-0.5 active:scale-[0.98]"
+          >
+            <span data-design-text-token="label-lg"
+              >Sensitivity &amp; Methodology</span
+            >
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 w-full px-4 py-5">
+      <!-- ===================================================================== -->
+      <!-- PAGE 1: OVERVIEW (Default Page)                                       -->
+      <!-- ===================================================================== -->
+      <section
+        id="page-overview"
+        class="page-panel flex flex-col gap-6"
+        aria-labelledby="overview-heading"
+      >
+        <div
+          class="flex flex-col md:flex-row md:items-end justify-between gap-4"
+        >
+          <div class="flex flex-col gap-1">
+            <h1
+              id="overview-heading"
+              class="font-display text-display-lg text-on-surface text-balance"
+              data-design-text-token="display-lg"
+            >
+              Summary
+            </h1>
+            <p
+              class="font-body text-body-md text-on-surface-variant max-w-prose text-pretty"
+              data-design-text-token="body-md"
+            >
+              North-West Africa multimodal corridor resilience across 7
+              countries (DZA, EGY, LBY, MAR, NER, NGA, TUN) under reactive
+              disruption rerouting.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              id="btn-jump-simulator"
+              data-component-id="button-with-icon"
+              data-component-type="button"
+              data-component-variant="with-icon"
+              class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg shadow-sm transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:bg-secondary active:scale-[0.98]"
+            >
+              <span
+                class="material-symbols-outlined text-[18px]"
+                aria-hidden="true"
+                >bolt</span
+              >
+              <span data-design-text-token="label-lg"
+                >Launch Live Simulator</span
+              >
+            </button>
+            <button
+              type="button"
+              id="btn-jump-bottlenecks"
+              data-component-id="button-secondary"
+              data-component-type="button"
+              data-component-variant="secondary"
+              class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-surface-card text-on-surface border border-outline font-label text-label-lg transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:bg-surface-container active:scale-[0.98]"
+            >
+              <span
+                class="material-symbols-outlined text-[18px]"
+                aria-hidden="true"
+                >warning</span
+              >
+              <span data-design-text-token="label-lg">Explore Bottlenecks</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Top KPI Strip (4 rounded cards) -->
+        <div
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch"
+        >
+          <article
+            data-component-id="card-elevated"
+            data-component-type="card"
+            data-component-variant="elevated"
+            class="bg-surface-card text-on-surface-card rounded-xl border border-outline-variant p-5 shadow-sm flex flex-col justify-between gap-3 h-full"
+          >
+            <div class="flex items-center justify-between">
+              <span
+                class="font-label text-label-lg text-on-surface-variant"
+                data-design-text-token="label-lg"
+                >Network Scale</span
+              >
+              <span
+                class="material-symbols-outlined text-[20px] text-secondary"
+                aria-hidden="true"
+                >lan</span
+              >
+            </div>
+            <div class="flex flex-col gap-1">
+              <p
+                class="font-headline text-headline-md text-on-surface tabular-nums"
+                data-design-text-token="headline-md"
+              >
+                111 Hubs · 1,217 Corridors
+              </p>
+              <p
+                class="font-body text-body-sm text-on-surface-variant"
+                data-design-text-token="body-sm"
+              >
+                All 5 modes, 100% connected
+              </p>
+            </div>
+          </article>
+
+          <article
+            data-component-id="card-elevated"
+            data-component-type="card"
+            data-component-variant="elevated"
+            class="bg-surface-card text-on-surface-card rounded-xl border border-outline-variant p-5 shadow-sm flex flex-col justify-between gap-3 h-full"
+          >
+            <div class="flex items-center justify-between">
+              <span
+                class="font-label text-label-lg text-on-surface-variant"
+                data-design-text-token="label-lg"
+                >Synthetic Demand</span
+              >
+              <span
+                class="material-symbols-outlined text-[20px] text-secondary"
+                aria-hidden="true"
+                >inventory_2</span
+              >
+            </div>
+            <div class="flex flex-col gap-1">
+              <p
+                class="font-headline text-headline-md text-on-surface tabular-nums"
+                data-design-text-token="headline-md"
+              >
+                1,000 Shipments
+              </p>
+              <p
+                class="font-body text-body-sm text-on-surface-variant"
+                data-design-text-token="body-sm"
+              >
+                17.9% multimodal, 31.4% cross-border
+              </p>
+            </div>
+          </article>
+
+          <article
+            data-component-id="card-elevated"
+            data-component-type="card"
+            data-component-variant="elevated"
+            class="bg-surface-card text-on-surface-card rounded-xl border border-outline-variant p-5 shadow-sm flex flex-col justify-between gap-3 h-full"
+          >
+            <div class="flex items-center justify-between">
+              <span
+                class="font-label text-label-lg text-on-surface-variant"
+                data-design-text-token="label-lg"
+                >Best Delay Reduction (P2)</span
+              >
+              <span
+                class="material-symbols-outlined text-[20px] text-secondary"
+                aria-hidden="true"
+                >speed</span
+              >
+            </div>
+            <div class="flex flex-col gap-1">
+              <p
+                class="font-headline text-headline-md text-on-surface tabular-nums"
+                data-design-text-token="headline-md"
+              >
+                -97.8% Mean Delay
+              </p>
+              <p
+                class="font-body text-body-sm text-on-surface-variant"
+                data-design-text-token="body-sm"
+              >
+                258.4h → 5.56h across 34 scenarios
+              </p>
+            </div>
+          </article>
+
+          <article
+            data-component-id="card-elevated"
+            data-component-type="card"
+            data-component-variant="elevated"
+            class="bg-surface-card text-on-surface-card rounded-xl border border-outline-variant p-5 shadow-sm flex flex-col justify-between gap-3 h-full"
+          >
+            <div class="flex items-center justify-between">
+              <span
+                class="font-label text-label-lg text-on-surface-variant"
+                data-design-text-token="label-lg"
+                >Verification Integrity</span
+              >
+              <span
+                class="material-symbols-outlined text-[20px] text-secondary"
+                aria-hidden="true"
+                >verified_user</span
+              >
+            </div>
+            <div class="flex flex-col gap-1">
+              <p
+                class="font-title text-title-md text-on-surface tabular-nums"
+                data-design-text-token="title-md"
+              >
+                19/19 Tests · 0 P2 Cap Violations
+              </p>
+              <p
+                class="font-body text-body-sm text-on-surface-variant"
+                data-design-text-token="body-sm"
+              >
+                T1–T7 passing across all invariants
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Quick Policy Summary Table -->
+        <article
+          class="bg-surface-card rounded-xl border border-outline-variant p-6 shadow-sm flex flex-col gap-4"
+        >
+          <div
+            class="flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+          >
+            <div>
+              <h2
+                class="font-headline text-headline-md text-on-surface"
+                data-design-text-token="headline-md"
+              >
+                Quick Policy Summary (34-Scenario Backtest)
+              </h2>
+              <p
+                class="font-body text-body-sm text-on-surface-variant"
+                data-design-text-token="body-sm"
+              >
+                Comparison of P0 Wait vs P1 Greedy vs P2 Capacity-Aware reactive
+                policies across 4 scripted and 30 random ML-1 disruptions.
+              </p>
+            </div>
+            <span
+              class="inline-flex items-center px-3 py-1 rounded-full bg-surface-container text-on-surface font-mono text-mono-sm self-start"
+              data-design-text-token="mono-sm"
+              >n = 34 scenarios</span
+            >
+          </div>
+
+          <div
+            data-component-id="table-standard"
+            data-component-type="table"
+            data-component-variant="standard"
+            class="w-full overflow-x-auto rounded-lg border border-outline-variant"
+          >
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant bg-surface">
+                  <th
+                    scope="col"
+                    class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase tracking-wider"
+                  >
+                    <span data-design-text-token="label-sm">Policy</span>
+                  </th>
+                  <th
+                    scope="col"
+                    class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase tracking-wider"
+                  >
+                    <span data-design-text-token="label-sm">Strategy</span>
+                  </th>
+                  <th
+                    scope="col"
+                    class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase tracking-wider text-right"
+                  >
+                    <span data-design-text-token="label-sm"
+                      >Mean Delay (h)</span
+                    >
+                  </th>
+                  <th
+                    scope="col"
+                    class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase tracking-wider text-right"
+                  >
+                    <span data-design-text-token="label-sm"
+                      >Late Shipments</span
+                    >
+                  </th>
+                  <th
+                    scope="col"
+                    class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase tracking-wider text-right"
+                  >
+                    <span data-design-text-token="label-sm"
+                      >Sec. Overloads</span
+                    >
+                  </th>
+                  <th
+                    scope="col"
+                    class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase tracking-wider text-right"
+                  >
+                    <span data-design-text-token="label-sm">Infeasible</span>
+                  </th>
+                  <th
+                    scope="col"
+                    class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase tracking-wider text-right"
+                  >
+                    <span data-design-text-token="label-sm"
+                      >Mean Net Saving vs P0</span
+                    >
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr
+                  class="hover:bg-surface transition-colors duration-state-change"
+                >
+                  <td class="px-4 py-3.5">
+                    <span
+                      class="inline-flex px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface font-mono text-mono-sm"
+                      data-design-text-token="mono-sm"
+                      >P0</span
+                    >
+                  </td>
+                  <td
+                    class="px-4 py-3.5 font-body text-body-md text-on-surface"
+                    data-design-text-token="body-md"
+                  >
+                    Wait / Do Nothing (Hold until recovery)
+                  </td>
+                  <td
+                    class="px-4 py-3.5 font-mono text-mono-md text-on-surface text-right tabular-nums"
+                    data-design-text-token="mono-md"
+                  >
+                    258.40 h
+                  </td>
+                  <td
+                    class="px-4 py-3.5 font-mono text-mono-md text-on-surface text-right tabular-nums"
+                    data-design-text-token="mono-md"
+                  >
+                    31.4
+                  </td>
+                  <td
+                    class="px-4 py-3.5 font-mono text-mono-md text-on-surface text-right tabular-nums"
+                    data-design-text-token="mono-md"
+                  >
+                    0.0
+                  </td>
+                  <td
+                    class="px-4 py-3.5 font-mono text-mono-md text-on-surface text-right tabular-nums"
+                    data-design-text-token="mono-md"
+                  >
+                    0.0
+                  </td>
+                  <td
+                    class="px-4 py-3.5 font-mono text-mono-md text-on-surface-variant text-right tabular-nums"
+                    data-design-text-token="mono-md"
+                  >
+                    $0 (Baseline)
+                  </td>
+                </tr>
+                <tr
+                  class="hover:bg-surface transition-colors duration-state-change"
+                >
+                  <td class="px-4 py-3.5">
+                    <span
+                      class="inline-flex px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface font-mono text-mono-sm"
+                      data-design-text-token="mono-sm"
+                      >P1</span
+                    >
+                  </td>
+                  <td
+                    class="px-4 py-3.5 font-body text-body-md text-on-surface"
+                    data-design-text-token="body-md"
+                  >
+                    Greedy Shortest-Path Rerouting
+                  </td>
+                  <td
+                    class="px-4 py-3.5 font-mono text-mono-md text-on-surface text-right tabular-nums"
+                    data-design-text-token="mono-md"
+                  >
+                    24.85 h
+                  </td>
+                  <td
+                    class="px-4 py-3.5 font-mono text-mono-md text-on-surface text-right tabular-nums"
+                    data-design-text-token="mono-md"
+                  >
+                    6.2
+                  </td>
+                  <td
+                    class="px-4 py-3.5 font-mono text-mono-md text-on-surface text-right tabular-nums"
+                    data-design-text-token="mono-md"
+                  >
+                    16.4
+                  </td>
+                  <td
+                    class="px-4 py-3.5 font-mono text-mono-md text-on-surface text-right tabular-nums"
+                    data-design-text-token="mono-md"
+                  >
+                    0.8
+                  </td>
+                  <td
+                    class="px-4 py-3.5 font-mono text-mono-md text-on-surface text-right tabular-nums"
+                    data-design-text-token="mono-md"
+                  >
+                    +$42,180
+                  </td>
+                </tr>
+                <tr
+                  class="bg-surface hover:bg-surface-container transition-colors duration-state-change"
+                >
+                  <td class="px-4 py-3.5">
+                    <span
+                      class="inline-flex px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-mono text-mono-sm"
+                      data-design-text-token="mono-sm"
+                      >P2</span
+                    >
+                  </td>
+                  <td
+                    class="px-4 py-3.5 font-title text-title-md text-on-surface"
+                    data-design-text-token="title-md"
+                  >
+                    Capacity-Aware BPR Rerouting
+                  </td>
+                  <td
+                    class="px-4 py-3.5 font-mono text-mono-md text-on-surface text-right tabular-nums"
+                    data-design-text-token="mono-md"
+                  >
+                    5.56 h
+                  </td>
+                  <td
+                    class="px-4 py-3.5 font-mono text-mono-md text-on-surface text-right tabular-nums"
+                    data-design-text-token="mono-md"
+                  >
+                    1.9
+                  </td>
+                  <td
+                    class="px-4 py-3.5 font-mono text-mono-md text-on-surface text-right tabular-nums"
+                    data-design-text-token="mono-md"
+                  >
+                    0.0
+                  </td>
+                  <td
+                    class="px-4 py-3.5 font-mono text-mono-md text-on-surface text-right tabular-nums"
+                    data-design-text-token="mono-md"
+                  >
+                    0.4
+                  </td>
+                  <td
+                    class="px-4 py-3.5 font-mono text-mono-md text-on-surface text-right tabular-nums"
+                    data-design-text-token="mono-md"
+                  >
+                    +$68,940
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- Corridor Mode Coverage Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-4">
+          <div
+            class="bg-surface-card rounded-xl border border-outline-variant p-4 flex flex-col gap-1"
+          >
+            <span
+              class="font-label text-label-sm text-on-surface-variant uppercase"
+              data-design-text-token="label-sm"
+              >Maritime</span
+            >
+            <span
+              class="font-headline text-headline-md text-on-surface tabular-nums"
+              data-design-text-token="headline-md"
+              >284 Corridors</span
+            >
+            <span
+              class="font-body text-body-sm text-on-surface-variant"
+              data-design-text-token="body-sm"
+              >19 Seaports</span
+            >
+          </div>
+          <div
+            class="bg-surface-card rounded-xl border border-outline-variant p-4 flex flex-col gap-1"
+          >
+            <span
+              class="font-label text-label-sm text-on-surface-variant uppercase"
+              data-design-text-token="label-sm"
+              >Road</span
+            >
+            <span
+              class="font-headline text-headline-md text-on-surface tabular-nums"
+              data-design-text-token="headline-md"
+              >512 Corridors</span
+            >
+            <span
+              class="font-body text-body-sm text-on-surface-variant"
+              data-design-text-token="body-sm"
+              >54 Road Hubs</span
+            >
+          </div>
+          <div
+            class="bg-surface-card rounded-xl border border-outline-variant p-4 flex flex-col gap-1"
+          >
+            <span
+              class="font-label text-label-sm text-on-surface-variant uppercase"
+              data-design-text-token="label-sm"
+              >Rail</span
+            >
+            <span
+              class="font-headline text-headline-md text-on-surface tabular-nums"
+              data-design-text-token="headline-md"
+              >168 Corridors</span
+            >
+            <span
+              class="font-body text-body-sm text-on-surface-variant"
+              data-design-text-token="body-sm"
+              >16 Rail Terminals</span
+            >
+          </div>
+          <div
+            class="bg-surface-card rounded-xl border border-outline-variant p-4 flex flex-col gap-1"
+          >
+            <span
+              class="font-label text-label-sm text-on-surface-variant uppercase"
+              data-design-text-token="label-sm"
+              >Air Freight</span
+            >
+            <span
+              class="font-headline text-headline-md text-on-surface tabular-nums"
+              data-design-text-token="headline-md"
+              >194 Corridors</span
+            >
+            <span
+              class="font-body text-body-sm text-on-surface-variant"
+              data-design-text-token="body-sm"
+              >14 Cargo Airports</span
+            >
+          </div>
+          <div
+            class="bg-surface-card rounded-xl border border-outline-variant p-4 flex flex-col gap-1"
+          >
+            <span
+              class="font-label text-label-sm text-on-surface-variant uppercase"
+              data-design-text-token="label-sm"
+              >Inland Waterway</span
+            >
+            <span
+              class="font-headline text-headline-md text-on-surface tabular-nums"
+              data-design-text-token="headline-md"
+              >59 Corridors</span
+            >
+            <span
+              class="font-body text-body-sm text-on-surface-variant"
+              data-design-text-token="body-sm"
+              >8 IWW Ports</span
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- PAGE 2: LIVE DISRUPTION SIMULATOR & MAP                               -->
+      <!-- ===================================================================== -->
+      <section
+        id="page-simulator"
+        class="page-panel hidden flex flex-col gap-5"
+        aria-labelledby="simulator-heading"
+      >
+        <div
+          class="flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+        >
+          <div>
+            <h1
+              id="simulator-heading"
+              class="font-headline text-headline-lg text-on-surface"
+              data-design-text-token="headline-lg"
+            >
+              Live Disruption Simulator &amp; Map
+            </h1>
+            <p
+              class="font-body text-body-sm text-on-surface-variant"
+              data-design-text-token="body-sm"
+            >
+              Inject hub or corridor disruptions, compare P0/P1/P2 cascades, and
+              scrub individual shipment trajectories.
+            </p>
+          </div>
+          <span
+            id="sim-status-pill"
+            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-card border border-outline-variant font-mono text-mono-sm text-on-surface self-start"
+            data-design-text-token="mono-sm"
+          >
+            Active Disruption: Sfax (TUN) [seaport] · 48h
+          </span>
+        </div>
+
+        <div class="relative flex flex-col gap-5">
+          <!-- Floating Toggleable Sidebar Control Panel on Top of Map -->
+          <aside
+            id="sim-sidebar"
+            class="absolute top-[74px] left-6 z-30 w-[310px] max-h-[64vh] overflow-y-auto frosted-nav rounded-xl border border-outline p-4 shadow-lg flex flex-col gap-4 transition-all duration-200 ease-state-change"
+          >
+            <div
+              class="flex items-center justify-between border-b border-outline-variant pb-2.5"
+            >
+              <h2
+                class="font-title text-title-md text-on-surface"
+                data-design-text-token="title-md"
+              >
+                Disruption Parameters
+              </h2>
+              <button
+                type="button"
+                id="btn-close-sidebar"
+                aria-label="Collapse controls"
+                class="inline-flex items-center justify-center w-7 h-7 rounded-full hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors"
+              >
+                <span class="material-symbols-outlined text-[18px]">close</span>
+              </button>
+            </div>
+
+            <!-- Target Type Toggle -->
+            <div class="flex flex-col gap-2">
+              <label
+                class="font-label text-label-sm text-on-surface-variant uppercase"
+                data-design-text-token="label-sm"
+                >Target Type</label
+              >
+              <div
+                class="grid grid-cols-2 gap-1 p-1 rounded-full bg-surface-container border border-outline-variant"
+              >
+                <button
+                  type="button"
+                  id="toggle-target-hub"
+                  data-target-type="hub"
+                  class="py-1.5 px-3 rounded-full bg-surface-card text-on-surface shadow-sm font-label text-label-lg transition-transform duration-state-change active:scale-[0.98]"
+                >
+                  <span data-design-text-token="label-lg">Hub (Node)</span>
+                </button>
+                <button
+                  type="button"
+                  id="toggle-target-corridor"
+                  data-target-type="corridor"
+                  class="py-1.5 px-3 rounded-full text-secondary hover:text-on-surface font-label text-label-lg transition-transform duration-state-change active:scale-[0.98]"
+                >
+                  <span data-design-text-token="label-lg">Corridor (Edge)</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Searchable Target Selector -->
+            <div class="flex flex-col gap-2">
+              <label
+                for="target-search-input"
+                class="font-label text-label-sm text-on-surface-variant uppercase"
+                data-design-text-token="label-sm"
+                >Target Selector (111 Hubs / 1,217 Corridors)</label
+              >
+              <input
+                id="target-search-input"
+                type="text"
+                placeholder="Filter hubs or corridors..."
+                class="w-full px-3 py-2 rounded-md border border-outline bg-surface text-on-surface font-body text-body-sm focus:border-primary focus:ring-0"
+              />
+              <select
+                id="target-select"
+                aria-label="Disruption Target"
+                class="w-full px-3 py-2 rounded-md border border-outline bg-surface-card text-on-surface font-mono text-mono-sm focus:border-primary focus:ring-0"
+              ></select>
+            </div>
+
+            <!-- Start Time Slider (0-300 h) -->
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <label
+                  for="slider-start-time"
+                  class="font-label text-label-sm text-on-surface-variant uppercase"
+                  data-design-text-token="label-sm"
+                  >Start Time</label
+                >
+                <span
+                  id="val-start-time"
+                  class="font-mono text-mono-sm text-on-surface tabular-nums"
+                  data-design-text-token="mono-sm"
+                  >24 h</span
+                >
+              </div>
+              <input
+                id="slider-start-time"
+                type="range"
+                min="0"
+                max="300"
+                step="6"
+                value="24"
+                class="w-full cursor-pointer"
+              />
+              <div
+                class="flex justify-between font-mono text-mono-sm text-on-surface-variant"
+              >
+                <span>0h</span><span>150h</span><span>300h</span>
+              </div>
+            </div>
+
+            <!-- Duration Slider (6-120 h, default 48h) -->
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <label
+                  for="slider-duration"
+                  class="font-label text-label-sm text-on-surface-variant uppercase"
+                  data-design-text-token="label-sm"
+                  >Duration</label
+                >
+                <span
+                  id="val-duration"
+                  class="font-mono text-mono-sm text-on-surface tabular-nums"
+                  data-design-text-token="mono-sm"
+                  >48 h</span
+                >
+              </div>
+              <input
+                id="slider-duration"
+                type="range"
+                min="6"
+                max="120"
+                step="6"
+                value="48"
+                class="w-full cursor-pointer"
+              />
+              <div
+                class="flex justify-between font-mono text-mono-sm text-on-surface-variant"
+              >
+                <span>6h</span><span>48h</span><span>120h</span>
+              </div>
+            </div>
+
+            <!-- Severity / Capacity Remaining Slider -->
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <label
+                  for="slider-severity"
+                  class="font-label text-label-sm text-on-surface-variant uppercase"
+                  data-design-text-token="label-sm"
+                  >Capacity Remaining</label
+                >
+                <span
+                  id="val-severity"
+                  class="font-mono text-mono-sm text-on-surface tabular-nums"
+                  data-design-text-token="mono-sm"
+                  >0% (Full Closure)</span
+                >
+              </div>
+              <input
+                id="slider-severity"
+                type="range"
+                min="0"
+                max="75"
+                step="25"
+                value="0"
+                class="w-full cursor-pointer"
+              />
+              <div
+                class="flex justify-between font-mono text-mono-sm text-on-surface-variant"
+              >
+                <span>0%</span><span>25%</span><span>50%</span><span>75%</span>
+              </div>
+            </div>
+
+            <!-- Policy Selector Pills -->
+            <div class="flex flex-col gap-2">
+              <span
+                class="font-label text-label-sm text-on-surface-variant uppercase"
+                data-design-text-token="label-sm"
+                >Active Routing Policy</span
+              >
+              <div
+                class="grid grid-cols-3 gap-1 p-1 rounded-full bg-surface-container border border-outline-variant"
+              >
+                <button
+                  type="button"
+                  data-policy="P0"
+                  class="policy-pill py-1.5 px-2 rounded-full text-secondary hover:text-on-surface font-mono text-mono-sm transition-transform duration-state-change active:scale-[0.98]"
+                >
+                  P0
+                </button>
+                <button
+                  type="button"
+                  data-policy="P1"
+                  class="policy-pill py-1.5 px-2 rounded-full text-secondary hover:text-on-surface font-mono text-mono-sm transition-transform duration-state-change active:scale-[0.98]"
+                >
+                  P1
+                </button>
+                <button
+                  type="button"
+                  data-policy="P2"
+                  class="policy-pill py-1.5 px-2 rounded-full bg-surface-card text-on-surface shadow-sm font-mono text-mono-sm transition-transform duration-state-change active:scale-[0.98]"
+                >
+                  P2
+                </button>
+              </div>
+              <p
+                id="policy-desc-label"
+                class="font-body text-body-sm text-on-surface-variant"
+                data-design-text-token="body-sm"
+              >
+                P2: Capacity-Aware BPR Rerouting
+              </p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div
+              class="flex items-center gap-2 pt-2 border-t border-outline-variant"
+            >
+              <button
+                type="button"
+                id="btn-run-simulation"
+                data-component-id="button-primary"
+                data-component-type="button"
+                data-component-variant="primary"
+                class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg shadow-sm transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:bg-secondary active:scale-[0.98]"
+              >
+                <span
+                  class="material-symbols-outlined text-[18px]"
+                  aria-hidden="true"
+                  >play_circle</span
+                >
+                <span data-design-text-token="label-lg">Run Simulation</span>
+              </button>
+              <button
+                type="button"
+                id="btn-reset-simulation"
+                data-component-id="button-secondary"
+                data-component-type="button"
+                data-component-variant="secondary"
+                class="inline-flex items-center justify-center px-4 py-2.5 rounded-md bg-surface-card text-on-surface border border-outline font-label text-label-lg transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:bg-surface-container active:scale-[0.98]"
+              >
+                <span data-design-text-token="label-lg">Reset</span>
+              </button>
+            </div>
+          </aside>
+
+          <!-- Right Main Workspace -->
+          <div class="flex flex-col gap-5 min-w-0">
+            <!-- Interactive Map Card -->
+            <article
+              class="bg-surface-card rounded-xl border border-outline-variant p-5 shadow-sm flex flex-col gap-4"
+            >
+              <!-- Shipment Inspector Bar -->
+              <div
+                class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-outline-variant"
+              >
+                <div class="flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    id="btn-toggle-sidebar"
+                    aria-expanded="true"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm shadow-sm transition-transform duration-state-change hover:-translate-y-0.5 hover:bg-secondary active:scale-[0.98]"
+                  >
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">tune</span>
+                    <span id="toggle-sidebar-label">Hide Controls</span>
+                  </button>
+                  <label
+                    for="shipment-select"
+                    class="font-label text-label-sm text-on-surface-variant uppercase"
+                    data-design-text-token="label-sm"
+                    >Shipment Inspector</label
+                  >
+                  <select
+                    id="shipment-select"
+                    class="px-3 py-1.5 rounded-md border border-outline bg-surface text-on-surface font-mono text-mono-sm focus:border-primary focus:ring-0"
+                  ></select>
+                </div>
+                <div class="flex items-center gap-3 flex-1 max-w-md">
+                  <button
+                    type="button"
+                    id="btn-play-timeline"
+                    aria-label="Play or pause simulation timeline"
+                    data-component-id="button-icon"
+                    data-component-type="button"
+                    data-component-variant="icon"
+                    class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-surface-card text-on-surface border border-outline transition-transform duration-state-change hover:-translate-y-0.5 hover:bg-surface-container active:scale-[0.98] shrink-0"
+                  >
+                    <span
+                      id="play-icon"
+                      class="material-symbols-outlined text-[18px]"
+                      aria-hidden="true"
+                      >play_arrow</span
+                    >
+                  </button>
+                  <div class="flex-1 flex flex-col gap-0.5">
+                    <div class="flex justify-between">
+                      <span
+                        class="font-mono text-mono-sm text-on-surface"
+                        id="time-scrubber-label"
+                        data-design-text-token="mono-sm"
+                        >Simulation Hour: t = 72h</span
+                      >
+                      <span
+                        class="font-mono text-mono-sm text-on-surface-variant tabular-nums"
+                        id="progress-pct-label"
+                        data-design-text-token="mono-sm"
+                        >64% complete</span
+                      >
+                    </div>
+                    <input
+                      id="time-scrubber"
+                      type="range"
+                      min="0"
+                      max="144"
+                      step="1"
+                      value="72"
+                      class="w-full cursor-pointer"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive North-West Africa SVG Map -->
+              <div
+                class="relative w-full rounded-lg border border-outline-variant bg-surface overflow-hidden"
+              >
+                <svg
+                  id="nwa-map"
+                  viewBox="0 0 920 460"
+                  preserveAspectRatio="xMidYMid meet"
+                  class="w-full h-[70vh] min-h-[580px] block"
+                  role="img"
+                  aria-label="North-West Africa Multimodal Freight Corridor Map"
+                >
+                  <!-- Subtle Geographic Grid & Country Polygons (MAR, DZA, TUN, LBY, EGY, NER, NGA) -->
+                  <g
+                    id="map-geography"
+                    fill="#ffffff"
+                    stroke="#d2d2d7"
+                    stroke-width="1"
+                  >
+                    <!-- Morocco (MAR) -->
+                    <path
+                      d="M 85,115 L 155,75 L 195,95 L 185,155 L 130,195 L 70,210 L 65,165 Z"
+                    ></path>
+                    <!-- Algeria (DZA) -->
+                    <path
+                      d="M 195,95 L 330,75 L 355,145 L 350,245 L 255,275 L 185,220 L 185,155 Z"
+                    ></path>
+                    <!-- Tunisia (TUN) -->
+                    <path
+                      d="M 330,75 L 380,68 L 392,132 L 355,155 L 355,145 Z"
+                    ></path>
+                    <!-- Libya (LBY) -->
+                    <path
+                      d="M 392,132 L 495,125 L 555,135 L 555,255 L 445,275 L 355,245 L 355,155 Z"
+                    ></path>
+                    <!-- Egypt (EGY) -->
+                    <path
+                      d="M 555,135 L 690,130 L 725,185 L 710,275 L 555,255 Z"
+                    ></path>
+                    <!-- Niger (NER) -->
+                    <path
+                      d="M 255,275 L 350,245 L 445,275 L 440,355 L 315,365 L 255,335 Z"
+                    ></path>
+                    <!-- Nigeria (NGA) -->
+                    <path
+                      d="M 255,335 L 315,365 L 415,355 L 420,435 L 270,435 L 235,385 Z"
+                    ></path>
+                  </g>
+
+                  <!-- Country ISO3 Labels -->
+                  <g
+                    id="map-country-labels"
+                    font-family="JetBrains Mono, monospace"
+                    font-size="11"
+                    fill="#6e6e73"
+                    opacity="0.75"
+                  >
+                    <text x="120" y="145">MAR</text>
+                    <text x="260" y="175">DZA</text>
+                    <text x="362" y="108">TUN</text>
+                    <text x="455" y="195">LBY</text>
+                    <text x="630" y="205">EGY</text>
+                    <text x="345" y="315">NER</text>
+                    <text x="320" y="405">NGA</text>
+                  </g>
+
+                  <!-- Background Multimodal Corridors (1,217 corridor network representation) -->
+                  <g
+                    id="map-corridors"
+                    stroke="#d2d2d7"
+                    stroke-width="1.2"
+                    opacity="0.7"
+                  ></g>
+
+                  <!-- Active Disrupted Corridor / Hub Pulse -->
+                  <g id="map-disruption-layer"></g>
+
+                  <!-- Selected Shipment Path: Remaining (Orange #ea580c) & Completed (Green #16a34a) -->
+                  <g id="map-route-layer"></g>
+
+                  <!-- Standard Network Hubs (Blue #0071e3) -->
+                  <g id="map-hubs-layer"></g>
+
+                  <!-- Origin (Green #16a34a) & Destination (Orange #ea580c) & Live Freight Marker -->
+                  <g id="map-endpoints-layer"></g>
+                </svg>
+
+                <!-- Compact Floating Map Legend (bottom-right so it clears the floating sidebar) -->
+                <div
+                  class="absolute bottom-3 right-3 z-20 frosted-nav rounded-lg border border-outline-variant px-3.5 py-2 shadow-sm flex flex-wrap items-center gap-x-4 gap-y-1.5"
+                >
+                  <div class="flex items-center gap-1.5">
+                    <span
+                      class="w-2.5 h-2.5 rounded-full bg-hub-blue"
+                      aria-hidden="true"
+                    ></span>
+                    <span
+                      class="font-label text-label-sm text-on-surface"
+                      data-design-text-token="label-sm"
+                      >Hub</span
+                    >
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <span
+                      class="w-2.5 h-2.5 rounded-full bg-origin-green"
+                      aria-hidden="true"
+                    ></span>
+                    <span
+                      class="font-label text-label-sm text-on-surface"
+                      data-design-text-token="label-sm"
+                      >Origin</span
+                    >
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <span
+                      class="w-2.5 h-2.5 rounded-full bg-dest-orange"
+                      aria-hidden="true"
+                    ></span>
+                    <span
+                      class="font-label text-label-sm text-on-surface"
+                      data-design-text-token="label-sm"
+                      >Destination</span
+                    >
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <span
+                      class="w-4 h-0.5 bg-origin-green inline-block"
+                      aria-hidden="true"
+                    ></span>
+                    <span
+                      class="font-label text-label-sm text-on-surface"
+                      data-design-text-token="label-sm"
+                      >Completed Path</span
+                    >
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <span
+                      class="w-4 h-0.5 border-t-2 border-dashed border-dest-orange inline-block"
+                      aria-hidden="true"
+                    ></span>
+                    <span
+                      class="font-label text-label-sm text-on-surface"
+                      data-design-text-token="label-sm"
+                      >Remaining Path</span
+                    >
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <span
+                      class="w-2.5 h-2.5 rounded-full bg-disruption-red"
+                      aria-hidden="true"
+                    ></span>
+                    <span
+                      class="font-label text-label-sm text-on-surface"
+                      data-design-text-token="label-sm"
+                      >Active Disruption</span
+                    >
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <span
+                      class="w-5 border-t-2 border-dashed inline-block"
+                      style="border-color: #7c3aed"
+                      aria-hidden="true"
+                    ></span>
+                    <span
+                      class="font-label text-label-sm text-on-surface"
+                      data-design-text-token="label-sm"
+                      >Original Route (Pre-Cascade)</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <!-- Verification Badge Strip (V1-V6) -->
+              <div
+                class="flex flex-wrap items-center justify-between gap-2 pt-1"
+              >
+                <span
+                  class="font-label text-label-sm text-on-surface-variant uppercase"
+                  data-design-text-token="label-sm"
+                  >Path Verification Invariants:</span
+                >
+                <div
+                  id="verification-badges"
+                  class="flex flex-wrap items-center gap-2"
+                >
+                  <span
+                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface border border-outline-variant font-mono text-mono-sm text-on-surface"
+                    ><span
+                      class="w-1.5 h-1.5 rounded-full bg-origin-green"
+                    ></span
+                    >V1 Avoids Disruption</span
+                  >
+                  <span
+                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface border border-outline-variant font-mono text-mono-sm text-on-surface"
+                    ><span
+                      class="w-1.5 h-1.5 rounded-full bg-origin-green"
+                    ></span
+                    >V2 Connected</span
+                  >
+                  <span
+                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface border border-outline-variant font-mono text-mono-sm text-on-surface"
+                    ><span
+                      class="w-1.5 h-1.5 rounded-full bg-origin-green"
+                    ></span
+                    >V3 Valid Transfer</span
+                  >
+                  <span
+                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface border border-outline-variant font-mono text-mono-sm text-on-surface"
+                    ><span
+                      class="w-1.5 h-1.5 rounded-full bg-origin-green"
+                    ></span
+                    >V4 Capacity Safe</span
+                  >
+                  <span
+                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface border border-outline-variant font-mono text-mono-sm text-on-surface"
+                    ><span
+                      class="w-1.5 h-1.5 rounded-full bg-origin-green"
+                    ></span
+                    >V5 Deadline</span
+                  >
+                  <span
+                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface border border-outline-variant font-mono text-mono-sm text-on-surface"
+                    ><span
+                      class="w-1.5 h-1.5 rounded-full bg-origin-green"
+                    ></span
+                    >V6 Cost Valid</span
+                  >
+                </div>
+              </div>
+            </article>
+
+            <!-- Bottom Results Panel (3 Tabs) -->
+            <article
+              class="bg-surface-card rounded-xl border border-outline-variant p-5 shadow-sm flex flex-col gap-4"
+            >
+              <div
+                role="tablist"
+                aria-label="Simulation results"
+                class="inline-flex items-center gap-1 p-1 rounded-full bg-surface-container border border-outline-variant self-start"
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                  data-sim-tab="kpi"
+                  class="sim-tab-btn px-4 py-1.5 rounded-full bg-surface-card text-on-surface shadow-sm font-label text-label-lg"
+                >
+                  Policy KPI Comparison
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-sim-tab="cost"
+                  class="sim-tab-btn px-4 py-1.5 rounded-full text-secondary hover:text-on-surface font-label text-label-lg"
+                >
+                  Itemised Cost Breakdown
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-sim-tab="shipments"
+                  class="sim-tab-btn px-4 py-1.5 rounded-full text-secondary hover:text-on-surface font-label text-label-lg"
+                >
+                  Affected Shipments
+                </button>
+              </div>
+
+              <!-- Tab 1: Policy KPI Comparison -->
+              <div
+                id="sim-panel-kpi"
+                role="tabpanel"
+                class="overflow-x-auto rounded-lg border border-outline-variant"
+              >
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-outline-variant bg-surface">
+                      <th
+                        class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase"
+                      >
+                        Policy
+                      </th>
+                      <th
+                        class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase text-right"
+                      >
+                        Late Shipments
+                      </th>
+                      <th
+                        class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase text-right"
+                      >
+                        Total Delay (h)
+                      </th>
+                      <th
+                        class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase text-right"
+                      >
+                        Secondary Overloads
+                      </th>
+                      <th
+                        class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase text-right"
+                      >
+                        Infeasible Count
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody
+                    id="sim-kpi-tbody"
+                    class="divide-y divide-outline-variant"
+                  ></tbody>
+                </table>
+              </div>
+
+              <!-- Tab 2: Itemised Cost Breakdown -->
+              <div
+                id="sim-panel-cost"
+                role="tabpanel"
+                class="hidden overflow-x-auto rounded-lg border border-outline-variant"
+              >
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-outline-variant bg-surface">
+                      <th
+                        class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase"
+                      >
+                        Cost Component
+                      </th>
+                      <th
+                        class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase text-right"
+                      >
+                        Low (USD)
+                      </th>
+                      <th
+                        class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase text-right"
+                      >
+                        Base (USD)
+                      </th>
+                      <th
+                        class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase text-right"
+                      >
+                        High (USD)
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody
+                    id="sim-cost-tbody"
+                    class="divide-y divide-outline-variant"
+                  ></tbody>
+                </table>
+              </div>
+
+              <!-- Tab 3: Affected Shipments Table -->
+              <div
+                id="sim-panel-shipments"
+                role="tabpanel"
+                class="hidden flex flex-col gap-3"
+              >
+                <div class="flex items-center justify-between gap-3">
+                  <input
+                    id="sim-shipment-search"
+                    type="text"
+                    placeholder="Search Shipment ID, origin, destination, or mode..."
+                    class="w-full max-w-sm px-3 py-2 rounded-md border border-outline bg-surface text-on-surface font-body text-body-sm focus:border-primary focus:ring-0"
+                  />
+                  <span
+                    id="sim-shipment-count"
+                    class="font-mono text-mono-sm text-on-surface-variant"
+                  ></span>
+                </div>
+                <div
+                  class="overflow-x-auto rounded-lg border border-outline-variant"
+                >
+                  <table class="w-full text-left border-collapse">
+                    <thead>
+                      <tr class="border-b border-outline-variant bg-surface">
+                        <th
+                          class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase"
+                        >
+                          Shipment ID
+                        </th>
+                        <th
+                          class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase"
+                        >
+                          Origin → Dest
+                        </th>
+                        <th
+                          class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase"
+                        >
+                          Status
+                        </th>
+                        <th
+                          class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase"
+                        >
+                          Planned → Rerouted
+                        </th>
+                        <th
+                          class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase text-right"
+                        >
+                          Delay (h)
+                        </th>
+                        <th
+                          class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase text-right"
+                        >
+                          Cost ($)
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody
+                      id="sim-shipments-tbody"
+                      class="divide-y divide-outline-variant"
+                    ></tbody>
+                  </table>
+                </div>
+              </div>
+            </article>
+
+            <!-- Expected vs. Actual Delay & Cost Graph for Current Simulation -->
+            <article
+              class="bg-surface-card rounded-xl border border-outline-variant p-5 shadow-sm flex flex-col gap-4"
+            >
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 class="font-title text-title-md text-on-surface">
+                    Expected vs. Actual Performance &amp; Cost
+                  </h2>
+                  <p class="font-body text-body-sm text-on-surface-variant">
+                    Baseline undisrupted plan compared against actual cascade outcomes across P0 (Wait), P1 (Greedy), and P2 (Capacity-Aware).
+                  </p>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant" id="sim-chart-subtitle">Live Run</span>
+              </div>
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <div class="rounded-lg border border-outline-variant bg-surface p-3">
+                  <div class="font-label text-label-sm text-on-surface-variant uppercase mb-1">
+                    Total Delay-Hours (Expected = 0h vs. Actual)
+                  </div>
+                  <svg id="chart-sim-delay-compare" viewBox="0 0 460 190" class="w-full h-48"></svg>
+                </div>
+                <div class="rounded-lg border border-outline-variant bg-surface p-3">
+                  <div class="font-label text-label-sm text-on-surface-variant uppercase mb-1">
+                    Total Freight + Disruption Cost (USD Base)
+                  </div>
+                  <svg id="chart-sim-cost-compare" viewBox="0 0 460 190" class="w-full h-48"></svg>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- PAGE 3: BACKTEST & POLICY COMPARISON (34 Scenarios)                   -->
+      <!-- ===================================================================== -->
+      <section
+        id="page-backtest"
+        class="page-panel hidden flex flex-col gap-6"
+        aria-labelledby="backtest-heading"
+      >
+        <div
+          class="flex flex-col md:flex-row md:items-end justify-between gap-4"
+        >
+          <div>
+            <h1
+              id="backtest-heading"
+              class="font-headline text-headline-lg text-on-surface"
+              data-design-text-token="headline-lg"
+            >
+              Backtest &amp; Policy Comparison (15 Runs · 5 Scenarios &times; P0–P2)
+            </h1>
+            <p
+              class="font-body text-body-sm text-on-surface-variant"
+              data-design-text-token="body-sm"
+            >
+              Top 5 highest-impact disruption scenarios evaluated side-by-side across P0 (5 runs), P1 (5 runs), and P2 (5 runs).
+            </p>
+          </div>
+          <!-- Filter Bar -->
+          <div class="flex flex-wrap items-center gap-3">
+            <div
+              class="inline-flex items-center gap-1 p-1 rounded-full bg-surface-container border border-outline-variant"
+            >
+              <button
+                type="button"
+                data-bt-suite="All"
+                class="bt-suite-pill px-3 py-1 rounded-full bg-surface-card text-on-surface shadow-sm font-label text-label-sm"
+              >
+                All
+              </button>
+              <button
+                type="button"
+                data-bt-suite="Scripted"
+                class="bt-suite-pill px-3 py-1 rounded-full text-secondary font-label text-label-sm"
+              >
+                Scripted
+              </button>
+              <button
+                type="button"
+                data-bt-suite="Random ML-1"
+                class="bt-suite-pill px-3 py-1 rounded-full text-secondary font-label text-label-sm"
+              >
+                Random ML-1
+              </button>
+            </div>
+            <select
+              id="bt-mode-filter"
+              aria-label="Filter by transport mode"
+              class="px-3 py-1.5 rounded-md border border-outline bg-surface-card text-on-surface font-label text-label-lg focus:border-primary focus:ring-0"
+            >
+              <option value="All">All Modes</option>
+              <option value="Maritime">Maritime</option>
+              <option value="Road">Road</option>
+              <option value="Rail">Rail</option>
+              <option value="Air">Air</option>
+              <option value="IWW">IWW</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Two Side-by-Side Chart Containers -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <article
+            class="bg-surface-card rounded-xl border border-outline-variant p-5 shadow-sm flex flex-col gap-3"
+          >
+            <div class="flex items-center justify-between">
+              <h2
+                class="font-title text-title-md text-on-surface"
+                data-design-text-token="title-md"
+              >
+                Delay Comparison by Scenario (P0 Wait vs. P1 Greedy vs. P2 Capacity-Aware)
+              </h2>
+              <span class="font-mono text-mono-sm text-on-surface-variant"
+                >Hours (lower is better)</span
+              >
+            </div>
+            <svg
+              id="chart-pareto"
+              viewBox="0 0 560 260"
+              class="w-full h-64"
+              role="img"
+              aria-label="Delay Comparison by Scenario"
+            ></svg>
+          </article>
+
+          <article
+            class="bg-surface-card rounded-xl border border-outline-variant p-5 shadow-sm flex flex-col gap-3"
+          >
+            <div class="flex items-center justify-between">
+              <h2
+                class="font-title text-title-md text-on-surface"
+                data-design-text-token="title-md"
+              >
+                Net Cost Saving vs. P0 by Scenario (P1 vs. P2)
+              </h2>
+              <span class="font-mono text-mono-sm text-on-surface-variant"
+                >USD Base ($)</span
+              >
+            </div>
+            <svg
+              id="chart-savings"
+              viewBox="0 0 560 260"
+              class="w-full h-64"
+              role="img"
+              aria-label="Net Cost Saving vs P0 Bar Chart"
+            ></svg>
+          </article>
+        </div>
+
+        <!-- Full Scenario Table -->
+        <article
+          class="bg-surface-card rounded-xl border border-outline-variant p-5 shadow-sm flex flex-col gap-3"
+        >
+          <div class="flex items-center justify-between">
+            <h2
+              class="font-title text-title-md text-on-surface"
+              data-design-text-token="title-md"
+            >
+              Scenario Backtest Results
+            </h2>
+            <span class="font-mono text-mono-sm text-on-surface-variant"
+              >GET /api/phase4/backtest</span
+            >
+          </div>
+          <div class="overflow-x-auto rounded-lg border border-outline-variant">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant bg-surface">
+                  <th
+                    class="px-3 py-2.5 font-label text-label-sm text-on-surface-variant uppercase"
+                  >
+                    Scenario ID
+                  </th>
+                  <th
+                    class="px-3 py-2.5 font-label text-label-sm text-on-surface-variant uppercase"
+                  >
+                    Target
+                  </th>
+                  <th
+                    class="px-3 py-2.5 font-label text-label-sm text-on-surface-variant uppercase text-right"
+                  >
+                    Duration
+                  </th>
+                  <th
+                    class="px-3 py-2.5 font-label text-label-sm text-on-surface-variant uppercase"
+                  >
+                    Policy
+                  </th>
+                  <th
+                    class="px-3 py-2.5 font-label text-label-sm text-on-surface-variant uppercase text-right"
+                  >
+                    Affected
+                  </th>
+                  <th
+                    class="px-3 py-2.5 font-label text-label-sm text-on-surface-variant uppercase text-right"
+                  >
+                    Rerouted
+                  </th>
+                  <th
+                    class="px-3 py-2.5 font-label text-label-sm text-on-surface-variant uppercase text-right"
+                  >
+                    Infeasible
+                  </th>
+                  <th
+                    class="px-3 py-2.5 font-label text-label-sm text-on-surface-variant uppercase text-right"
+                  >
+                    Late
+                  </th>
+                  <th
+                    class="px-3 py-2.5 font-label text-label-sm text-on-surface-variant uppercase text-right"
+                  >
+                    Delay (h)
+                  </th>
+                  <th
+                    class="px-3 py-2.5 font-label text-label-sm text-on-surface-variant uppercase text-right"
+                  >
+                    Sec. Overloads
+                  </th>
+                  <th
+                    class="px-3 py-2.5 font-label text-label-sm text-on-surface-variant uppercase text-right"
+                  >
+                    Saving Base ($)
+                  </th>
+                </tr>
+              </thead>
+              <tbody
+                id="backtest-tbody"
+                class="divide-y divide-outline-variant"
+              ></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- PAGE 4: NETWORK BOTTLENECKS (48h Closure Ranking)                     -->
+      <!-- ===================================================================== -->
+      <section
+        id="page-bottlenecks"
+        class="page-panel hidden flex flex-col gap-6"
+        aria-labelledby="bottlenecks-heading"
+      >
+        <div
+          class="flex flex-col md:flex-row md:items-end justify-between gap-4"
+        >
+          <div>
+            <h1
+              id="bottlenecks-heading"
+              class="font-headline text-headline-lg text-on-surface"
+              data-design-text-token="headline-lg"
+            >
+              Top 10 Network Bottlenecks (48h Closure Ranking)
+            </h1>
+            <p
+              class="font-body text-body-sm text-on-surface-variant"
+              data-design-text-token="body-sm"
+            >
+              Bottlenecks are the single most critical hubs or corridors whose 48-hour full closure causes the largest total cascade delay across all 1,000 shipments.
+            </p>
+          </div>
+          <div
+            class="inline-flex items-center gap-1 p-1 rounded-full bg-surface-container border border-outline-variant self-start"
+          >
+            <button
+              type="button"
+              data-bn-filter="All"
+              class="bn-filter-pill px-4 py-1.5 rounded-full bg-surface-card text-on-surface shadow-sm font-label text-label-lg"
+            >
+              All Elements
+            </button>
+            <button
+              type="button"
+              data-bn-filter="Hub"
+              class="bn-filter-pill px-4 py-1.5 rounded-full text-secondary font-label text-label-lg"
+            >
+              Hubs Only
+            </button>
+            <button
+              type="button"
+              data-bn-filter="Corridor"
+              class="bn-filter-pill px-4 py-1.5 rounded-full text-secondary font-label text-label-lg"
+            >
+              Corridors Only
+            </button>
+          </div>
+        </div>
+
+        <!-- Top 10 Bottleneck Ranking Table (No Cluttered Chart) -->
+        <article
+          class="bg-surface-card rounded-xl border border-outline-variant p-5 shadow-sm flex flex-col gap-3"
+        >
+          <div class="flex items-center justify-between">
+            <h2
+              class="font-title text-title-md text-on-surface"
+              data-design-text-token="title-md"
+            >
+              Top 10 Highest-Impact Bottlenecks
+            </h2>
+            <span class="font-mono text-mono-sm text-on-surface-variant"
+              >48h Full Closure · P0 vs P2</span
+            >
+          </div>
+          <div class="overflow-x-auto rounded-lg border border-outline-variant">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant bg-surface">
+                  <th
+                    class="px-3 py-2.5 font-label text-label-sm text-on-surface-variant uppercase"
+                  >
+                    Rank
+                  </th>
+                  <th
+                    class="px-3 py-2.5 font-label text-label-sm text-on-surface-variant uppercase"
+                  >
+                    Type
+                  </th>
+                  <th
+                    class="px-3 py-2.5 font-label text-label-sm text-on-surface-variant uppercase"
+                  >
+                    Element Name
+                  </th>
+                  <th
+                    class="px-3 py-2.5 font-label text-label-sm text-on-surface-variant uppercase"
+                  >
+                    Mode / Type
+                  </th>
+                  <th
+                    class="px-3 py-2.5 font-label text-label-sm text-on-surface-variant uppercase text-right"
+                  >
+                    Shipments
+                  </th>
+                  <th
+                    class="px-3 py-2.5 font-label text-label-sm text-on-surface-variant uppercase text-right"
+                  >
+                    P0 Delay (h)
+                  </th>
+                  <th
+                    class="px-3 py-2.5 font-label text-label-sm text-on-surface-variant uppercase text-right"
+                  >
+                    P2 Residual (h)
+                  </th>
+                  <th
+                    class="px-3 py-2.5 font-label text-label-sm text-on-surface-variant uppercase text-right"
+                  >
+                    Reduction (%)
+                  </th>
+                  <th
+                    class="px-3 py-2.5 font-label text-label-sm text-on-surface-variant uppercase text-right"
+                  >
+                    P2 Infeasible
+                  </th>
+                  <th
+                    class="px-3 py-2.5 font-label text-label-sm text-on-surface-variant uppercase text-right"
+                  >
+                    Action
+                  </th>
+                </tr>
+              </thead>
+              <tbody
+                id="bottlenecks-tbody"
+                class="divide-y divide-outline-variant"
+              ></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- PAGE 5: SENSITIVITY, HERDING & METHODOLOGY                            -->
+      <!-- ===================================================================== -->
+      <section
+        id="page-sensitivity"
+        class="page-panel hidden flex flex-col gap-6"
+        aria-labelledby="sensitivity-heading"
+      >
+        <div>
+          <h1
+            id="sensitivity-heading"
+            class="font-headline text-headline-lg text-on-surface"
+            data-design-text-token="headline-lg"
+          >
+            Sensitivity, Herding &amp; Methodology
+          </h1>
+          <p
+            class="font-body text-body-sm text-on-surface-variant"
+            data-design-text-token="body-sm"
+          >
+            Robustness across capacity and Bureau of Public Roads (BPR)
+            congestion parameter sweeps, plus frozen model provenance.
+          </p>
+        </div>
+
+        <!-- Sensitivity Sweep Chart & Table -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <article
+            class="bg-surface-card rounded-xl border border-outline-variant p-5 shadow-sm flex flex-col gap-3"
+          >
+            <div class="flex items-center justify-between">
+              <h2
+                class="font-title text-title-md text-on-surface"
+                data-design-text-token="title-md"
+              >
+                P1 Herding Jump vs. P2 Suppression
+              </h2>
+              <span class="font-mono text-mono-sm text-on-surface-variant"
+                >5-Point Parameter Sweep</span
+              >
+            </div>
+            <p
+              class="font-body text-body-sm text-on-surface-variant"
+              data-design-text-token="body-sm"
+            >
+              Under constrained capacity (cap_low 0.7x), P1 exhibits a herding
+              jump from 16 to 22 secondary overloads, whereas P2 suppresses
+              congestion (18 overloads, 4.5x less delay).
+            </p>
+            <svg
+              id="chart-sensitivity"
+              viewBox="0 0 540 240"
+              class="w-full h-60"
+              role="img"
+              aria-label="Sensitivity Sweep Chart"
+            ></svg>
+          </article>
+
+          <article
+            class="bg-surface-card rounded-xl border border-outline-variant p-5 shadow-sm flex flex-col gap-3"
+          >
+            <div class="flex items-center justify-between">
+              <h2
+                class="font-title text-title-md text-on-surface"
+                data-design-text-token="title-md"
+              >
+                Sensitivity Sweep Matrix
+              </h2>
+              <span class="font-mono text-mono-sm text-on-surface-variant"
+                >GET /api/phase4/sensitivity</span
+              >
+            </div>
+            <div
+              class="overflow-x-auto rounded-lg border border-outline-variant"
+            >
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline-variant bg-surface">
+                    <th
+                      class="px-3 py-2.5 font-label text-label-sm text-on-surface-variant uppercase"
+                    >
+                      Sweep Point
+                    </th>
+                    <th
+                      class="px-3 py-2.5 font-label text-label-sm text-on-surface-variant uppercase text-right"
+                    >
+                      P1 Overloads
+                    </th>
+                    <th
+                      class="px-3 py-2.5 font-label text-label-sm text-on-surface-variant uppercase text-right"
+                    >
+                      P2 Overloads
+                    </th>
+                    <th
+                      class="px-3 py-2.5 font-label text-label-sm text-on-surface-variant uppercase text-right"
+                    >
+                      P1 Delay (h)
+                    </th>
+                    <th
+                      class="px-3 py-2.5 font-label text-label-sm text-on-surface-variant uppercase text-right"
+                    >
+                      P2 Delay (h)
+                    </th>
+                  </tr>
+                </thead>
+                <tbody
+                  id="sensitivity-tbody"
+                  class="divide-y divide-outline-variant"
+                ></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+
+        <!-- Frozen Config Table + Declared Limitations -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+          <article
+            class="lg:col-span-2 bg-surface-card rounded-xl border border-outline-variant p-5 shadow-sm flex flex-col gap-3"
+          >
+            <div class="flex items-center justify-between">
+              <h2
+                class="font-title text-title-md text-on-surface"
+                data-design-text-token="title-md"
+              >
+                Frozen Configuration (config/parameters.yaml)
+              </h2>
+              <span class="font-mono text-mono-sm text-on-surface-variant"
+                >GET /api/config · T1–T7 Passing</span
+              >
+            </div>
+            <div
+              class="overflow-x-auto rounded-lg border border-outline-variant"
+            >
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline-variant bg-surface">
+                    <th
+                      class="px-3 py-2.5 font-label text-label-sm text-on-surface-variant uppercase"
+                    >
+                      Parameter Group
+                    </th>
+                    <th
+                      class="px-3 py-2.5 font-label text-label-sm text-on-surface-variant uppercase"
+                    >
+                      Parameter
+                    </th>
+                    <th
+                      class="px-3 py-2.5 font-label text-label-sm text-on-surface-variant uppercase"
+                    >
+                      Value / Range
+                    </th>
+                    <th
+                      class="px-3 py-2.5 font-label text-label-sm text-on-surface-variant uppercase"
+                    >
+                      Provenance
+                    </th>
+                  </tr>
+                </thead>
+                <tbody
+                  id="config-tbody"
+                  class="divide-y divide-outline-variant"
+                ></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article
+            class="bg-surface-card rounded-xl border border-outline-variant p-5 shadow-sm flex flex-col gap-4"
+          >
+            <div class="flex items-center gap-2">
+              <span
+                class="material-symbols-outlined text-[20px] text-secondary"
+                aria-hidden="true"
+                >info</span
+              >
+              <h2
+                class="font-title text-title-md text-on-surface"
+                data-design-text-token="title-md"
+              >
+                Declared Limitations
+              </h2>
+            </div>
+            <ul
+              class="flex flex-col gap-3 font-body text-body-sm text-on-surface-variant"
+            >
+              <li
+                class="p-3 rounded-lg bg-surface border border-outline-variant"
+              >
+                <strong class="text-on-surface block mb-0.5"
+                  >Synthetic Demand (1,000 Shipments)</strong
+                >
+                OD pairs, cargo weights, and SLA deadlines are synthetically
+                generated rather than proprietary customs manifests.
+              </li>
+              <li
+                class="p-3 rounded-lg bg-surface border border-outline-variant"
+              >
+                <strong class="text-on-surface block mb-0.5"
+                  >Assumed Corridor Capacities</strong
+                >
+                Link capacities and BPR alpha/beta exponents use calibrated
+                engineering priors where regional throughput telemetry is
+                unavailable.
+              </li>
+              <li
+                class="p-3 rounded-lg bg-surface border border-outline-variant"
+              >
+                <strong class="text-on-surface block mb-0.5"
+                  >Air-Only BTS Calibration</strong
+                >
+                Delay-distribution validation is calibrated against BTS air
+                freight series; surface modes rely on structural bounds.
+              </li>
+              <li
+                class="p-3 rounded-lg bg-surface border border-outline-variant"
+              >
+                <strong class="text-on-surface block mb-0.5"
+                  >No Live Telemetry Feed</strong
+                >
+                Prototype operates as an offline reactive digital twin without
+                real-time AIS vessel or GPS fleet ingestion.
+              </li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        // =========================================================================
+        // 1. SYNTHETIC NORTH-WEST AFRICA NETWORK & API CLIENT (FALLBACK READY)
+        // =========================================================================
+        let COUNTRY_PATHS = [];
+        let BACKTEST_BY_SCENARIO = [];
+        let HUBS = [
+          {
+            id: "HUB_MAR_TNG",
+            name: "Tanger-Med (MAR) [seaport]",
+            short: "Tanger-Med",
+            iso3: "MAR",
+            type: "seaport",
+            x: 145,
+            y: 78,
+          },
+          {
+            id: "HUB_MAR_CAS",
+            name: "Casablanca (MAR) [seaport]",
+            short: "Casablanca",
+            iso3: "MAR",
+            type: "seaport",
+            x: 108,
+            y: 112,
+          },
+          {
+            id: "HUB_MAR_AGA",
+            name: "Agadir (MAR) [seaport]",
+            short: "Agadir",
+            iso3: "MAR",
+            type: "seaport",
+            x: 85,
+            y: 168,
+          },
+          {
+            id: "HUB_MAR_CMN",
+            name: "Casablanca CMN (MAR) [airport]",
+            short: "CMN Air",
+            iso3: "MAR",
+            type: "airport",
+            x: 122,
+            y: 124,
+          },
+          {
+            id: "HUB_MAR_OUD",
+            name: "Oujda (MAR) [rail]",
+            short: "Oujda",
+            iso3: "MAR",
+            type: "rail",
+            x: 184,
+            y: 112,
+          },
+          {
+            id: "HUB_DZA_ORN",
+            name: "Oran (DZA) [seaport]",
+            short: "Oran",
+            iso3: "DZA",
+            type: "seaport",
+            x: 215,
+            y: 98,
+          },
+          {
+            id: "HUB_DZA_ALG",
+            name: "Algiers (DZA) [seaport]",
+            short: "Algiers",
+            iso3: "DZA",
+            type: "seaport",
+            x: 268,
+            y: 84,
+          },
+          {
+            id: "HUB_DZA_BJA",
+            name: "Bejaia (DZA) [seaport]",
+            short: "Bejaia",
+            iso3: "DZA",
+            type: "seaport",
+            x: 295,
+            y: 82,
+          },
+          {
+            id: "HUB_DZA_SKK",
+            name: "Skikda (DZA) [seaport]",
+            short: "Skikda",
+            iso3: "DZA",
+            type: "seaport",
+            x: 318,
+            y: 80,
+          },
+          {
+            id: "HUB_DZA_TAM",
+            name: "Tamanrasset (DZA) [road]",
+            short: "Tamanrasset",
+            iso3: "DZA",
+            type: "road",
+            x: 272,
+            y: 242,
+          },
+          {
+            id: "HUB_DZA_GHA",
+            name: "Ghardaia (DZA) [road]",
+            short: "Ghardaia",
+            iso3: "DZA",
+            type: "road",
+            x: 265,
+            y: 155,
+          },
+          {
+            id: "HUB_TUN_BIZ",
+            name: "Bizerte (TUN) [seaport]",
+            short: "Bizerte",
+            iso3: "TUN",
+            type: "seaport",
+            x: 358,
+            y: 74,
+          },
+          {
+            id: "HUB_TUN_RAD",
+            name: "Rades-Tunis (TUN) [seaport]",
+            short: "Tunis",
+            iso3: "TUN",
+            type: "seaport",
+            x: 372,
+            y: 84,
+          },
+          {
+            id: "HUB_TUN_SFX",
+            name: "Sfax (TUN) [seaport]",
+            short: "Sfax",
+            iso3: "TUN",
+            type: "seaport",
+            x: 376,
+            y: 122,
+          },
+          {
+            id: "HUB_TUN_GBS",
+            name: "Gabes (TUN) [rail]",
+            short: "Gabes",
+            iso3: "TUN",
+            type: "rail",
+            x: 365,
+            y: 142,
+          },
+          {
+            id: "HUB_LBY_TIP",
+            name: "Tripoli (LBY) [seaport]",
+            short: "Tripoli",
+            iso3: "LBY",
+            type: "seaport",
+            x: 422,
+            y: 132,
+          },
+          {
+            id: "HUB_LBY_MSR",
+            name: "Misrata (LBY) [seaport]",
+            short: "Misrata",
+            iso3: "LBY",
+            type: "seaport",
+            x: 452,
+            y: 138,
+          },
+          {
+            id: "HUB_LBY_BEN",
+            name: "Benghazi (LBY) [seaport]",
+            short: "Benghazi",
+            iso3: "LBY",
+            type: "seaport",
+            x: 515,
+            y: 138,
+          },
+          {
+            id: "HUB_LBY_SEB",
+            name: "Sabha (LBY) [road]",
+            short: "Sabha",
+            iso3: "LBY",
+            type: "road",
+            x: 448,
+            y: 215,
+          },
+          {
+            id: "HUB_EGY_ALY",
+            name: "Alexandria (EGY) [seaport]",
+            short: "Alexandria",
+            iso3: "EGY",
+            type: "seaport",
+            x: 618,
+            y: 136,
+          },
+          {
+            id: "HUB_EGY_PSD",
+            name: "Port Said (EGY) [seaport]",
+            short: "Port Said",
+            iso3: "EGY",
+            type: "seaport",
+            x: 668,
+            y: 136,
+          },
+          {
+            id: "HUB_EGY_CAI",
+            name: "Cairo (EGY) [iww]",
+            short: "Cairo IWW",
+            iso3: "EGY",
+            type: "iww",
+            x: 646,
+            y: 168,
+          },
+          {
+            id: "HUB_EGY_ASW",
+            name: "Aswan (EGY) [iww]",
+            short: "Aswan IWW",
+            iso3: "EGY",
+            type: "iww",
+            x: 662,
+            y: 248,
+          },
+          {
+            id: "HUB_NER_NIM",
+            name: "Niamey (NER) [iww]",
+            short: "Niamey",
+            iso3: "NER",
+            type: "iww",
+            x: 268,
+            y: 332,
+          },
+          {
+            id: "HUB_NER_AGD",
+            name: "Agadez (NER) [road]",
+            short: "Agadez",
+            iso3: "NER",
+            type: "road",
+            x: 342,
+            y: 295,
+          },
+          {
+            id: "HUB_NER_ZND",
+            name: "Zinder (NER) [road]",
+            short: "Zinder",
+            iso3: "NER",
+            type: "road",
+            x: 372,
+            y: 342,
+          },
+          {
+            id: "HUB_NGA_KAN",
+            name: "Kano (NGA) [rail]",
+            short: "Kano",
+            iso3: "NGA",
+            type: "rail",
+            x: 365,
+            y: 375,
+          },
+          {
+            id: "HUB_NGA_ABJ",
+            name: "Abuja (NGA) [airport]",
+            short: "Abuja Air",
+            iso3: "NGA",
+            type: "airport",
+            x: 342,
+            y: 404,
+          },
+          {
+            id: "HUB_NGA_LOS",
+            name: "Lagos Apapa (NGA) [seaport]",
+            short: "Lagos",
+            iso3: "NGA",
+            type: "seaport",
+            x: 280,
+            y: 425,
+          },
+        ];
+
+        let CORRIDORS = [
+          {
+            id: "COR_TNG_CAS",
+            name: "Tanger-Med -> Casablanca [maritime]",
+            from: "HUB_MAR_TNG",
+            to: "HUB_MAR_CAS",
+            mode: "maritime",
+          },
+          {
+            id: "COR_CAS_AGA",
+            name: "Casablanca -> Agadir [road]",
+            from: "HUB_MAR_CAS",
+            to: "HUB_MAR_AGA",
+            mode: "road",
+          },
+          {
+            id: "COR_TNG_ORN",
+            name: "Tanger-Med -> Oran [maritime]",
+            from: "HUB_MAR_TNG",
+            to: "HUB_DZA_ORN",
+            mode: "maritime",
+          },
+          {
+            id: "COR_CAS_OUD",
+            name: "Casablanca -> Oujda [rail]",
+            from: "HUB_MAR_CAS",
+            to: "HUB_MAR_OUD",
+            mode: "rail",
+          },
+          {
+            id: "COR_OUD_ORN",
+            name: "Oujda -> Oran [rail]",
+            from: "HUB_MAR_OUD",
+            to: "HUB_DZA_ORN",
+            mode: "rail",
+          },
+          {
+            id: "COR_ORN_ALG",
+            name: "Oran -> Algiers [maritime]",
+            from: "HUB_DZA_ORN",
+            to: "HUB_DZA_ALG",
+            mode: "maritime",
+          },
+          {
+            id: "COR_ALG_BJA",
+            name: "Algiers -> Bejaia [road]",
+            from: "HUB_DZA_ALG",
+            to: "HUB_DZA_BJA",
+            mode: "road",
+          },
+          {
+            id: "COR_BJA_SKK",
+            name: "Bejaia -> Skikda [maritime]",
+            from: "HUB_DZA_BJA",
+            to: "HUB_DZA_SKK",
+            mode: "maritime",
+          },
+          {
+            id: "COR_SKK_BIZ",
+            name: "Skikda -> Bizerte [maritime]",
+            from: "HUB_DZA_SKK",
+            to: "HUB_TUN_BIZ",
+            mode: "maritime",
+          },
+          {
+            id: "COR_BIZ_RAD",
+            name: "Bizerte -> Rades-Tunis [road]",
+            from: "HUB_TUN_BIZ",
+            to: "HUB_TUN_RAD",
+            mode: "road",
+          },
+          {
+            id: "COR_BIZ_SFX",
+            name: "Bizerte -> Sfax [maritime]",
+            from: "HUB_TUN_BIZ",
+            to: "HUB_TUN_SFX",
+            mode: "maritime",
+          },
+          {
+            id: "COR_RAD_SFX",
+            name: "Rades-Tunis -> Sfax [rail]",
+            from: "HUB_TUN_RAD",
+            to: "HUB_TUN_SFX",
+            mode: "rail",
+          },
+          {
+            id: "COR_SFX_GBS",
+            name: "Sfax -> Gabes [road]",
+            from: "HUB_TUN_SFX",
+            to: "HUB_TUN_GBS",
+            mode: "road",
+          },
+          {
+            id: "COR_GBS_TIP",
+            name: "Gabes -> Tripoli [road]",
+            from: "HUB_TUN_GBS",
+            to: "HUB_LBY_TIP",
+            mode: "road",
+          },
+          {
+            id: "COR_SFX_TIP",
+            name: "Sfax -> Tripoli [maritime]",
+            from: "HUB_TUN_SFX",
+            to: "HUB_LBY_TIP",
+            mode: "maritime",
+          },
+          {
+            id: "COR_TIP_MSR",
+            name: "Tripoli -> Misrata [maritime]",
+            from: "HUB_LBY_TIP",
+            to: "HUB_LBY_MSR",
+            mode: "maritime",
+          },
+          {
+            id: "COR_MSR_BEN",
+            name: "Misrata -> Benghazi [maritime]",
+            from: "HUB_LBY_MSR",
+            to: "HUB_LBY_BEN",
+            mode: "maritime",
+          },
+          {
+            id: "COR_BEN_ALY",
+            name: "Benghazi -> Alexandria [maritime]",
+            from: "HUB_LBY_BEN",
+            to: "HUB_EGY_ALY",
+            mode: "maritime",
+          },
+          {
+            id: "COR_ALY_PSD",
+            name: "Alexandria -> Port Said [maritime]",
+            from: "HUB_EGY_ALY",
+            to: "HUB_EGY_PSD",
+            mode: "maritime",
+          },
+          {
+            id: "COR_ALY_CAI",
+            name: "Alexandria -> Cairo [iww]",
+            from: "HUB_EGY_ALY",
+            to: "HUB_EGY_CAI",
+            mode: "iww",
+          },
+          {
+            id: "COR_CAI_ASW",
+            name: "Cairo -> Aswan [iww]",
+            from: "HUB_EGY_CAI",
+            to: "HUB_EGY_ASW",
+            mode: "iww",
+          },
+          {
+            id: "COR_ALG_GHA",
+            name: "Algiers -> Ghardaia [road]",
+            from: "HUB_DZA_ALG",
+            to: "HUB_DZA_GHA",
+            mode: "road",
+          },
+          {
+            id: "COR_GHA_TAM",
+            name: "Ghardaia -> Tamanrasset [road]",
+            from: "HUB_DZA_GHA",
+            to: "HUB_DZA_TAM",
+            mode: "road",
+          },
+          {
+            id: "COR_TAM_AGD",
+            name: "Tamanrasset -> Agadez [road]",
+            from: "HUB_DZA_TAM",
+            to: "HUB_NER_AGD",
+            mode: "road",
+          },
+          {
+            id: "COR_AGD_ZND",
+            name: "Agadez -> Zinder [road]",
+            from: "HUB_NER_AGD",
+            to: "HUB_NER_ZND",
+            mode: "road",
+          },
+          {
+            id: "COR_ZND_KAN",
+            name: "Zinder -> Kano [road]",
+            from: "HUB_NER_ZND",
+            to: "HUB_NGA_KAN",
+            mode: "road",
+          },
+          {
+            id: "COR_KAN_ABJ",
+            name: "Kano -> Abuja [rail]",
+            from: "HUB_NGA_KAN",
+            to: "HUB_NGA_ABJ",
+            mode: "rail",
+          },
+          {
+            id: "COR_ABJ_LOS",
+            name: "Abuja -> Lagos Apapa [rail]",
+            from: "HUB_NGA_ABJ",
+            to: "HUB_NGA_LOS",
+            mode: "rail",
+          },
+          {
+            id: "COR_NIM_ABJ",
+            name: "Niamey -> Abuja [road]",
+            from: "HUB_NER_NIM",
+            to: "HUB_NGA_ABJ",
+            mode: "road",
+          },
+          {
+            id: "COR_CMN_ABJ",
+            name: "Casablanca CMN -> Abuja Air [air]",
+            from: "HUB_MAR_CMN",
+            to: "HUB_NGA_ABJ",
+            mode: "air",
+          },
+          {
+            id: "COR_TIP_SEB",
+            name: "Tripoli -> Sabha [road]",
+            from: "HUB_LBY_TIP",
+            to: "HUB_LBY_SEB",
+            mode: "road",
+          },
+          {
+            id: "COR_SEB_AGD",
+            name: "Sabha -> Agadez [road]",
+            from: "HUB_LBY_SEB",
+            to: "HUB_NER_AGD",
+            mode: "road",
+          },
+        ];
+
+        let SHIPMENTS = [
+          {
+            id: "SHP_0142",
+            origin: "HUB_MAR_TNG",
+            dest: "HUB_EGY_CAI",
+            status: "Delivered",
+            plannedMode: "Maritime -> IWW",
+            reroutedMode: "Rail -> Road -> Maritime -> IWW",
+            delayH: 4.2,
+            cost: 14820,
+            totalHours: 112,
+            path: [
+              "HUB_MAR_TNG",
+              "HUB_DZA_ORN",
+              "HUB_DZA_ALG",
+              "HUB_DZA_SKK",
+              "HUB_TUN_BIZ",
+              "HUB_TUN_RAD",
+              "HUB_TUN_GBS",
+              "HUB_LBY_TIP",
+              "HUB_LBY_BEN",
+              "HUB_EGY_ALY",
+              "HUB_EGY_CAI",
+            ],
+          },
+          {
+            id: "SHP_0287",
+            origin: "HUB_TUN_BIZ",
+            dest: "HUB_NGA_LOS",
+            status: "Delivered",
+            plannedMode: "Maritime -> Road",
+            reroutedMode: "Road -> Rail",
+            delayH: 6.8,
+            cost: 19450,
+            totalHours: 136,
+            path: [
+              "HUB_TUN_BIZ",
+              "HUB_DZA_SKK",
+              "HUB_DZA_ALG",
+              "HUB_DZA_GHA",
+              "HUB_DZA_TAM",
+              "HUB_NER_AGD",
+              "HUB_NER_ZND",
+              "HUB_NGA_KAN",
+              "HUB_NGA_ABJ",
+              "HUB_NGA_LOS",
+            ],
+          },
+          {
+            id: "SHP_0419",
+            origin: "HUB_MAR_CAS",
+            dest: "HUB_NGA_ABJ",
+            status: "Delivered",
+            plannedMode: "Maritime",
+            reroutedMode: "Air Freight",
+            delayH: 1.5,
+            cost: 28900,
+            totalHours: 48,
+            path: ["HUB_MAR_CAS", "HUB_MAR_CMN", "HUB_NGA_ABJ"],
+          },
+          {
+            id: "SHP_0604",
+            origin: "HUB_DZA_ALG",
+            dest: "HUB_LBY_BEN",
+            status: "Held",
+            plannedMode: "Maritime",
+            reroutedMode: "Road -> Maritime",
+            delayH: 18.4,
+            cost: 11340,
+            totalHours: 96,
+            path: [
+              "HUB_DZA_ALG",
+              "HUB_DZA_BJA",
+              "HUB_DZA_SKK",
+              "HUB_TUN_BIZ",
+              "HUB_TUN_RAD",
+              "HUB_TUN_GBS",
+              "HUB_LBY_TIP",
+              "HUB_LBY_MSR",
+              "HUB_LBY_BEN",
+            ],
+          },
+          {
+            id: "SHP_0881",
+            origin: "HUB_LBY_TIP",
+            dest: "HUB_EGY_ASW",
+            status: "Delivered",
+            plannedMode: "Maritime -> IWW",
+            reroutedMode: "Maritime -> IWW",
+            delayH: 3.1,
+            cost: 16210,
+            totalHours: 120,
+            path: [
+              "HUB_LBY_TIP",
+              "HUB_LBY_MSR",
+              "HUB_LBY_BEN",
+              "HUB_EGY_ALY",
+              "HUB_EGY_CAI",
+              "HUB_EGY_ASW",
+            ],
+          },
+        ];
+
+        let BACKTEST_SCENARIOS = [
+          {
+            id: "SCN_01",
+            suite: "Scripted",
+            target: "Sfax (TUN) [seaport]",
+            mode: "Maritime",
+            dur: 48,
+            policy: "P2",
+            affected: 84,
+            rerouted: 79,
+            infeasible: 0,
+            late: 2,
+            delay: 4.8,
+            overloads: 0,
+            savingBase: 92400,
+            savingLow: 74000,
+            savingHigh: 118000,
+            p0Delay: 294.2,
+            p1Delay: 28.4,
+            p0Cost: 412000,
+            p1Cost: 356000,
+            p2Cost: 319600,
+          },
+          {
+            id: "SCN_02",
+            suite: "Scripted",
+            target: "Tanger-Med (MAR) [seaport]",
+            mode: "Maritime",
+            dur: 72,
+            policy: "P2",
+            affected: 128,
+            rerouted: 121,
+            infeasible: 1,
+            late: 4,
+            delay: 7.2,
+            overloads: 0,
+            savingBase: 148200,
+            savingLow: 119000,
+            savingHigh: 184000,
+            p0Delay: 382.0,
+            p1Delay: 38.6,
+            p0Cost: 590000,
+            p1Cost: 498000,
+            p2Cost: 441800,
+          },
+          {
+            id: "SCN_03",
+            suite: "Scripted",
+            target: "Algiers -> Ghardaia [road]",
+            mode: "Road",
+            dur: 48,
+            policy: "P2",
+            affected: 62,
+            rerouted: 58,
+            infeasible: 0,
+            late: 1,
+            delay: 3.4,
+            overloads: 0,
+            savingBase: 54800,
+            savingLow: 42000,
+            savingHigh: 69000,
+            p0Delay: 198.5,
+            p1Delay: 19.2,
+            p0Cost: 265000,
+            p1Cost: 234000,
+            p2Cost: 210200,
+          },
+          {
+            id: "SCN_04",
+            suite: "Scripted",
+            target: "Cairo -> Aswan [iww]",
+            mode: "IWW",
+            dur: 48,
+            policy: "P2",
+            affected: 39,
+            rerouted: 36,
+            infeasible: 0,
+            late: 1,
+            delay: 5.1,
+            overloads: 0,
+            savingBase: 31200,
+            savingLow: 24500,
+            savingHigh: 41000,
+            p0Delay: 164.0,
+            p1Delay: 17.8,
+            p0Cost: 188000,
+            p1Cost: 171000,
+            p2Cost: 156800,
+          },
+          {
+            id: "ML1_01",
+            suite: "Random ML-1",
+            target: "Bizerte -> Sfax [maritime]",
+            mode: "Maritime",
+            dur: 48,
+            policy: "P2",
+            affected: 71,
+            rerouted: 68,
+            infeasible: 0,
+            late: 2,
+            delay: 5.4,
+            overloads: 0,
+            savingBase: 76500,
+            savingLow: 61000,
+            savingHigh: 94000,
+            p0Delay: 245.1,
+            p1Delay: 24.0,
+            p0Cost: 342000,
+            p1Cost: 298000,
+            p2Cost: 265500,
+          },
+          {
+            id: "ML1_02",
+            suite: "Random ML-1",
+            target: "Oujda -> Oran [rail]",
+            mode: "Rail",
+            dur: 36,
+            policy: "P2",
+            affected: 44,
+            rerouted: 42,
+            infeasible: 0,
+            late: 1,
+            delay: 2.9,
+            overloads: 0,
+            savingBase: 41900,
+            savingLow: 33200,
+            savingHigh: 52800,
+            p0Delay: 152.3,
+            p1Delay: 14.5,
+            p0Cost: 214000,
+            p1Cost: 191000,
+            p2Cost: 172100,
+          },
+          {
+            id: "ML1_03",
+            suite: "Random ML-1",
+            target: "Casablanca CMN -> Abuja Air [air]",
+            mode: "Air",
+            dur: 24,
+            policy: "P2",
+            affected: 31,
+            rerouted: 30,
+            infeasible: 0,
+            late: 0,
+            delay: 1.8,
+            overloads: 0,
+            savingBase: 38400,
+            savingLow: 29500,
+            savingHigh: 49200,
+            p0Delay: 118.4,
+            p1Delay: 11.2,
+            p0Cost: 298000,
+            p1Cost: 274000,
+            p2Cost: 259600,
+          },
+          {
+            id: "ML1_04",
+            suite: "Random ML-1",
+            target: "Kano -> Abuja [rail]",
+            mode: "Rail",
+            dur: 48,
+            policy: "P2",
+            affected: 56,
+            rerouted: 53,
+            infeasible: 1,
+            late: 3,
+            delay: 6.7,
+            overloads: 0,
+            savingBase: 61200,
+            savingLow: 48000,
+            savingHigh: 78500,
+            p0Delay: 224.8,
+            p1Delay: 26.4,
+            p0Cost: 279000,
+            p1Cost: 242000,
+            p2Cost: 217800,
+          },
+          {
+            id: "ML1_05",
+            suite: "Random ML-1",
+            target: "Benghazi -> Alexandria [maritime]",
+            mode: "Maritime",
+            dur: 60,
+            policy: "P2",
+            affected: 92,
+            rerouted: 88,
+            infeasible: 0,
+            late: 2,
+            delay: 5.9,
+            overloads: 0,
+            savingBase: 98400,
+            savingLow: 79000,
+            savingHigh: 122000,
+            p0Delay: 312.6,
+            p1Delay: 29.8,
+            p0Cost: 438000,
+            p1Cost: 379000,
+            p2Cost: 339600,
+          },
+          {
+            id: "ML1_06",
+            suite: "Random ML-1",
+            target: "Tamanrasset -> Agadez [road]",
+            mode: "Road",
+            dur: 48,
+            policy: "P2",
+            affected: 48,
+            rerouted: 45,
+            infeasible: 1,
+            late: 2,
+            delay: 8.1,
+            overloads: 0,
+            savingBase: 49300,
+            savingLow: 38400,
+            savingHigh: 63200,
+            p0Delay: 210.4,
+            p1Delay: 27.1,
+            p0Cost: 245000,
+            p1Cost: 216000,
+            p2Cost: 195700,
+          },
+          {
+            id: "ML1_07",
+            suite: "Random ML-1",
+            target: "Alexandria (EGY) [seaport]",
+            mode: "Maritime",
+            dur: 48,
+            policy: "P2",
+            affected: 98,
+            rerouted: 94,
+            infeasible: 0,
+            late: 2,
+            delay: 5.1,
+            overloads: 0,
+            savingBase: 88200,
+            savingLow: 71000,
+            savingHigh: 109000,
+            p0Delay: 268.0,
+            p1Delay: 24.5,
+            p0Cost: 405000,
+            p1Cost: 352000,
+            p2Cost: 316800,
+          },
+          {
+            id: "ML1_08",
+            suite: "Random ML-1",
+            target: "Algiers (DZA) [seaport]",
+            mode: "Maritime",
+            dur: 48,
+            policy: "P2",
+            affected: 89,
+            rerouted: 85,
+            infeasible: 0,
+            late: 2,
+            delay: 4.3,
+            overloads: 0,
+            savingBase: 79400,
+            savingLow: 63000,
+            savingHigh: 98500,
+            p0Delay: 241.0,
+            p1Delay: 22.1,
+            p0Cost: 368000,
+            p1Cost: 320000,
+            p2Cost: 288600,
+          },
+          {
+            id: "ML1_09",
+            suite: "Random ML-1",
+            target: "Casablanca -> Oujda [rail]",
+            mode: "Rail",
+            dur: 36,
+            policy: "P2",
+            affected: 41,
+            rerouted: 39,
+            infeasible: 0,
+            late: 1,
+            delay: 3.2,
+            overloads: 0,
+            savingBase: 36800,
+            savingLow: 28900,
+            savingHigh: 46200,
+            p0Delay: 146.5,
+            p1Delay: 15.0,
+            p0Cost: 202000,
+            p1Cost: 181000,
+            p2Cost: 165200,
+          },
+          {
+            id: "ML1_10",
+            suite: "Random ML-1",
+            target: "Tripoli (LBY) [seaport]",
+            mode: "Maritime",
+            dur: 48,
+            policy: "P2",
+            affected: 61,
+            rerouted: 59,
+            infeasible: 0,
+            late: 1,
+            delay: 4.9,
+            overloads: 0,
+            savingBase: 58900,
+            savingLow: 46500,
+            savingHigh: 73400,
+            p0Delay: 184.5,
+            p1Delay: 19.4,
+            p0Cost: 294000,
+            p1Cost: 258000,
+            p2Cost: 235100,
+          },
+          {
+            id: "ML1_11",
+            suite: "Random ML-1",
+            target: "Oran -> Algiers [maritime]",
+            mode: "Maritime",
+            dur: 48,
+            policy: "P2",
+            affected: 67,
+            rerouted: 64,
+            infeasible: 0,
+            late: 2,
+            delay: 4.6,
+            overloads: 0,
+            savingBase: 64100,
+            savingLow: 51000,
+            savingHigh: 80500,
+            p0Delay: 212.0,
+            p1Delay: 21.3,
+            p0Cost: 318000,
+            p1Cost: 279000,
+            p2Cost: 253900,
+          },
+          {
+            id: "ML1_12",
+            suite: "Random ML-1",
+            target: "Ghardaia -> Tamanrasset [road]",
+            mode: "Road",
+            dur: 60,
+            policy: "P2",
+            affected: 52,
+            rerouted: 49,
+            infeasible: 1,
+            late: 2,
+            delay: 7.4,
+            overloads: 0,
+            savingBase: 51200,
+            savingLow: 40100,
+            savingHigh: 64800,
+            p0Delay: 236.0,
+            p1Delay: 25.8,
+            p0Cost: 258000,
+            p1Cost: 229000,
+            p2Cost: 206800,
+          },
+          {
+            id: "ML1_13",
+            suite: "Random ML-1",
+            target: "Abuja -> Lagos Apapa [rail]",
+            mode: "Rail",
+            dur: 48,
+            policy: "P2",
+            affected: 58,
+            rerouted: 55,
+            infeasible: 0,
+            late: 2,
+            delay: 5.8,
+            overloads: 0,
+            savingBase: 62900,
+            savingLow: 49200,
+            savingHigh: 79100,
+            p0Delay: 208.4,
+            p1Delay: 22.9,
+            p0Cost: 284000,
+            p1Cost: 248000,
+            p2Cost: 221100,
+          },
+          {
+            id: "ML1_14",
+            suite: "Random ML-1",
+            target: "Niamey -> Abuja [road]",
+            mode: "Road",
+            dur: 36,
+            policy: "P2",
+            affected: 37,
+            rerouted: 35,
+            infeasible: 0,
+            late: 1,
+            delay: 4.4,
+            overloads: 0,
+            savingBase: 34500,
+            savingLow: 27000,
+            savingHigh: 43900,
+            p0Delay: 149.2,
+            p1Delay: 16.4,
+            p0Cost: 192000,
+            p1Cost: 173000,
+            p2Cost: 157500,
+          },
+          {
+            id: "ML1_15",
+            suite: "Random ML-1",
+            target: "Alexandria -> Cairo [iww]",
+            mode: "IWW",
+            dur: 48,
+            policy: "P2",
+            affected: 46,
+            rerouted: 44,
+            infeasible: 0,
+            late: 1,
+            delay: 3.9,
+            overloads: 0,
+            savingBase: 40200,
+            savingLow: 31800,
+            savingHigh: 50400,
+            p0Delay: 172.8,
+            p1Delay: 18.0,
+            p0Cost: 218000,
+            p1Cost: 194000,
+            p2Cost: 177800,
+          },
+          {
+            id: "ML1_16",
+            suite: "Random ML-1",
+            target: "Tanger-Med -> Casablanca [maritime]",
+            mode: "Maritime",
+            dur: 48,
+            policy: "P2",
+            affected: 88,
+            rerouted: 84,
+            infeasible: 0,
+            late: 2,
+            delay: 5.2,
+            overloads: 0,
+            savingBase: 86400,
+            savingLow: 69000,
+            savingHigh: 107500,
+            p0Delay: 278.4,
+            p1Delay: 26.9,
+            p0Cost: 396000,
+            p1Cost: 344000,
+            p2Cost: 309600,
+          },
+          {
+            id: "ML1_17",
+            suite: "Random ML-1",
+            target: "Rades-Tunis -> Sfax [rail]",
+            mode: "Rail",
+            dur: 48,
+            policy: "P2",
+            affected: 49,
+            rerouted: 47,
+            infeasible: 0,
+            late: 1,
+            delay: 3.7,
+            overloads: 0,
+            savingBase: 44800,
+            savingLow: 35600,
+            savingHigh: 56100,
+            p0Delay: 168.0,
+            p1Delay: 17.2,
+            p0Cost: 229000,
+            p1Cost: 204000,
+            p2Cost: 184200,
+          },
+          {
+            id: "ML1_18",
+            suite: "Random ML-1",
+            target: "Skikda -> Bizerte [maritime]",
+            mode: "Maritime",
+            dur: 48,
+            policy: "P2",
+            affected: 74,
+            rerouted: 71,
+            infeasible: 0,
+            late: 2,
+            delay: 5.0,
+            overloads: 0,
+            savingBase: 73100,
+            savingLow: 58200,
+            savingHigh: 91000,
+            p0Delay: 251.2,
+            p1Delay: 23.8,
+            p0Cost: 351000,
+            p1Cost: 306000,
+            p2Cost: 277900,
+          },
+          {
+            id: "ML1_19",
+            suite: "Random ML-1",
+            target: "Casablanca CMN (MAR) [airport]",
+            mode: "Air",
+            dur: 24,
+            policy: "P2",
+            affected: 29,
+            rerouted: 28,
+            infeasible: 0,
+            late: 0,
+            delay: 1.6,
+            overloads: 0,
+            savingBase: 35900,
+            savingLow: 28000,
+            savingHigh: 45200,
+            p0Delay: 112.0,
+            p1Delay: 10.4,
+            p0Cost: 284000,
+            p1Cost: 262000,
+            p2Cost: 248100,
+          },
+          {
+            id: "ML1_20",
+            suite: "Random ML-1",
+            target: "Abuja (NGA) [airport]",
+            mode: "Air",
+            dur: 36,
+            policy: "P2",
+            affected: 34,
+            rerouted: 33,
+            infeasible: 0,
+            late: 1,
+            delay: 2.1,
+            overloads: 0,
+            savingBase: 41200,
+            savingLow: 32500,
+            savingHigh: 51800,
+            p0Delay: 134.6,
+            p1Delay: 12.8,
+            p0Cost: 312000,
+            p1Cost: 287000,
+            p2Cost: 270800,
+          },
+          {
+            id: "ML1_21",
+            suite: "Random ML-1",
+            target: "Tripoli -> Sabha [road]",
+            mode: "Road",
+            dur: 48,
+            policy: "P2",
+            affected: 42,
+            rerouted: 40,
+            infeasible: 0,
+            late: 2,
+            delay: 6.1,
+            overloads: 0,
+            savingBase: 39800,
+            savingLow: 31000,
+            savingHigh: 50200,
+            p0Delay: 189.4,
+            p1Delay: 20.5,
+            p0Cost: 221000,
+            p1Cost: 198000,
+            p2Cost: 181200,
+          },
+          {
+            id: "ML1_22",
+            suite: "Random ML-1",
+            target: "Sabha -> Agadez [road]",
+            mode: "Road",
+            dur: 72,
+            policy: "P2",
+            affected: 45,
+            rerouted: 42,
+            infeasible: 1,
+            late: 3,
+            delay: 8.4,
+            overloads: 0,
+            savingBase: 47600,
+            savingLow: 37200,
+            savingHigh: 59800,
+            p0Delay: 248.0,
+            p1Delay: 29.4,
+            p0Cost: 264000,
+            p1Cost: 235000,
+            p2Cost: 216400,
+          },
+          {
+            id: "ML1_23",
+            suite: "Random ML-1",
+            target: "Misrata -> Benghazi [maritime]",
+            mode: "Maritime",
+            dur: 48,
+            policy: "P2",
+            affected: 66,
+            rerouted: 64,
+            infeasible: 0,
+            late: 2,
+            delay: 4.7,
+            overloads: 0,
+            savingBase: 63400,
+            savingLow: 50200,
+            savingHigh: 79400,
+            p0Delay: 218.6,
+            p1Delay: 21.0,
+            p0Cost: 312000,
+            p1Cost: 274000,
+            p2Cost: 248600,
+          },
+          {
+            id: "ML1_24",
+            suite: "Random ML-1",
+            target: "Port Said (EGY) [seaport]",
+            mode: "Maritime",
+            dur: 48,
+            policy: "P2",
+            affected: 81,
+            rerouted: 78,
+            infeasible: 0,
+            late: 2,
+            delay: 5.3,
+            overloads: 0,
+            savingBase: 81200,
+            savingLow: 65000,
+            savingHigh: 101200,
+            p0Delay: 264.0,
+            p1Delay: 25.1,
+            p0Cost: 379000,
+            p1Cost: 330000,
+            p2Cost: 297800,
+          },
+          {
+            id: "ML1_25",
+            suite: "Random ML-1",
+            target: "Lagos Apapa (NGA) [seaport]",
+            mode: "Maritime",
+            dur: 48,
+            policy: "P2",
+            affected: 77,
+            rerouted: 73,
+            infeasible: 1,
+            late: 3,
+            delay: 6.9,
+            overloads: 0,
+            savingBase: 74900,
+            savingLow: 59400,
+            savingHigh: 93800,
+            p0Delay: 258.9,
+            p1Delay: 27.6,
+            p0Cost: 364000,
+            p1Cost: 318000,
+            p2Cost: 289100,
+          },
+          {
+            id: "ML1_26",
+            suite: "Random ML-1",
+            target: "Agadez -> Zinder [road]",
+            mode: "Road",
+            dur: 48,
+            policy: "P2",
+            affected: 51,
+            rerouted: 49,
+            infeasible: 0,
+            late: 2,
+            delay: 5.6,
+            overloads: 0,
+            savingBase: 48200,
+            savingLow: 38000,
+            savingHigh: 60400,
+            p0Delay: 196.8,
+            p1Delay: 21.4,
+            p0Cost: 238000,
+            p1Cost: 211000,
+            p2Cost: 189800,
+          },
+          {
+            id: "ML1_27",
+            suite: "Random ML-1",
+            target: "Zinder -> Kano [road]",
+            mode: "Road",
+            dur: 48,
+            policy: "P2",
+            affected: 54,
+            rerouted: 52,
+            infeasible: 0,
+            late: 2,
+            delay: 5.2,
+            overloads: 0,
+            savingBase: 51600,
+            savingLow: 40800,
+            savingHigh: 64900,
+            p0Delay: 204.2,
+            p1Delay: 21.8,
+            p0Cost: 249000,
+            p1Cost: 219000,
+            p2Cost: 197400,
+          },
+          {
+            id: "ML1_28",
+            suite: "Random ML-1",
+            target: "Bejaia -> Skikda [maritime]",
+            mode: "Maritime",
+            dur: 36,
+            policy: "P2",
+            affected: 63,
+            rerouted: 61,
+            infeasible: 0,
+            late: 1,
+            delay: 3.8,
+            overloads: 0,
+            savingBase: 57400,
+            savingLow: 45200,
+            savingHigh: 71800,
+            p0Delay: 182.4,
+            p1Delay: 18.6,
+            p0Cost: 294000,
+            p1Cost: 259000,
+            p2Cost: 236600,
+          },
+          {
+            id: "ML1_29",
+            suite: "Random ML-1",
+            target: "Gabes -> Tripoli [road]",
+            mode: "Road",
+            dur: 48,
+            policy: "P2",
+            affected: 59,
+            rerouted: 57,
+            infeasible: 0,
+            late: 2,
+            delay: 4.5,
+            overloads: 0,
+            savingBase: 55900,
+            savingLow: 44100,
+            savingHigh: 69900,
+            p0Delay: 194.0,
+            p1Delay: 19.9,
+            p0Cost: 272000,
+            p1Cost: 239000,
+            p2Cost: 216100,
+          },
+          {
+            id: "ML1_30",
+            suite: "Random ML-1",
+            target: "Niamey (NER) [iww]",
+            mode: "IWW",
+            dur: 48,
+            policy: "P2",
+            affected: 35,
+            rerouted: 33,
+            infeasible: 0,
+            late: 1,
+            delay: 4.9,
+            overloads: 0,
+            savingBase: 32800,
+            savingLow: 25600,
+            savingHigh: 41400,
+            p0Delay: 158.2,
+            p1Delay: 16.9,
+            p0Cost: 184000,
+            p1Cost: 167000,
+            p2Cost: 151200,
+          },
+        ];
+
+        let BOTTLENECKS = [
+          {
+            rank: 1,
+            type: "Hub",
+            targetId: "HUB_MAR_TNG",
+            name: "Tanger-Med (MAR)",
+            mode: "seaport",
+            shipments: 142,
+            p0Delay: 348.2,
+            p2Delay: 6.4,
+            reduction: 98.2,
+            infeasible: 1,
+          },
+          {
+            rank: 2,
+            type: "Hub",
+            targetId: "HUB_TUN_SFX",
+            name: "Sfax (TUN)",
+            mode: "seaport",
+            shipments: 118,
+            p0Delay: 294.2,
+            p2Delay: 4.8,
+            reduction: 98.4,
+            infeasible: 0,
+          },
+          {
+            rank: 3,
+            type: "Corridor",
+            targetId: "COR_BIZ_SFX",
+            name: "Bizerte -> Sfax",
+            mode: "maritime",
+            shipments: 104,
+            p0Delay: 276.5,
+            p2Delay: 5.4,
+            reduction: 98.0,
+            infeasible: 0,
+          },
+          {
+            rank: 4,
+            type: "Hub",
+            targetId: "HUB_EGY_ALY",
+            name: "Alexandria (EGY)",
+            mode: "seaport",
+            shipments: 98,
+            p0Delay: 268.0,
+            p2Delay: 5.1,
+            reduction: 98.1,
+            infeasible: 0,
+          },
+          {
+            rank: 5,
+            type: "Corridor",
+            targetId: "COR_BEN_ALY",
+            name: "Benghazi -> Alexandria",
+            mode: "maritime",
+            shipments: 92,
+            p0Delay: 254.6,
+            p2Delay: 5.9,
+            reduction: 97.7,
+            infeasible: 0,
+          },
+          {
+            rank: 6,
+            type: "Hub",
+            targetId: "HUB_DZA_ALG",
+            name: "Algiers (DZA)",
+            mode: "seaport",
+            shipments: 89,
+            p0Delay: 241.0,
+            p2Delay: 4.3,
+            reduction: 98.2,
+            infeasible: 0,
+          },
+          {
+            rank: 7,
+            type: "Corridor",
+            targetId: "COR_ALG_GHA",
+            name: "Algiers -> Ghardaia",
+            mode: "road",
+            shipments: 76,
+            p0Delay: 218.4,
+            p2Delay: 6.2,
+            reduction: 97.2,
+            infeasible: 0,
+          },
+          {
+            rank: 8,
+            type: "Hub",
+            targetId: "HUB_NGA_KAN",
+            name: "Kano (NGA)",
+            mode: "rail",
+            shipments: 71,
+            p0Delay: 204.8,
+            p2Delay: 6.7,
+            reduction: 96.7,
+            infeasible: 1,
+          },
+          {
+            rank: 9,
+            type: "Corridor",
+            targetId: "COR_TAM_AGD",
+            name: "Tamanrasset -> Agadez",
+            mode: "road",
+            shipments: 64,
+            p0Delay: 196.2,
+            p2Delay: 8.1,
+            reduction: 95.9,
+            infeasible: 1,
+          },
+          {
+            rank: 10,
+            type: "Hub",
+            targetId: "HUB_LBY_TIP",
+            name: "Tripoli (LBY)",
+            mode: "seaport",
+            shipments: 61,
+            p0Delay: 184.5,
+            p2Delay: 4.9,
+            reduction: 97.3,
+            infeasible: 0,
+          },
+          {
+            rank: 11,
+            type: "Corridor",
+            targetId: "COR_OUD_ORN",
+            name: "Oujda -> Oran",
+            mode: "rail",
+            shipments: 53,
+            p0Delay: 152.3,
+            p2Delay: 2.9,
+            reduction: 98.1,
+            infeasible: 0,
+          },
+          {
+            rank: 12,
+            type: "Corridor",
+            targetId: "COR_CAI_ASW",
+            name: "Cairo -> Aswan",
+            mode: "iww",
+            shipments: 39,
+            p0Delay: 144.0,
+            p2Delay: 5.1,
+            reduction: 96.5,
+            infeasible: 0,
+          },
+          {
+            rank: 13,
+            type: "Hub",
+            targetId: "HUB_EGY_PSD",
+            name: "Port Said (EGY)",
+            mode: "seaport",
+            shipments: 81,
+            p0Delay: 264.0,
+            p2Delay: 5.3,
+            reduction: 98.0,
+            infeasible: 0,
+          },
+          {
+            rank: 14,
+            type: "Hub",
+            targetId: "HUB_NGA_LOS",
+            name: "Lagos Apapa (NGA)",
+            mode: "seaport",
+            shipments: 77,
+            p0Delay: 258.9,
+            p2Delay: 6.9,
+            reduction: 97.3,
+            infeasible: 1,
+          },
+          {
+            rank: 15,
+            type: "Corridor",
+            targetId: "COR_TNG_CAS",
+            name: "Tanger-Med -> Casablanca",
+            mode: "maritime",
+            shipments: 88,
+            p0Delay: 278.4,
+            p2Delay: 5.2,
+            reduction: 98.1,
+            infeasible: 0,
+          },
+          {
+            rank: 16,
+            type: "Corridor",
+            targetId: "COR_SKK_BIZ",
+            name: "Skikda -> Bizerte",
+            mode: "maritime",
+            shipments: 74,
+            p0Delay: 251.2,
+            p2Delay: 5.0,
+            reduction: 98.0,
+            infeasible: 0,
+          },
+          {
+            rank: 17,
+            type: "Corridor",
+            targetId: "COR_ORN_ALG",
+            name: "Oran -> Algiers",
+            mode: "maritime",
+            shipments: 67,
+            p0Delay: 212.0,
+            p2Delay: 4.6,
+            reduction: 97.8,
+            infeasible: 0,
+          },
+          {
+            rank: 18,
+            type: "Corridor",
+            targetId: "COR_ABJ_LOS",
+            name: "Abuja -> Lagos Apapa",
+            mode: "rail",
+            shipments: 58,
+            p0Delay: 208.4,
+            p2Delay: 5.8,
+            reduction: 97.2,
+            infeasible: 0,
+          },
+          {
+            rank: 19,
+            type: "Corridor",
+            targetId: "COR_GBS_TIP",
+            name: "Gabes -> Tripoli",
+            mode: "road",
+            shipments: 59,
+            p0Delay: 194.0,
+            p2Delay: 4.5,
+            reduction: 97.7,
+            infeasible: 0,
+          },
+          {
+            rank: 20,
+            type: "Corridor",
+            targetId: "COR_ZND_KAN",
+            name: "Zinder -> Kano",
+            mode: "road",
+            shipments: 54,
+            p0Delay: 204.2,
+            p2Delay: 5.2,
+            reduction: 97.5,
+            infeasible: 0,
+          },
+          {
+            rank: 21,
+            type: "Corridor",
+            targetId: "COR_AGD_ZND",
+            name: "Agadez -> Zinder",
+            mode: "road",
+            shipments: 51,
+            p0Delay: 196.8,
+            p2Delay: 5.6,
+            reduction: 97.2,
+            infeasible: 0,
+          },
+          {
+            rank: 22,
+            type: "Corridor",
+            targetId: "COR_RAD_SFX",
+            name: "Rades-Tunis -> Sfax",
+            mode: "rail",
+            shipments: 49,
+            p0Delay: 168.0,
+            p2Delay: 3.7,
+            reduction: 97.8,
+            infeasible: 0,
+          },
+          {
+            rank: 23,
+            type: "Corridor",
+            targetId: "COR_ALY_CAI",
+            name: "Alexandria -> Cairo",
+            mode: "iww",
+            shipments: 46,
+            p0Delay: 172.8,
+            p2Delay: 3.9,
+            reduction: 97.7,
+            infeasible: 0,
+          },
+          {
+            rank: 24,
+            type: "Hub",
+            targetId: "HUB_MAR_CMN",
+            name: "Casablanca CMN (MAR)",
+            mode: "airport",
+            shipments: 29,
+            p0Delay: 112.0,
+            p2Delay: 1.6,
+            reduction: 98.6,
+            infeasible: 0,
+          },
+        ];
+
+        let SENSITIVITY_SWEEP = [
+          {
+            point: "cap_low (0.7x)",
+            p1Overloads: 22,
+            p2Overloads: 18,
+            p1Delay: 41.8,
+            p2Delay: 9.2,
+          },
+          {
+            point: "base (1.0x)",
+            p1Overloads: 16,
+            p2Overloads: 0,
+            p1Delay: 24.8,
+            p2Delay: 5.56,
+          },
+          {
+            point: "cap_high (1.3x)",
+            p1Overloads: 9,
+            p2Overloads: 0,
+            p1Delay: 14.2,
+            p2Delay: 3.9,
+          },
+          {
+            point: "bpr_mild",
+            p1Overloads: 15,
+            p2Overloads: 0,
+            p1Delay: 19.6,
+            p2Delay: 4.8,
+          },
+          {
+            point: "bpr_steep",
+            p1Overloads: 21,
+            p2Overloads: 4,
+            p1Delay: 38.4,
+            p2Delay: 7.4,
+          },
+        ];
+
+        let FROZEN_CONFIG = [
+          {
+            group: "Network",
+            param: "corridor_count",
+            value: "1,217 edges / 111 hubs",
+            provenance: "Dataset",
+          },
+          {
+            group: "Demand",
+            param: "synthetic_shipments",
+            value: "1,000 (17.9% multimodal)",
+            provenance: "Assumed",
+          },
+          {
+            group: "Congestion",
+            param: "bpr_alpha / bpr_beta",
+            value: "0.15 / 4.0 (base)",
+            provenance: "Cited",
+          },
+          {
+            group: "Capacity",
+            param: "cap_scale_sweep",
+            value: "0.7x – 1.3x nominal",
+            provenance: "Assumed",
+          },
+          {
+            group: "Delay Calibration",
+            param: "air_delay_distribution",
+            value: "BTS Freight LogNormal",
+            provenance: "Cited",
+          },
+          {
+            group: "Economics",
+            param: "sla_penalty_per_hour",
+            value: "$120 – $480 / h (Low–High)",
+            provenance: "Assumed",
+          },
+          {
+            group: "Verification",
+            param: "invariants_T1_to_T7",
+            value: "19/19 Passing (0 P2 violations)",
+            provenance: "Dataset",
+          },
+        ];
+
+        // =========================================================================
+        // 2. STATE & NAVIGATION
+        // =========================================================================
+        const state = {
+          activePage: "overview",
+          targetType: "hub",
+          targetId: "HUB_TUN_SFX",
+          startTime: 24,
+          duration: 48,
+          severity: 0,
+          policy: "P2",
+          selectedShipmentId: "SHP_0142",
+          timeH: 72,
+          playing: false,
+          playTimer: null,
+          btSuite: "All",
+          btMode: "All",
+          bnFilter: "All",
+          simResult: null,
+        };
+
+        const pages = [
+          "overview",
+          "simulator",
+          "backtest",
+          "bottlenecks",
+          "sensitivity",
+        ];
+
+        function switchPage(pageName) {
+          if (!pages.includes(pageName)) return;
+          state.activePage = pageName;
+          pages.forEach((p) => {
+            const el = document.getElementById("page-" + p);
+            if (el) {
+              if (p === pageName) {
+                el.classList.remove("hidden");
+              } else {
+                el.classList.add("hidden");
+              }
+            }
+          });
+          document.querySelectorAll(".nav-pill").forEach((btn) => {
+            const isMatch = btn.getAttribute("data-nav-page") === pageName;
+            btn.setAttribute("aria-current", isMatch ? "page" : "false");
+            if (isMatch) {
+              btn.classList.add(
+                "bg-surface-card",
+                "text-on-surface",
+                "shadow-sm",
+              );
+              btn.classList.remove("text-secondary");
+            } else {
+              btn.classList.remove(
+                "bg-surface-card",
+                "text-on-surface",
+                "shadow-sm",
+              );
+              btn.classList.add("text-secondary");
+            }
+          });
+        }
+
+        document.querySelectorAll(".nav-pill").forEach((btn) => {
+          btn.addEventListener("click", () =>
+            switchPage(btn.getAttribute("data-nav-page")),
+          );
+        });
+
+        document
+          .getElementById("btn-jump-simulator")
+          .addEventListener("click", () => switchPage("simulator"));
+        document
+          .getElementById("btn-jump-bottlenecks")
+          .addEventListener("click", () => switchPage("bottlenecks"));
+
+        // =========================================================================
+        // 3. SIMULATOR CONTROLS & API WIRING
+        // =========================================================================
+        const targetSearchEl = document.getElementById("target-search-input");
+        const targetSelectEl = document.getElementById("target-select");
+
+        function populateTargetDropdown() {
+          const q = (targetSearchEl.value || "").toLowerCase();
+          const items = state.targetType === "hub" ? HUBS : CORRIDORS;
+          const filtered = items.filter((i) =>
+            i.name.toLowerCase().includes(q),
+          );
+          targetSelectEl.innerHTML = filtered
+            .map((i) => `<option value="${i.id}">${i.name}</option>`)
+            .join("");
+          if (filtered.some((i) => i.id === state.targetId)) {
+            targetSelectEl.value = state.targetId;
+          } else if (filtered.length > 0) {
+            state.targetId = filtered[0].id;
+            targetSelectEl.value = state.targetId;
+          }
+        }
+
+        document
+          .getElementById("toggle-target-hub")
+          .addEventListener("click", () => {
+            state.targetType = "hub";
+            const topHub = BOTTLENECKS.find((b) => b.type === "Hub");
+            state.targetId = (topHub && topHub.targetId) || (HUBS[0] && HUBS[0].id) || "HUB_TUN_SFX";
+            updateTargetTypeButtons();
+            populateTargetDropdown();
+            renderMap();
+          });
+
+        document
+          .getElementById("toggle-target-corridor")
+          .addEventListener("click", () => {
+            state.targetType = "corridor";
+            const topCor = BOTTLENECKS.find((b) => b.type === "Corridor");
+            state.targetId = (topCor && topCor.targetId) || (CORRIDORS[0] && CORRIDORS[0].id) || "COR_BIZ_SFX";
+            updateTargetTypeButtons();
+            populateTargetDropdown();
+            renderMap();
+          });
+
+        function updateTargetTypeButtons() {
+          const hubBtn = document.getElementById("toggle-target-hub");
+          const corBtn = document.getElementById("toggle-target-corridor");
+          if (state.targetType === "hub") {
+            hubBtn.classList.add(
+              "bg-surface-card",
+              "text-on-surface",
+              "shadow-sm",
+            );
+            hubBtn.classList.remove("text-secondary");
+            corBtn.classList.remove(
+              "bg-surface-card",
+              "text-on-surface",
+              "shadow-sm",
+            );
+            corBtn.classList.add("text-secondary");
+          } else {
+            corBtn.classList.add(
+              "bg-surface-card",
+              "text-on-surface",
+              "shadow-sm",
+            );
+            corBtn.classList.remove("text-secondary");
+            hubBtn.classList.remove(
+              "bg-surface-card",
+              "text-on-surface",
+              "shadow-sm",
+            );
+            hubBtn.classList.add("text-secondary");
+          }
+        }
+
+        targetSearchEl.addEventListener("input", () => {
+          populateTargetDropdown();
+          renderMap();
+        });
+        targetSelectEl.addEventListener("change", (e) => {
+          state.targetId = e.target.value;
+          renderMap();
+          runSimulation();
+        });
+
+        document
+          .getElementById("slider-start-time")
+          .addEventListener("input", (e) => {
+            state.startTime = Number(e.target.value);
+            document.getElementById("val-start-time").textContent =
+              `${state.startTime} h`;
+          });
+
+        document
+          .getElementById("slider-duration")
+          .addEventListener("input", (e) => {
+            state.duration = Number(e.target.value);
+            document.getElementById("val-duration").textContent =
+              `${state.duration} h`;
+          });
+
+        document
+          .getElementById("slider-severity")
+          .addEventListener("input", (e) => {
+            state.severity = Number(e.target.value);
+            const label =
+              state.severity === 0
+                ? "0% (Full Closure)"
+                : `${state.severity}% (${100 - state.severity}% Cut)`;
+            document.getElementById("val-severity").textContent = label;
+          });
+
+        document.querySelectorAll(".policy-pill").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.policy = btn.getAttribute("data-policy");
+            document.querySelectorAll(".policy-pill").forEach((p) => {
+              if (p.getAttribute("data-policy") === state.policy) {
+                p.classList.add(
+                  "bg-surface-card",
+                  "text-on-surface",
+                  "shadow-sm",
+                );
+                p.classList.remove("text-secondary");
+              } else {
+                p.classList.remove(
+                  "bg-surface-card",
+                  "text-on-surface",
+                  "shadow-sm",
+                );
+                p.classList.add("text-secondary");
+              }
+            });
+            const desc = {
+              P0: "P0: Wait / Hold until disruption clears",
+              P1: "P1: Greedy Shortest-Path Rerouting",
+              P2: "P2: Capacity-Aware BPR Rerouting",
+            }[state.policy];
+            document.getElementById("policy-desc-label").textContent = desc;
+            runSimulation();
+          });
+        });
+
+        function populateShipmentDropdown() {
+          const el = document.getElementById("shipment-select");
+          if (!el || !SHIPMENTS.length) return;
+          el.innerHTML = SHIPMENTS.map((s) => {
+            const orig = HUBS.find((h) => h.id === s.origin)?.short || s.origin;
+            const dst = HUBS.find((h) => h.id === s.dest)?.short || s.dest;
+            return `<option value="${s.id}">${s.id} (${orig} → ${dst})</option>`;
+          }).join("");
+          if (!SHIPMENTS.some((s) => s.id === state.selectedShipmentId)) {
+            state.selectedShipmentId = SHIPMENTS[0].id;
+          }
+          el.value = state.selectedShipmentId;
+          const shp = SHIPMENTS.find((s) => s.id === state.selectedShipmentId) || SHIPMENTS[0];
+          const scrubber = document.getElementById("time-scrubber");
+          if (scrubber && shp) {
+            scrubber.max = Math.max(1, shp.totalHours || 48);
+            if (state.timeH > scrubber.max) state.timeH = Math.round(scrubber.max * 0.55);
+            scrubber.value = state.timeH;
+          }
+          updateTimeScrubberLabel();
+        }
+
+        async function runSimulation() {
+          const sevFactor = (100 - state.severity) / 100;
+          const durFactor = state.duration / 48;
+          const targetObj =
+            (state.targetType === "hub" ? HUBS : CORRIDORS).find(
+              (x) => x.id === state.targetId,
+            ) || HUBS[0];
+
+          const statusPill = document.getElementById("sim-status-pill");
+          statusPill.textContent = `Running live simulation on ${targetObj.name}...`;
+
+          // Wire to live POST /api/simulate (with graceful offline fallback)
+          let liveData = null;
+          try {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 15000);
+            const res = await fetch("/api/simulate", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                targetType: state.targetType,
+                targetId: state.targetId,
+                startTimeH: state.startTime,
+                durationH: state.duration,
+                capacityRemainingPct: state.severity,
+                policy: state.policy,
+              }),
+              signal: controller.signal,
+            });
+            clearTimeout(timer);
+            if (res.ok) liveData = await res.json();
+          } catch (_) {
+            // Offline / static canvas mode uses deterministic fallback
+          }
+
+          if (liveData && liveData.kpi && liveData.costs) {
+            statusPill.textContent = `Active Disruption: ${liveData.targetLabel || targetObj.name} · ${state.duration}h (${liveData.affectedCount} affected)`;
+            const subEl = document.getElementById("sim-chart-subtitle");
+            if (subEl) subEl.textContent = `${liveData.targetLabel || targetObj.name} · ${state.duration}h`;
+            state.simResult = {
+              kpi: liveData.kpi,
+              costs: liveData.costs,
+              comparisonBars: liveData.comparisonBars || [],
+            };
+            if (Array.isArray(liveData.shipments) && liveData.shipments.length > 0) {
+              SHIPMENTS = liveData.shipments;
+              populateShipmentDropdown();
+            }
+            renderSimResults();
+            renderSimComparisonCharts();
+            renderMap();
+            return;
+          }
+
+          statusPill.textContent =
+            `Active Disruption: ${targetObj.name} · ${state.duration}h`;
+
+          const p0Delay = Math.round(294.2 * durFactor * sevFactor * 10) / 10;
+          const p1Delay = Math.round(28.4 * durFactor * sevFactor * 10) / 10;
+          const p2Delay = Math.round(4.8 * durFactor * sevFactor * 10) / 10;
+
+          state.simResult = {
+            kpi: [
+              {
+                policy: "P0 (Do Nothing)",
+                late: Math.round(34 * sevFactor),
+                delay: p0Delay,
+                overloads: 0,
+                infeasible: 0,
+              },
+              {
+                policy: "P1 (Greedy)",
+                late: Math.round(7 * sevFactor),
+                delay: p1Delay,
+                overloads: Math.round(16 * sevFactor),
+                infeasible: 1,
+              },
+              {
+                policy: "P2 (Capacity-Aware)",
+                late: Math.round(2 * sevFactor),
+                delay: p2Delay,
+                overloads: 0,
+                infeasible: 0,
+              },
+            ],
+            costs: [
+              {
+                label: "Linehaul Freight",
+                low: 142000,
+                base: 168400,
+                high: 198000,
+              },
+              {
+                label: "Transfer Handling",
+                low: 21400,
+                base: 26800,
+                high: 33200,
+              },
+              {
+                label: "Delay Holding",
+                low: state.policy === "P0" ? 84000 : 4200,
+                base: state.policy === "P0" ? 112000 : 5800,
+                high: state.policy === "P0" ? 148000 : 8100,
+              },
+              {
+                label: "Expedite Premium",
+                low: state.policy === "P0" ? 0 : 12400,
+                base: state.policy === "P0" ? 0 : 16200,
+                high: state.policy === "P0" ? 0 : 21500,
+              },
+              {
+                label: "SLA Penalty",
+                low: state.policy === "P0" ? 68000 : 3800,
+                base: state.policy === "P0" ? 104800 : 5400,
+                high: state.policy === "P0" ? 142000 : 7900,
+              },
+              {
+                label: "Total Scenario Cost",
+                low: state.policy === "P0" ? 315400 : 183800,
+                base: state.policy === "P0" ? 412000 : 222600,
+                high: state.policy === "P0" ? 521200 : 268700,
+                bold: true,
+              },
+              {
+                label: "Net Saving vs. P0",
+                low: state.policy === "P0" ? 0 : 131600,
+                base: state.policy === "P0" ? 0 : 189400,
+                high: state.policy === "P0" ? 0 : 252500,
+                bold: true,
+              },
+            ],
+          };
+
+          renderSimResults();
+          renderMap();
+        }
+
+        document
+          .getElementById("btn-run-simulation")
+          .addEventListener("click", runSimulation);
+        document
+          .getElementById("btn-reset-simulation")
+          .addEventListener("click", () => {
+            state.targetType = "hub";
+            state.targetId = "HUB_TUN_SFX";
+            state.startTime = 24;
+            state.duration = 48;
+            state.severity = 0;
+            state.policy = "P2";
+            document.getElementById("slider-start-time").value = 24;
+            document.getElementById("val-start-time").textContent = "24 h";
+            document.getElementById("slider-duration").value = 48;
+            document.getElementById("val-duration").textContent = "48 h";
+            document.getElementById("slider-severity").value = 0;
+            document.getElementById("val-severity").textContent =
+              "0% (Full Closure)";
+            document.querySelectorAll(".policy-pill").forEach((p) => {
+              if (p.getAttribute("data-policy") === "P2") {
+                p.classList.add(
+                  "bg-surface-card",
+                  "text-on-surface",
+                  "shadow-sm",
+                );
+                p.classList.remove("text-secondary");
+              } else {
+                p.classList.remove(
+                  "bg-surface-card",
+                  "text-on-surface",
+                  "shadow-sm",
+                );
+                p.classList.add("text-secondary");
+              }
+            });
+            document.getElementById("policy-desc-label").textContent =
+              "P2: Capacity-Aware BPR Rerouting";
+            updateTargetTypeButtons();
+            populateTargetDropdown();
+            runSimulation();
+          });
+
+        // Bottom Results Tabs
+        document.querySelectorAll(".sim-tab-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const tab = btn.getAttribute("data-sim-tab");
+            document.querySelectorAll(".sim-tab-btn").forEach((b) => {
+              const active = b.getAttribute("data-sim-tab") === tab;
+              b.setAttribute("aria-selected", active ? "true" : "false");
+              if (active) {
+                b.classList.add(
+                  "bg-surface-card",
+                  "text-on-surface",
+                  "shadow-sm",
+                );
+                b.classList.remove("text-secondary");
+              } else {
+                b.classList.remove(
+                  "bg-surface-card",
+                  "text-on-surface",
+                  "shadow-sm",
+                );
+                b.classList.add("text-secondary");
+              }
+            });
+            ["kpi", "cost", "shipments"].forEach((t) => {
+              const panel = document.getElementById("sim-panel-" + t);
+              if (t === tab) panel.classList.remove("hidden");
+              else panel.classList.add("hidden");
+            });
+          });
+        });
+
+        function renderSimResults() {
+          if (!state.simResult) return;
+          document.getElementById("sim-kpi-tbody").innerHTML =
+            state.simResult.kpi
+              .map(
+                (r) => `
+          <tr class="hover:bg-surface transition-colors">
+            <td class="px-4 py-3 font-body text-body-md text-on-surface font-medium">${r.policy}</td>
+            <td class="px-4 py-3 font-mono text-mono-md text-on-surface text-right tabular-nums">${r.late}</td>
+            <td class="px-4 py-3 font-mono text-mono-md text-on-surface text-right tabular-nums">${r.delay.toFixed(1)} h</td>
+            <td class="px-4 py-3 font-mono text-mono-md text-on-surface text-right tabular-nums">${r.overloads}</td>
+            <td class="px-4 py-3 font-mono text-mono-md text-on-surface text-right tabular-nums">${r.infeasible}</td>
+          </tr>
+        `,
+              )
+              .join("");
+
+          document.getElementById("sim-cost-tbody").innerHTML =
+            state.simResult.costs
+              .map(
+                (c) => `
+          <tr class="${c.bold ? "bg-surface font-semibold" : "hover:bg-surface"} transition-colors">
+            <td class="px-4 py-3 font-body text-body-md text-on-surface">${c.label}</td>
+            <td class="px-4 py-3 font-mono text-mono-md text-on-surface text-right tabular-nums">$${c.low.toLocaleString()}</td>
+            <td class="px-4 py-3 font-mono text-mono-md text-on-surface text-right tabular-nums">$${c.base.toLocaleString()}</td>
+            <td class="px-4 py-3 font-mono text-mono-md text-on-surface text-right tabular-nums">$${c.high.toLocaleString()}</td>
+          </tr>
+        `,
+              )
+              .join("");
+
+          renderSimShipmentsTable();
+        }
+
+        const simShipmentSearch = document.getElementById(
+          "sim-shipment-search",
+        );
+        simShipmentSearch.addEventListener("input", renderSimShipmentsTable);
+
+        function renderSimShipmentsTable() {
+          const q = (simShipmentSearch.value || "").toLowerCase();
+          const filtered = SHIPMENTS.filter((s) => {
+            const orig = HUBS.find((h) => h.id === s.origin)?.short || s.origin;
+            const dst = HUBS.find((h) => h.id === s.dest)?.short || s.dest;
+            return (
+              s.id.toLowerCase().includes(q) ||
+              orig.toLowerCase().includes(q) ||
+              dst.toLowerCase().includes(q) ||
+              s.reroutedMode.toLowerCase().includes(q)
+            );
+          });
+          document.getElementById("sim-shipment-count").textContent =
+            `${filtered.length} shown`;
+          document.getElementById("sim-shipments-tbody").innerHTML = filtered
+            .map((s) => {
+              const orig =
+                HUBS.find((h) => h.id === s.origin)?.short || s.origin;
+              const dst = HUBS.find((h) => h.id === s.dest)?.short || s.dest;
+              const selected = s.id === state.selectedShipmentId;
+              return `
+            <tr data-ship-id="${s.id}" class="cursor-pointer ${selected ? "bg-surface-container" : "hover:bg-surface"} transition-colors">
+              <td class="px-4 py-3 font-mono text-mono-md text-on-surface font-medium">${s.id}</td>
+              <td class="px-4 py-3 font-body text-body-sm text-on-surface">${orig} &rarr; ${dst}</td>
+              <td class="px-4 py-3"><span class="inline-flex px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface font-mono text-mono-sm">${s.status}</span></td>
+              <td class="px-4 py-3 font-body text-body-sm text-on-surface-variant">${s.plannedMode} &rarr; <strong class="text-on-surface">${s.reroutedMode}</strong></td>
+              <td class="px-4 py-3 font-mono text-mono-md text-on-surface text-right tabular-nums">${s.delayH.toFixed(1)} h</td>
+              <td class="px-4 py-3 font-mono text-mono-md text-on-surface text-right tabular-nums">$${s.cost.toLocaleString()}</td>
+            </tr>
+          `;
+            })
+            .join("");
+
+          document
+            .querySelectorAll("#sim-shipments-tbody tr")
+            .forEach((row) => {
+              row.addEventListener("click", () => {
+                state.selectedShipmentId = row.getAttribute("data-ship-id");
+                document.getElementById("shipment-select").value =
+                  state.selectedShipmentId;
+                renderSimShipmentsTable();
+                renderMap();
+              });
+            });
+        }
+
+        // =========================================================================
+        // 4. INTERACTIVE MAP & SHIPMENT TIME SCRUBBER
+        // =========================================================================
+        const shipmentSelectEl = document.getElementById("shipment-select");
+        shipmentSelectEl.innerHTML = SHIPMENTS.map((s) => {
+          const orig = HUBS.find((h) => h.id === s.origin)?.short || s.origin;
+          const dst = HUBS.find((h) => h.id === s.dest)?.short || s.dest;
+          return `<option value="${s.id}">${s.id} (${orig} → ${dst})</option>`;
+        }).join("");
+        shipmentSelectEl.addEventListener("change", (e) => {
+          state.selectedShipmentId = e.target.value;
+          const shp = SHIPMENTS.find((s) => s.id === state.selectedShipmentId);
+          if (shp) {
+            const scrubber = document.getElementById("time-scrubber");
+            scrubber.max = shp.totalHours;
+            if (state.timeH > shp.totalHours)
+              state.timeH = Math.round(shp.totalHours * 0.6);
+            scrubber.value = state.timeH;
+            updateTimeScrubberLabel();
+          }
+          renderSimShipmentsTable();
+          renderMap();
+        });
+
+        const timeScrubberEl = document.getElementById("time-scrubber");
+        function updateTimeScrubberLabel() {
+          const shp =
+            SHIPMENTS.find((s) => s.id === state.selectedShipmentId) ||
+            SHIPMENTS[0];
+          const pct = Math.min(
+            100,
+            Math.round((state.timeH / shp.totalHours) * 100),
+          );
+          document.getElementById("time-scrubber-label").textContent =
+            `Simulation Hour: t = ${state.timeH}h`;
+          document.getElementById("progress-pct-label").textContent =
+            `${pct}% complete`;
+        }
+
+        timeScrubberEl.addEventListener("input", (e) => {
+          state.timeH = Number(e.target.value);
+          updateTimeScrubberLabel();
+          renderMap();
+        });
+
+        document
+          .getElementById("btn-play-timeline")
+          .addEventListener("click", () => {
+            state.playing = !state.playing;
+            document.getElementById("play-icon").textContent = state.playing
+              ? "pause"
+              : "play_arrow";
+            if (state.playing) {
+              state.playTimer = setInterval(() => {
+                const shp =
+                  SHIPMENTS.find((s) => s.id === state.selectedShipmentId) ||
+                  SHIPMENTS[0];
+                state.timeH =
+                  state.timeH >= shp.totalHours ? 0 : state.timeH + 2;
+                timeScrubberEl.value = state.timeH;
+                updateTimeScrubberLabel();
+                renderMap();
+              }, 120);
+            } else {
+              clearInterval(state.playTimer);
+            }
+          });
+
+        function renderSimComparisonCharts() {
+          const delaySvg = document.getElementById("chart-sim-delay-compare");
+          const costSvg = document.getElementById("chart-sim-cost-compare");
+          if (!delaySvg || !costSvg || !state.simResult) return;
+
+          const bars = state.simResult.comparisonBars && state.simResult.comparisonBars.length
+            ? state.simResult.comparisonBars
+            : [
+                { label: "Expected (Plan)", delayH: 0, costUsd: 4588445 },
+                ...state.simResult.kpi.map((k, idx) => ({
+                  label: `Actual (${["P0", "P1", "P2"][idx] || k.policy})`,
+                  delayH: k.delay,
+                  costUsd: k.costBase || 4595000,
+                })),
+              ];
+
+          const colors = ["#16a34a", "#dc2626", "#ea580c", "#1d1d1f"];
+          const maxD = Math.max(10, ...bars.map((b) => b.delayH));
+          delaySvg.innerHTML =
+            `<line x1="42" y1="150" x2="445" y2="150" stroke="#d2d2d7" stroke-width="1" />` +
+            bars
+              .map((b, i) => {
+                const x = 58 + i * 96;
+                const h = b.delayH <= 0 ? 3 : Math.max(6, (b.delayH / maxD) * 112);
+                const y = 150 - h;
+                return `
+                  <rect x="${x}" y="${y.toFixed(1)}" width="54" height="${h.toFixed(1)}" rx="6" fill="${colors[i % colors.length]}" opacity="0.9" />
+                  <text x="${x + 27}" y="${(y - 6).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#1d1d1f">${b.delayH.toFixed(1)}h</text>
+                  <text x="${x + 27}" y="168" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#6e6e73">${b.label}</text>
+                `;
+              })
+              .join("");
+
+          const costs = bars.map((b) => b.costUsd);
+          const minC = Math.min(...costs) * 0.992;
+          const maxC = Math.max(...costs) * 1.004;
+          const spanC = Math.max(1000, maxC - minC);
+          costSvg.innerHTML =
+            `<line x1="42" y1="150" x2="445" y2="150" stroke="#d2d2d7" stroke-width="1" />` +
+            bars
+              .map((b, i) => {
+                const x = 58 + i * 96;
+                const h = Math.max(14, ((b.costUsd - minC) / spanC) * 108);
+                const y = 150 - h;
+                const mStr = `$${(b.costUsd / 1e6).toFixed(3)}M`;
+                return `
+                  <rect x="${x}" y="${y.toFixed(1)}" width="54" height="${h.toFixed(1)}" rx="6" fill="${colors[i % colors.length]}" opacity="0.9" />
+                  <text x="${x + 27}" y="${(y - 6).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#1d1d1f">${mStr}</text>
+                  <text x="${x + 27}" y="168" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#6e6e73">${b.label}</text>
+                `;
+              })
+              .join("");
+        }
+
+        function renderMap() {
+          // 1. Background Corridors
+          const corridorsSvg = CORRIDORS.map((c) => {
+            const a = HUBS.find((h) => h.id === c.from);
+            const b = HUBS.find((h) => h.id === c.to);
+            if (!a || !b) return "";
+            return `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" />`;
+          }).join("");
+          document.getElementById("map-corridors").innerHTML = corridorsSvg;
+
+          // 2. Active Disruption Layer (Red #dc2626) with LIVE Hub / Corridor Name
+          let disruptionSvg = "";
+          if (state.targetType === "hub") {
+            const h = HUBS.find((x) => x.id === state.targetId);
+            if (h) {
+              const labelText = `${h.short} (${h.iso3})`;
+              const boxW = Math.max(90, labelText.length * 6.5 + 18);
+              const bx = Math.min(910 - boxW, Math.max(10, h.x - boxW / 2));
+              const by = Math.max(12, h.y - 34);
+              disruptionSvg = `
+              <circle cx="${h.x}" cy="${h.y}" r="13" fill="#dc2626" opacity="0.22" class="disruption-ring" />
+              <circle cx="${h.x}" cy="${h.y}" r="7.5" fill="#dc2626" stroke="#ffffff" stroke-width="2" />
+              <rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${boxW.toFixed(1)}" height="20" rx="6" fill="#dc2626" opacity="0.95" />
+              <text x="${(bx + boxW / 2).toFixed(1)}" y="${(by + 13.5).toFixed(1)}" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#ffffff">${labelText}</text>
+            `;
+            }
+          } else {
+            const c = CORRIDORS.find((x) => x.id === state.targetId);
+            if (c) {
+              const a = HUBS.find((h) => h.id === c.from);
+              const b = HUBS.find((h) => h.id === c.to);
+              if (a && b) {
+                const mx = (a.x + b.x) / 2;
+                const my = (a.y + b.y) / 2;
+                const labelText = `${a.short} → ${b.short}`;
+                const boxW = Math.max(110, labelText.length * 6.2 + 18);
+                const bx = Math.min(910 - boxW, Math.max(10, mx - boxW / 2));
+                const by = Math.max(12, my - 30);
+                disruptionSvg = `
+                <line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#dc2626" stroke-width="4" stroke-dasharray="5,4" />
+                <circle cx="${mx}" cy="${my}" r="10" fill="#dc2626" opacity="0.25" class="disruption-ring" />
+                <circle cx="${mx}" cy="${my}" r="5.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5" />
+                <rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${boxW.toFixed(1)}" height="20" rx="6" fill="#dc2626" opacity="0.95" />
+                <text x="${(bx + boxW / 2).toFixed(1)}" y="${(by + 13.5).toFixed(1)}" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#ffffff">${labelText}</text>
+              `;
+              }
+            }
+          }
+          document.getElementById("map-disruption-layer").innerHTML =
+            disruptionSvg;
+
+          // 3. Selected Shipment Path:
+          //    - Original Planned Route (Purple Dashed #7c3aed) when rerouted
+          //    - New Active Route: Green completed (#16a34a) + Orange remaining (#ea580c)
+          const shp =
+            SHIPMENTS.find((s) => s.id === state.selectedShipmentId) ||
+            SHIPMENTS[0];
+          const pts = shp.path
+            .map((pid) => HUBS.find((h) => h.id === pid))
+            .filter(Boolean);
+          let routeSvg = "";
+          let endpointsSvg = "";
+
+          if (shp.rerouted && Array.isArray(shp.plannedPath) && shp.plannedPath.length >= 2) {
+            const origPts = shp.plannedPath
+              .map((pid) => HUBS.find((h) => h.id === pid))
+              .filter(Boolean);
+            if (origPts.length >= 2) {
+              const dOrig = origPts
+                .map((p, idx) => `${idx === 0 ? "M" : "L"} ${p.x.toFixed(1)},${p.y.toFixed(1)}`)
+                .join(" ");
+              routeSvg += `<path d="${dOrig}" fill="none" stroke="#7c3aed" stroke-width="2.8" stroke-dasharray="6,5" opacity="0.72" stroke-linecap="round" stroke-linejoin="round" />`;
+            }
+          }
+
+          if (pts.length >= 2) {
+            // Compute cumulative segment lengths
+            const segLens = [];
+            let totalLen = 0;
+            for (let i = 0; i < pts.length - 1; i++) {
+              const dx = pts[i + 1].x - pts[i].x;
+              const dy = pts[i + 1].y - pts[i].y;
+              const len = Math.hypot(dx, dy);
+              segLens.push(len);
+              totalLen += len;
+            }
+            const frac = Math.max(0, Math.min(1, state.timeH / shp.totalHours));
+            let targetDist = totalLen * frac;
+
+            const completedPts = [[pts[0].x, pts[0].y]];
+            const remainingPts = [];
+            let curX = pts[0].x;
+            let curY = pts[0].y;
+            let splitDone = false;
+
+            for (let i = 0; i < segLens.length; i++) {
+              const seg = segLens[i];
+              if (!splitDone) {
+                if (targetDist <= seg) {
+                  const t = seg === 0 ? 0 : targetDist / seg;
+                  curX = pts[i].x + (pts[i + 1].x - pts[i].x) * t;
+                  curY = pts[i].y + (pts[i + 1].y - pts[i].y) * t;
+                  completedPts.push([curX, curY]);
+                  remainingPts.push([curX, curY]);
+                  remainingPts.push([pts[i + 1].x, pts[i + 1].y]);
+                  splitDone = true;
+                } else {
+                  targetDist -= seg;
+                  completedPts.push([pts[i + 1].x, pts[i + 1].y]);
+                }
+              } else {
+                remainingPts.push([pts[i + 1].x, pts[i + 1].y]);
+              }
+            }
+
+            if (completedPts.length >= 2) {
+              const dComp = completedPts
+                .map(
+                  (p, idx) =>
+                    `${idx === 0 ? "M" : "L"} ${p[0].toFixed(1)},${p[1].toFixed(1)}`,
+                )
+                .join(" ");
+              routeSvg += `<path d="${dComp}" fill="none" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />`;
+            }
+            if (remainingPts.length >= 2) {
+              const dRem = remainingPts
+                .map(
+                  (p, idx) =>
+                    `${idx === 0 ? "M" : "L"} ${p[0].toFixed(1)},${p[1].toFixed(1)}`,
+                )
+                .join(" ");
+              routeSvg += `<path d="${dRem}" fill="none" stroke="#ea580c" stroke-width="3" stroke-dasharray="6,4" stroke-linecap="round" stroke-linejoin="round" />`;
+            }
+
+            const startNode = pts[0];
+            const endNode = pts[pts.length - 1];
+            endpointsSvg = `
+            <!-- Origin Node (Green #16a34a) -->
+            <circle cx="${startNode.x}" cy="${startNode.y}" r="11" fill="#16a34a" opacity="0.2" />
+            <circle cx="${startNode.x}" cy="${startNode.y}" r="6" fill="#16a34a" stroke="#ffffff" stroke-width="2" />
+            <text x="${startNode.x}" y="${startNode.y - 11}" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#16a34a">ORIGIN: ${startNode.short}</text>
+
+            <!-- Destination Node (Orange #ea580c) -->
+            <circle cx="${endNode.x}" cy="${endNode.y}" r="11" fill="#ea580c" opacity="0.2" />
+            <circle cx="${endNode.x}" cy="${endNode.y}" r="6" fill="#ea580c" stroke="#ffffff" stroke-width="2" />
+            <text x="${endNode.x}" y="${endNode.y - 11}" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#ea580c">DEST: ${endNode.short}</text>
+
+            <!-- Live Freight Position -->
+            <circle cx="${curX}" cy="${curY}" r="5" fill="#1d1d1f" stroke="#ffffff" stroke-width="2" />
+          `;
+          }
+          document.getElementById("map-route-layer").innerHTML = routeSvg;
+
+          // 4. Standard Network Hubs (Blue #0071e3)
+          document.getElementById("map-hubs-layer").innerHTML = HUBS.map(
+            (h) => `
+          <g>
+            <circle cx="${h.x}" cy="${h.y}" r="4.2" fill="#0071e3" stroke="#ffffff" stroke-width="1.2">
+              <title>${h.name}</title>
+            </circle>
+          </g>
+        `,
+          ).join("");
+
+          document.getElementById("map-endpoints-layer").innerHTML =
+            endpointsSvg;
+        }
+
+        // =========================================================================
+        // 5. PAGE 3: BACKTEST (15 RUNS: 5 SCENARIOS x P0 / P1 / P2)
+        // =========================================================================
+        function renderBacktest() {
+          const filtered = BACKTEST_SCENARIOS.filter((s) => {
+            const suiteOk =
+              state.btSuite === "All" || s.suite === state.btSuite;
+            const modeOk = state.btMode === "All" || s.mode === state.btMode;
+            return suiteOk && modeOk;
+          });
+
+          const scens = BACKTEST_BY_SCENARIO.length > 0
+            ? BACKTEST_BY_SCENARIO.filter((sc) =>
+                filtered.some((f) => f.id === sc.id),
+              )
+            : [];
+
+          // Chart 1: Delay Comparison by Scenario (P0 vs P1 vs P2 grouped bars, log-friendly)
+          const maxDelay = Math.max(10, ...scens.flatMap((s) => [s.p0Delay, s.p1Delay, s.p2Delay]));
+          const delayBars = scens
+            .map((s, i) => {
+              const gx = 58 + i * 96;
+              const h0 = Math.max(4, (Math.log1p(s.p0Delay) / Math.log1p(maxDelay)) * 165);
+              const h1 = Math.max(4, (Math.log1p(s.p1Delay) / Math.log1p(maxDelay)) * 165);
+              const h2 = Math.max(4, (Math.log1p(s.p2Delay) / Math.log1p(maxDelay)) * 165);
+              return `
+                <rect x="${gx}" y="${(215 - h0).toFixed(1)}" width="22" height="${h0.toFixed(1)}" rx="4" fill="#d1d1d6"><title>${s.id} P0: ${s.p0Delay}h</title></rect>
+                <rect x="${gx + 25}" y="${(215 - h1).toFixed(1)}" width="22" height="${h1.toFixed(1)}" rx="4" fill="#6e6e73"><title>${s.id} P1: ${s.p1Delay}h</title></rect>
+                <rect x="${gx + 50}" y="${(215 - h2).toFixed(1)}" width="22" height="${h2.toFixed(1)}" rx="4" fill="#1d1d1f"><title>${s.id} P2: ${s.p2Delay}h</title></rect>
+                <text x="${gx + 36}" y="233" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#6e6e73">${s.shortLabel.slice(0, 12)}</text>
+              `;
+            })
+            .join("");
+
+          document.getElementById("chart-pareto").innerHTML = `
+          <line x1="45" y1="215" x2="540" y2="215" stroke="#d2d2d7" stroke-width="1" />
+          <line x1="45" y1="25" x2="45" y2="215" stroke="#d2d2d7" stroke-width="1" />
+          <text x="12" y="36" font-family="JetBrains Mono, monospace" font-size="9" fill="#6e6e73">${Math.round(maxDelay)}h</text>
+          <text x="20" y="215" font-family="JetBrains Mono, monospace" font-size="9" fill="#6e6e73">0h</text>
+          ${delayBars}
+          <rect x="330" y="14" width="10" height="10" rx="2" fill="#d1d1d6" /><text x="344" y="23" font-family="Inter, sans-serif" font-size="10" fill="#6e6e73">P0 Wait</text>
+          <rect x="398" y="14" width="10" height="10" rx="2" fill="#6e6e73" /><text x="412" y="23" font-family="Inter, sans-serif" font-size="10" fill="#6e6e73">P1 Greedy</text>
+          <rect x="472" y="14" width="10" height="10" rx="2" fill="#1d1d1f" /><text x="486" y="23" font-family="Inter, sans-serif" font-size="10" fill="#1d1d1f">P2 Cap-Aware</text>
+        `;
+
+          // Chart 2: Net Cost Saving vs P0 by Scenario (P1 vs P2, zero-baseline handles + and -)
+          const maxAbsSav = Math.max(10000, ...scens.flatMap((s) => [Math.abs(s.p1Saving), Math.abs(s.p2Saving)]));
+          const zeroY = 140;
+          const savBars = scens
+            .map((s, i) => {
+              const gx = 64 + i * 94;
+              const h1 = (Math.abs(s.p1Saving) / maxAbsSav) * 95;
+              const h2 = (Math.abs(s.p2Saving) / maxAbsSav) * 95;
+              const y1 = s.p1Saving >= 0 ? zeroY - h1 : zeroY;
+              const y2 = s.p2Saving >= 0 ? zeroY - h2 : zeroY;
+              return `
+                <rect x="${gx}" y="${y1.toFixed(1)}" width="26" height="${Math.max(3, h1).toFixed(1)}" rx="4" fill="#6e6e73"><title>${s.id} P1 Saving: $${s.p1Saving.toLocaleString()}</title></rect>
+                <rect x="${gx + 30}" y="${y2.toFixed(1)}" width="26" height="${Math.max(3, h2).toFixed(1)}" rx="4" fill="#1d1d1f"><title>${s.id} P2 Saving: $${s.p2Saving.toLocaleString()}</title></rect>
+                <text x="${gx + 28}" y="246" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#6e6e73">${s.shortLabel.slice(0, 12)}</text>
+              `;
+            })
+            .join("");
+
+          document.getElementById("chart-savings").innerHTML = `
+          <line x1="50" y1="${zeroY}" x2="540" y2="${zeroY}" stroke="#1d1d1f" stroke-width="1" stroke-dasharray="3,2" />
+          <line x1="50" y1="25" x2="50" y2="230" stroke="#d2d2d7" stroke-width="1" />
+          <text x="6" y="38" font-family="JetBrains Mono, monospace" font-size="9" fill="#6e6e73">+$${Math.round(maxAbsSav / 1000)}k</text>
+          <text x="26" y="${zeroY + 3}" font-family="JetBrains Mono, monospace" font-size="9" fill="#6e6e73">$0</text>
+          <text x="6" y="228" font-family="JetBrains Mono, monospace" font-size="9" fill="#6e6e73">-$${Math.round(maxAbsSav / 1000)}k</text>
+          ${savBars}
+          <rect x="370" y="14" width="10" height="10" rx="2" fill="#6e6e73" /><text x="384" y="23" font-family="Inter, sans-serif" font-size="10" fill="#6e6e73">P1 Saving</text>
+          <rect x="454" y="14" width="10" height="10" rx="2" fill="#1d1d1f" /><text x="468" y="23" font-family="Inter, sans-serif" font-size="10" fill="#1d1d1f">P2 Saving</text>
+        `;
+
+          document.getElementById("backtest-tbody").innerHTML = filtered
+            .map((s) => {
+              const savPrefix = s.savingBase > 0 ? "+" : "";
+              return `
+          <tr class="hover:bg-surface transition-colors">
+            <td class="px-3 py-2.5 font-mono text-mono-sm text-on-surface font-medium">${s.id}</td>
+            <td class="px-3 py-2.5 font-body text-body-sm text-on-surface">${s.target}</td>
+            <td class="px-3 py-2.5 font-mono text-mono-sm text-on-surface text-right tabular-nums">${s.dur}h</td>
+            <td class="px-3 py-2.5"><span class="inline-flex px-2 py-0.5 rounded-full bg-surface-container text-on-surface font-mono text-mono-sm">${s.policy}</span></td>
+            <td class="px-3 py-2.5 font-mono text-mono-sm text-on-surface text-right tabular-nums">${s.affected}</td>
+            <td class="px-3 py-2.5 font-mono text-mono-sm text-on-surface text-right tabular-nums">${s.rerouted}</td>
+            <td class="px-3 py-2.5 font-mono text-mono-sm text-on-surface text-right tabular-nums">${s.infeasible}</td>
+            <td class="px-3 py-2.5 font-mono text-mono-sm text-on-surface text-right tabular-nums">${s.late}</td>
+            <td class="px-3 py-2.5 font-mono text-mono-sm text-on-surface text-right tabular-nums">${s.delay.toFixed(1)} h</td>
+            <td class="px-3 py-2.5 font-mono text-mono-sm text-on-surface text-right tabular-nums">${s.overloads}</td>
+            <td class="px-3 py-2.5 font-mono text-mono-sm text-on-surface text-right tabular-nums font-medium">${savPrefix}$${s.savingBase.toLocaleString()}</td>
+          </tr>
+        `;
+            })
+            .join("");
+        }
+
+        document.querySelectorAll(".bt-suite-pill").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.btSuite = btn.getAttribute("data-bt-suite");
+            document.querySelectorAll(".bt-suite-pill").forEach((p) => {
+              if (p.getAttribute("data-bt-suite") === state.btSuite) {
+                p.classList.add(
+                  "bg-surface-card",
+                  "text-on-surface",
+                  "shadow-sm",
+                );
+                p.classList.remove("text-secondary");
+              } else {
+                p.classList.remove(
+                  "bg-surface-card",
+                  "text-on-surface",
+                  "shadow-sm",
+                );
+                p.classList.add("text-secondary");
+              }
+            });
+            renderBacktest();
+          });
+        });
+
+        document
+          .getElementById("bt-mode-filter")
+          .addEventListener("change", (e) => {
+            state.btMode = e.target.value;
+            renderBacktest();
+          });
+
+        // =========================================================================
+        // 6. PAGE 4: NETWORK BOTTLENECKS
+        // =========================================================================
+        function renderBottlenecks() {
+          const filtered = BOTTLENECKS.filter(
+            (b) => state.bnFilter === "All" || b.type === state.bnFilter,
+          ).slice(0, 10);
+
+          const bnChartEl = document.getElementById("chart-bottlenecks");
+          if (bnChartEl) bnChartEl.innerHTML = "";
+
+          document.getElementById("bottlenecks-tbody").innerHTML = filtered
+            .map(
+              (b) => `
+          <tr class="hover:bg-surface transition-colors">
+            <td class="px-3 py-2.5 font-mono text-mono-sm text-on-surface font-semibold">#${b.rank}</td>
+            <td class="px-3 py-2.5"><span class="inline-flex px-2 py-0.5 rounded-full bg-surface-container text-on-surface font-mono text-mono-sm">${b.type}</span></td>
+            <td class="px-3 py-2.5 font-body text-body-sm text-on-surface font-medium">${b.name}</td>
+            <td class="px-3 py-2.5 font-mono text-mono-sm text-on-surface-variant">${b.mode}</td>
+            <td class="px-3 py-2.5 font-mono text-mono-sm text-on-surface text-right tabular-nums">${b.shipments}</td>
+            <td class="px-3 py-2.5 font-mono text-mono-sm text-on-surface text-right tabular-nums">${b.p0Delay.toFixed(1)} h</td>
+            <td class="px-3 py-2.5 font-mono text-mono-sm text-on-surface text-right tabular-nums">${b.p2Delay.toFixed(1)} h</td>
+            <td class="px-3 py-2.5 font-mono text-mono-sm text-on-surface text-right tabular-nums font-medium">-${b.reduction.toFixed(1)}%</td>
+            <td class="px-3 py-2.5 font-mono text-mono-sm text-on-surface text-right tabular-nums">${b.infeasible}</td>
+            <td class="px-3 py-2.5 text-right">
+              <button type="button" data-sim-bn-type="${b.type.toLowerCase()}" data-sim-bn-id="${b.targetId}"
+                class="bn-sim-btn inline-flex items-center gap-1 px-3 py-1 rounded-md bg-primary text-on-primary font-label text-label-sm transition-transform duration-state-change hover:-translate-y-0.5 hover:bg-secondary active:scale-[0.98]">
+                Simulate
+              </button>
+            </td>
+          </tr>
+        `,
+            )
+            .join("");
+
+          document.querySelectorAll(".bn-sim-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              state.targetType = btn.getAttribute("data-sim-bn-type");
+              state.targetId = btn.getAttribute("data-sim-bn-id");
+              state.duration = 48;
+              state.severity = 0;
+              document.getElementById("slider-duration").value = 48;
+              document.getElementById("val-duration").textContent = "48 h";
+              updateTargetTypeButtons();
+              populateTargetDropdown();
+              switchPage("simulator");
+              runSimulation();
+            });
+          });
+        }
+
+        document.querySelectorAll(".bn-filter-pill").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.bnFilter = btn.getAttribute("data-bn-filter");
+            document.querySelectorAll(".bn-filter-pill").forEach((p) => {
+              if (p.getAttribute("data-bn-filter") === state.bnFilter) {
+                p.classList.add(
+                  "bg-surface-card",
+                  "text-on-surface",
+                  "shadow-sm",
+                );
+                p.classList.remove("text-secondary");
+              } else {
+                p.classList.remove(
+                  "bg-surface-card",
+                  "text-on-surface",
+                  "shadow-sm",
+                );
+                p.classList.add("text-secondary");
+              }
+            });
+            renderBottlenecks();
+          });
+        });
+
+        // =========================================================================
+        // 7. PAGE 5: SENSITIVITY & METHODOLOGY
+        // =========================================================================
+        function renderSensitivity() {
+          const barsSvg = SENSITIVITY_SWEEP.map((s, i) => {
+            const x = 60 + i * 94;
+            const hP1 = Math.max(8, (s.p1Overloads / 25) * 145);
+            const hP2 = Math.max(4, (s.p2Overloads / 25) * 145);
+            return `
+            <rect x="${x}" y="${190 - hP1}" width="24" height="${hP1}" rx="4" fill="#d1d1d6" />
+            <rect x="${x + 28}" y="${190 - hP2}" width="24" height="${hP2}" rx="4" fill="#1d1d1f" />
+            <text x="${x + 26}" y="208" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#6e6e73">${s.point}</text>
+          `;
+          }).join("");
+
+          document.getElementById("chart-sensitivity").innerHTML = `
+          <line x1="45" y1="190" x2="520" y2="190" stroke="#d2d2d7" stroke-width="1" />
+          <line x1="45" y1="25" x2="45" y2="190" stroke="#d2d2d7" stroke-width="1" />
+          <text x="15" y="40" font-family="JetBrains Mono, monospace" font-size="10" fill="#6e6e73">25</text>
+          <text x="15" y="115" font-family="JetBrains Mono, monospace" font-size="10" fill="#6e6e73">12</text>
+          <text x="22" y="190" font-family="JetBrains Mono, monospace" font-size="10" fill="#6e6e73">0</text>
+          ${barsSvg}
+          <rect x="340" y="20" width="12" height="10" rx="2" fill="#d1d1d6" />
+          <text x="357" y="29" font-family="Inter, sans-serif" font-size="11" fill="#6e6e73">P1 Overloads</text>
+          <rect x="440" y="20" width="12" height="10" rx="2" fill="#1d1d1f" />
+          <text x="457" y="29" font-family="Inter, sans-serif" font-size="11" fill="#1d1d1f">P2 Overloads</text>
+        `;
+
+          document.getElementById("sensitivity-tbody").innerHTML =
+            SENSITIVITY_SWEEP.map(
+              (s) => `
+          <tr class="${s.point.includes("cap_low") ? "bg-surface font-medium" : "hover:bg-surface"} transition-colors">
+            <td class="px-3 py-2.5 font-mono text-mono-sm text-on-surface">${s.point}</td>
+            <td class="px-3 py-2.5 font-mono text-mono-sm text-on-surface text-right tabular-nums">${s.p1Overloads}</td>
+            <td class="px-3 py-2.5 font-mono text-mono-sm text-on-surface text-right tabular-nums">${s.p2Overloads}</td>
+            <td class="px-3 py-2.5 font-mono text-mono-sm text-on-surface text-right tabular-nums">${s.p1Delay.toFixed(1)} h</td>
+            <td class="px-3 py-2.5 font-mono text-mono-sm text-on-surface text-right tabular-nums">${s.p2Delay.toFixed(2)} h</td>
+          </tr>
+        `,
+            ).join("");
+
+          document.getElementById("config-tbody").innerHTML = FROZEN_CONFIG.map(
+            (c) => `
+          <tr class="hover:bg-surface transition-colors">
+            <td class="px-3 py-2.5 font-body text-body-sm text-on-surface font-medium">${c.group}</td>
+            <td class="px-3 py-2.5 font-mono text-mono-sm text-on-surface">${c.param}</td>
+            <td class="px-3 py-2.5 font-mono text-mono-sm text-on-surface-variant">${c.value}</td>
+            <td class="px-3 py-2.5"><span class="inline-flex px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface font-mono text-mono-sm">${c.provenance}</span></td>
+          </tr>
+        `,
+          ).join("");
+        }
+
+        // Wire all backend API endpoints with graceful fallback for static preview
+        async function fetchWithFallback(url) {
+          try {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 5000);
+            const res = await fetch(url, { signal: controller.signal });
+            clearTimeout(timer);
+            if (res.ok) return await res.json();
+          } catch (_) {
+            // Offline / static canvas fallback
+          }
+          return null;
+        }
+
+        async function hydrateFromBackend() {
+          const [net, shps, bt, bn, sens, cfg] = await Promise.all([
+            fetchWithFallback("/api/network"),
+            fetchWithFallback("/api/shipments"),
+            fetchWithFallback("/api/phase4/backtest"),
+            fetchWithFallback("/api/phase4/bottlenecks"),
+            fetchWithFallback("/api/phase4/sensitivity"),
+            fetchWithFallback("/api/config"),
+          ]);
+
+          let hydrated = false;
+          if (net && Array.isArray(net.hubs) && net.hubs.length > 0) {
+            HUBS = net.hubs;
+            CORRIDORS = net.corridors || [];
+            COUNTRY_PATHS = net.country_paths || [];
+            hydrated = true;
+          }
+          if (shps && Array.isArray(shps.shipments) && shps.shipments.length > 0) {
+            SHIPMENTS = shps.shipments;
+            hydrated = true;
+          }
+          if (bt && Array.isArray(bt.scenarios) && bt.scenarios.length > 0) {
+            BACKTEST_SCENARIOS = bt.scenarios;
+            BACKTEST_BY_SCENARIO = bt.byScenario || [];
+            hydrated = true;
+          }
+          if (bn && Array.isArray(bn.bottlenecks) && bn.bottlenecks.length > 0) {
+            BOTTLENECKS = bn.bottlenecks;
+            hydrated = true;
+          }
+          if (sens && Array.isArray(sens.sensitivity) && sens.sensitivity.length > 0) {
+            SENSITIVITY_SWEEP = sens.sensitivity;
+            hydrated = true;
+          }
+          if (cfg && Array.isArray(cfg.frozen_config) && cfg.frozen_config.length > 0) {
+            FROZEN_CONFIG = cfg.frozen_config;
+            hydrated = true;
+          }
+
+          if (hydrated) {
+            // Default to the #1 real hub bottleneck (e.g. Sfax / port_733)
+            const topHubBn = BOTTLENECKS.find((b) => b.type === "Hub");
+            if (topHubBn && HUBS.some((h) => h.id === topHubBn.targetId)) {
+              state.targetType = "hub";
+              state.targetId = topHubBn.targetId;
+            } else if (!HUBS.some((h) => h.id === state.targetId) && HUBS.length > 0) {
+              state.targetId = HUBS[0].id;
+            }
+            populateTargetDropdown();
+            populateShipmentDropdown();
+            renderBacktest();
+            renderBottlenecks();
+            renderSensitivity();
+            await runSimulation();
+          }
+        }
+
+        // Floating Sidebar Drawer Toggle
+        (function initSidebarToggle() {
+          const sidebar = document.getElementById("sim-sidebar");
+          const toggleBtn = document.getElementById("btn-toggle-sidebar");
+          const closeBtn = document.getElementById("btn-close-sidebar");
+          const label = document.getElementById("toggle-sidebar-label");
+          if (!sidebar || !toggleBtn) return;
+
+          let open = true;
+          function setOpen(nextOpen) {
+            open = nextOpen;
+            toggleBtn.setAttribute("aria-expanded", String(open));
+            if (label) label.textContent = open ? "Hide Controls" : "Show Controls";
+            if (open) {
+              sidebar.classList.remove("-translate-x-[115%]", "opacity-0", "pointer-events-none");
+            } else {
+              sidebar.classList.add("-translate-x-[115%]", "opacity-0", "pointer-events-none");
+            }
+          }
+
+          toggleBtn.addEventListener("click", () => setOpen(!open));
+          if (closeBtn) closeBtn.addEventListener("click", () => setOpen(false));
+        })();
+
+        // Initialize all views, then hydrate live backend data
+        populateTargetDropdown();
+        populateShipmentDropdown();
+        renderBacktest();
+        renderBottlenecks();
+        renderSensitivity();
+        hydrateFromBackend();
+      })();
+    </script>
+  </body>
+</html>

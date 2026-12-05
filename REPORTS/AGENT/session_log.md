@@ -96,4 +96,13 @@
     - `P2`: `5.56` mean late, `5.56 h` mean delay (`-97.8%`, lowest), `3.91` overloads (lowest), mean net saving `+$1,127` (`+$449–$2,537` low–high), strictly lower delay than `P1` on `4` affected scenarios.
   - **Top 3 Bottlenecks (48h closure):** Sfax (TUN, `895.0 h -> 30.25 h`), Tangier-Mediterranean (MAR, `816.5 h -> 79.6 h`), Oran (DZA, `656.7 h -> 0.0 h`); highest residual delay: Alger (DZA, `130.1 h`); highest local captivity: Alexandria (EGY, `12` infeasible).
 - **Phase 4 Status:** **100% COMPLETE.**
-- **Next milestone:** Phase 5 — Interactive Streamlit Dashboard (`app/dashboard.py`) built on the exported Phase 4 results + live scenario explorer.
+- **Pre-Phase-5 Cleanup & Report Consolidation (2026-12-05):**
+  - Removed obsolete/superseded files: `REPORTS/AGENT/phase0c_handoff.md`, empty `REPORTS/Artifacts/AfTS-Db_v3_Phase0c/results/`, `config/.gitkeep`, `scripts/.gitkeep`, and the 4 superseded `.md` files under `REPORTS/Claude/`.
+  - Consolidated `REPORTS/Claude/` to a single facts-only report: `REPORTS/Claude/ariadne_progress_and_results.txt`.
+  - Consolidated `REPORTS/AGENT/` to strictly `INSTRUCTION.md` and `session_log.md`.
+  - Updated `REPORTS/User/user_report.md` and added a dedicated `Results (Ph 2–4)` nav-bar page to `REPORTS/User/user_report.html`.
+- **Phase 5 Interactive Web Dashboard Implemented (2026-12-05):**
+  - Integrated Google Stitch UI (`app/static/index.html`, `docs/DESIGN.md`) with a live FastAPI backend (`app/server.py`) serving `/` and 8 real `/api/*` endpoints (`/api/network`, `/api/shipments`, `/api/shipment/{id}/track`, `POST /api/simulate`, `/api/phase4/backtest`, `/api/phase4/bottlenecks`, `/api/phase4/sensitivity`, `/api/config`).
+  - Wired `app/static/index.html` to hydrate all 111 real hubs, real corridors, real Phase 4 backtest/bottleneck/sensitivity tables, frozen config, and live `POST /api/simulate` responses (preserving 100% of the light macOS Stitch design, blue hubs, green start/completed path, orange end/remaining path, and red disruption markers).
+  - Created `tests/test_api.py` and added `fastapi`, `uvicorn`, `httpx` to `requirements.txt`.
+- **Next milestone:** User installs `requirements.txt`, runs `pytest -v tests/`, and launches the live dashboard via `conda run -n ard uvicorn app.server:app --reload --port 8000`.
