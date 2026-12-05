@@ -61,4 +61,13 @@
   - Created `ariadne/disruption.py` (`Disruption`, `DelaySeverityModel` ML-1 with log-normal/Weibull MLE fitting + held-out KS/pinball validation + parametric fallback, `build_scripted_scenarios`, `sample_random_disruptions`).
   - Created `ariadne/cascade.py` (deterministic time-stepped BPR congestion + hub transfer queue cascade engine with `route_overrides` / `infeasible_ids` hooks for Phase 3).
   - Created `tests/test_cascade.py` (acceptance tests T1, T2, T3, T5, ML-1 validation, and 1,000-shipment study-region integration test) and `scripts/run_cascade_smoke.py`.
-- **Next milestone:** User runs `pytest` and `scripts/run_cascade_smoke.py` in conda env `ard`, then we start **Phase 3 (Rerouting P0–P2, Verification V1–V6, Cost Engine & Sensitivity)**.
+- **Phase 2 Executed & Verified (2026-12-05):**
+  - `pytest -v tests/`: **14/14 PASSED** (`33.84s`), including T1, T2, T3, T5, ML-1 validation, and study-region integration.
+  - `scripts/run_cascade_smoke.py` completed 4 scripted scenarios in `0.66s` on CPU:
+    - Baseline (zero disruption): `996/1000` delivered, `5` late.
+    - `SCRIPT_SEAPORT_CLOSURE_48H` (`node:port_733`): `48` ETAs changed, `27` late, `895.0` delay-h, `8` secondary overloaded edges, `5` hops.
+    - `SCRIPT_MARITIME_CORRIDOR_72H` (`edge:port_115|port_733|maritime`): `64` ETAs changed, `56` late, `6,757.0` delay-h, `4` secondary overloaded edges, `5` hops.
+    - `SCRIPT_ROAD_CAPACITY_CUT_36H`: `4` ETAs changed, `5` late, `11.0` delay-h.
+    - `SCRIPT_RAIL_OUTAGE_48H`: `2` ETAs changed, `6` late, `24.0` delay-h.
+- **Phase 2 Status:** **100% COMPLETE.**
+- **Next milestone:** Phase 3 — Rerouting Policies (`P0`–`P2`), Automated Verification (`V1`–`V6`), Cost Engine (`low/base/high`), Sensitivity Sweeps, and tests `T4`, `T6`, `T7`.
