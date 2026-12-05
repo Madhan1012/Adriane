@@ -116,4 +116,9 @@
   - **`P3` OR-Tools MILP (`OPTIMAL` on all scenarios, `0` capacity violations):** matches `P2` identically (`0.0%` gap) on `SCRIPT_MARITIME_CORRIDOR_72H` (`53.2 h`, `+$256.6k` saving) and beats `P2` on `SCRIPT_RAIL_OUTAGE_48H` (`+$850` vs `-$319`).
   - **Multi-OD Single-Point Cascade Lab (`20` origins -> `17` dests on `port_115|port_733|maritime` + `40` background):** `P0` = `3,820.7 h` (`6` overloads); `P1` = `55.8 h` (`2` secondary spillover delayed, `8` overloads — herding); `P2` = `33.4 h` (`5` overloads, `$999.3k`); `P3` (`OPTIMAL` in `0.25s`) = `32.4 h` (`5` overloads, `$994.5k`, `+$369.0k` vs `P0`). `P2` is within `0.5%` of global MILP optimality.
   - **`ML-2` Surrogate (90 train / 30 test):** `MAE = 1.10 h`, `RMSE = 3.67 h`, `Spearman = 0.6136`, `R² = 0.1469`, **`12,155×` speedup** (`0.0116 ms` vs `140.5 ms`); top features: `duration_h` (`43.1%`), `baseline_tonnes_in_window` (`28.6%`), `baseline_shipments_in_window` (`12.4%`).
-- **Project Status:** **ALL PHASES (0–6) 100% COMPLETE.**
+- **Final Polish & Viva Readiness (2026-12-05):**
+  - Fixed live simulator auto-selection of rerouted hub-detour shipments (`app/server.py`, `app/static/index.html`) so toggling `P0/P1/P2` or clicking Run Simulation immediately displays the purple original route vs. green/orange new route.
+  - Removed `REPORTS/Claude/` folder and superseded files.
+  - Upgraded `REPORTS/User/user_report.html` with full Phase 0–6 coverage, dedicated **`ML Models & Checks`** page, and dedicated **`Professor Guide`** page (10 concise topic cards for viva presentation).
+  - Updated `README.md` with complete status, Quick Start commands, and confirmed Phase 1–6 results.
+- **Project Status:** **ALL PHASES (0–6) 100% COMPLETE & VIVA-READY.**

@@ -431,7 +431,9 @@
         <button class="nav-btn" role="tab" data-page="phases" aria-selected="false">Why Each Phase</button>
         <button class="nav-btn" role="tab" data-page="evidence" aria-selected="false">Phase 0c Evidence</button>
         <button class="nav-btn" role="tab" data-page="decisions" aria-selected="false">Decisions &amp; Config</button>
-        <button class="nav-btn" role="tab" data-page="results" aria-selected="false">Results (Ph 2–4)</button>
+        <button class="nav-btn" role="tab" data-page="results" aria-selected="false">Results (Ph 2–6)</button>
+        <button class="nav-btn" role="tab" data-page="ml" aria-selected="false">ML Models &amp; Checks</button>
+        <button class="nav-btn" role="tab" data-page="viva" aria-selected="false">Professor Guide</button>
       </div>
     </div>
   </nav>
@@ -458,35 +460,35 @@
         <div class="banner-title">Confirmed Status: All Phases Complete (Phases 0–6 Done · 23/23 Tests Passing)</div>
         <p>
           Every planned phase — Data Audit (0–0c), Multimodal Network &amp; Demand (1), Cascade Engine (2), Rerouting &amp; Sensitivity (3),
-          Backtest &amp; Bottlenecks (4), Interactive Web Dashboard (5), and Stretch Goals (`P3` OR-Tools MILP, `ML-2` Surrogate, Multi-OD Cascade Lab, Phase 6) —
+          Backtest &amp; Bottlenecks (4), Interactive Web Dashboard (5), and Stretch Goals (<code>P3</code> OR-Tools MILP, <code>ML-2</code> Surrogate, Multi-OD Cascade Lab, Phase 6) —
           is complete and verified (<code>23/23</code> tests passing, <code>0</code> capacity violations under <code>P2</code> and <code>P3</code>).
         </p>
       </div>
 
       <section class="panel">
         <h2>Roadmap &amp; Current Project Status</h2>
-        <p class="panel-intro">Confirmed completion status across all project phases.</p>
+        <p class="panel-intro">Confirmed completion status across all project phases (Phases 0–6).</p>
 
         <div class="grid">
           <div class="card">
-            <div class="card-label">Phase 0 · Initial Audit</div>
+            <div class="card-label">Phase 0–0c · Data Audit</div>
             <div class="card-value"><span class="badge badge-done">Complete</span></div>
-            <div class="card-note">10/10 AfTS-Db v3 files MD5-verified, CC BY 4.0 confirmed, 17 quality flags logged.</div>
+            <div class="card-note">10/10 AfTS-Db v3 files verified, freight filters tested, Natural Earth boundaries integrated.</div>
           </div>
           <div class="card">
-            <div class="card-label">Phase 0b · Connectivity</div>
+            <div class="card-label">Phase 1–2 · Twin &amp; Cascade</div>
             <div class="card-value"><span class="badge badge-done">Complete</span></div>
-            <div class="card-note">All 8,435 multimodal endpoints resolved; road Dijkstra feasible (0.34 s/source, ~1.1 GiB RAM).</div>
+            <div class="card-note"><code>111</code>-hub study region, <code>1,000</code> shipments across 5 modes, BPR + queue cascade engine (<code>T1–T3, T5</code>).</div>
           </div>
           <div class="card">
-            <div class="card-label">Phase 0c · Freight Filters</div>
+            <div class="card-label">Phase 3–5 · Policies &amp; UI</div>
             <div class="card-value"><span class="badge badge-done">Complete</span></div>
-            <div class="card-note">All 13 answers delivered in <code>phase0c_answers.md</code>; 5 decisions approved.</div>
+            <div class="card-note"><code>P0–P2</code>, verifiers <code>V1–V6</code>, 34-scenario backtest, Top 10 bottlenecks, and live FastAPI + Stitch dashboard.</div>
           </div>
           <div class="card">
-            <div class="card-label">Phase 1 · Network &amp; Demand</div>
+            <div class="card-label">Phase 6 · P3, ML-2 &amp; Lab</div>
             <div class="card-value"><span class="badge badge-done">Complete</span></div>
-            <div class="card-note"><code>111</code>-hub study region (<code>1,217</code> corridors), <code>1,000</code> shipments across all 5 modes (<code>17.9%</code> multimodal), capacities calibrated.</div>
+            <div class="card-note">OR-Tools <code>P3</code> MILP (<code>OPTIMAL</code>, <code>0</code> violations), <code>ML-2</code> surrogate (<code>12,155×</code> speedup), Multi-OD Cascade Lab.</div>
           </div>
         </div>
 
@@ -505,19 +507,19 @@
                 <td><strong>Phase 0</strong></td>
                 <td>Read-only dataset inspection, schema &amp; metadata dump, quality flags</td>
                 <td><span class="badge badge-done">Done</span></td>
-                <td><code>REPORTS/Claude/phase0_answers_for_claude.md</code></td>
+                <td><code>REPORTS/Artifacts/AfTS-Db_v3_Phase0/</code></td>
               </tr>
               <tr>
                 <td><strong>Phase 0b</strong></td>
                 <td>Endpoint resolution, full-graph connectivity, road offsets, cost CSV joins, Dijkstra benchmark</td>
                 <td><span class="badge badge-done">Done</span></td>
-                <td><code>REPORTS/Claude/phase0b_answers.md</code></td>
+                <td><code>REPORTS/Artifacts/AfTS-Db_v3_Phase0b/</code></td>
               </tr>
               <tr>
                 <td><strong>Phase 0c</strong></td>
                 <td>Freight-realistic graph variants (V-A to V-D), port/airport transfer fields, directionality, unit sanity</td>
                 <td><span class="badge badge-done">Done</span></td>
-                <td><code>REPORTS/Claude/phase0c_answers.md</code></td>
+                <td><code>REPORTS/Artifacts/AfTS-Db_v3_Phase0c/</code></td>
               </tr>
               <tr>
                 <td><strong>Phase 1a</strong></td>
@@ -635,6 +637,60 @@
                 </td>
                 <td>
                   Phase 0b's <code>98.7%</code> hub connectivity was artificially optimistic (it included disused rail and <code>6,816</code> passenger-only links). Phase 0c proved a critical build constraint: <strong>dropping local roads strands 97 airport hubs</strong>, so Phase 1 must keep all road classes with class-based speeds. It also exposed noisy edge-derived country adjacency (<code>317</code> pairs), motivating the switch to Natural Earth boundaries.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Phase 1</strong><br /><span style="color: var(--muted); font-size: 0.84rem;">Network &amp; Demand</span></td>
+                <td>
+                  Contracted the 2.25M-edge AfTS-Db v3 network into a <code>371</code>-hub / <code>4,106</code>-corridor graph (<code>100%</code> connected, road circuity median <code>1.4556</code>), locked the 7-country North–West Africa Corridor (<code>111</code> hubs, <code>1,217</code> corridors), generated <code>1,000</code> gravity-model synthetic shipments across all 5 modes, and calibrated capacities to <code>65%</code> baseline utilization.
+                </td>
+                <td>
+                  Simulating directly on 2.25M road edges is intractable; contracting once into a clean hub multigraph lets every downstream simulation run in <code>~0.15 s</code> on CPU without ever touching the 1.6 GB road file again.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Phase 2</strong><br /><span style="color: var(--muted); font-size: 0.84rem;">Disruption &amp; Cascade</span></td>
+                <td>
+                  Implemented <code>ariadne/disruption.py</code> (node/edge closures &amp; capacity cuts + <code>ML-1</code> delay-severity model) and <code>ariadne/cascade.py</code> (time-stepped BPR congestion + transfer-hub queues), passing tests <code>T1</code>, <code>T2</code>, <code>T3</code>, and <code>T5</code>.
+                </td>
+                <td>
+                  To model how a single local shock propagates across shared corridors and intermodal hubs onto unrelated shipments, and prove the simulator is mathematically sound and deterministic before adding routing policies.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Phase 3</strong><br /><span style="color: var(--muted); font-size: 0.84rem;">Rerouting, Verify &amp; Cost</span></td>
+                <td>
+                  Built policies <code>P0</code> (wait), <code>P1</code> (greedy), and <code>P2</code> (capacity-aware deadline-slack sequential), automated verifiers <code>V1–V6</code>, 5-component <code>low / base / high</code> Cost Engine, and capacity/BPR sensitivity sweeps, passing <code>T4</code>, <code>T6</code>, and <code>T7</code>.
+                </td>
+                <td>
+                  To test the core research hypothesis — whether greedy independent rerouting (<code>P1</code>) triggers herding congestion and whether capacity-aware rerouting (<code>P2</code>) suppresses it across parameter ranges.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Phase 4</strong><br /><span style="color: var(--muted); font-size: 0.84rem;">Backtest &amp; Bottlenecks</span></td>
+                <td>
+                  Ran <code>34</code> scenarios (4 scripted + 30 ML-1 random) across <code>P0–P2</code>, probed <code>24</code> hubs/corridors under 48h closures to rank the Top 10 network bottlenecks, and exported CSV/JSON/Markdown reports + 4 publication PNGs.
+                </td>
+                <td>
+                  To produce reproducible, aggregate statistical evidence and identify which specific African ports and corridors are single points of failure vs. mitigable by rerouting.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Phase 5</strong><br /><span style="color: var(--muted); font-size: 0.84rem;">Interactive Dashboard</span></td>
+                <td>
+                  Wired the Google Stitch light macOS UI (<code>app/static/index.html</code>) to a live FastAPI backend (<code>app/server.py</code>) with a 100% offline proportional Natural Earth SVG map, scroll-zoom/pan, hover highlights, pre-cascade vs. rerouted path comparison, Expected vs. Actual &amp; Cost charts, 15-run Backtest, and Top 10 Bottlenecks.
+                </td>
+                <td>
+                  To provide a live, interactive decision-support interface for exploring disruptions and demonstrating the digital twin during the Major Project viva.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Phase 6</strong><br /><span style="color: var(--muted); font-size: 0.84rem;">Stretch: P3, ML-2 &amp; Lab</span></td>
+                <td>
+                  Built <code>P3</code> (Google OR-Tools MILP global optimiser), <code>ML-2</code> (gradient-boosted cascade surrogate achieving <code>12,155×</code> speedup), and the Controlled Multi-OD Single-Point Cascade Lab (<code>20</code> origins &rarr; <code>17</code> destinations + <code>40</code> background shipments).
+                </td>
+                <td>
+                  To establish a theoretical optimality ceiling (proving <code>P2</code> is within <code>~0.5%</code> of global MILP <code>P3</code>), add an evaluated fast ML screening surrogate, and cleanly isolate Primary vs. Secondary spillover cascades.
                 </td>
               </tr>
             </tbody>
@@ -949,6 +1005,235 @@
           </table>
         </div>
       </section>
+
+      <section class="panel">
+        <h2>3. Phase 6: P3 OR-Tools Global Optimiser &amp; Multi-OD Cascade Lab</h2>
+        <p class="panel-intro">
+          Controlled stress test on <code>port_115 &rarr; port_733 [maritime]</code> (<code>20</code> distinct origins &rarr; <code>17</code> distinct destinations converging on one choke point + <code>40</code> unrelated background shipments). Solved to <code>OPTIMAL</code> by OR-Tools MILP in <code>0.25 s</code> (<code>72</code> vars, <code>1,981</code> capacity constraints).
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Policy</th>
+                <th class="num">Primary Delayed</th>
+                <th class="num">Primary Delay (h)</th>
+                <th class="num">Secondary Spillover</th>
+                <th class="num">Total Delay (h)</th>
+                <th class="num">Sec. Overloads</th>
+                <th class="num">Base Cost ($)</th>
+                <th class="num">Saving vs P0 ($)</th>
+                <th class="num">Cap Violations</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>P0 (Wait)</strong></td>
+                <td class="num">18</td><td class="num">3,820.7</td><td class="num">0 (0.0 h)</td><td class="num">3,820.7</td><td class="num">6</td><td class="num">1,363,466</td><td class="num">0</td><td class="num">0</td>
+              </tr>
+              <tr>
+                <td><strong>P1 (Greedy)</strong></td>
+                <td class="num">10</td><td class="num">54.7</td><td class="num">2 (1.05 h)</td><td class="num">55.8</td><td class="num"><strong>8 (Herding)</strong></td><td class="num">986,378</td><td class="num">+377,089</td><td class="num">0</td>
+              </tr>
+              <tr>
+                <td><strong>P2 (Capacity-Aware)</strong></td>
+                <td class="num">8</td><td class="num">32.4</td><td class="num">2 (1.05 h)</td><td class="num">33.4</td><td class="num"><strong>5</strong></td><td class="num">999,318</td><td class="num">+364,148</td><td class="num"><strong>0</strong></td>
+              </tr>
+              <tr>
+                <td><strong>P3 (OR-Tools OPTIMAL)</strong></td>
+                <td class="num"><strong>7</strong></td><td class="num"><strong>31.4</strong></td><td class="num">2 (1.05 h)</td><td class="num"><strong>32.4</strong></td><td class="num"><strong>5</strong></td><td class="num">994,480</td><td class="num">+368,986</td><td class="num"><strong>0</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout callout-green">
+          <strong>Optimality Gap Finding:</strong> On <code>SCRIPT_MARITIME_CORRIDOR_72H</code>, sequential <code>P2</code> matches global MILP <code>P3</code> with a <strong>0.0% optimality gap</strong> (<code>53.2 h</code>, <code>+$256,573</code>). On the tighter Multi-OD Cascade Lab, <code>P2</code> stays within <strong>~0.5%</strong> of global <code>P3</code> cost while suppressing <code>P1</code> herding (<code>8 &rarr; 5</code> overloads) and keeping <code>0</code> capacity violations.
+        </div>
+      </section>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 6: ML MODELS, USAGE & HOW TO CHECK THEM              -->
+    <!-- ========================================================= -->
+    <main id="page-ml" class="page">
+      <div class="page-header">
+        <div class="kicker">Applied Machine Learning · Transparency &amp; Verification</div>
+        <h1>Machine Learning in Ariadne — What Is Used &amp; How to Check It</h1>
+        <p class="subtitle">Honest breakdown of the two calibrated ML components (<code>ML-1</code> and <code>ML-2</code>), where they plug into the twin, their confirmed held-out metrics, and exact commands to verify them.</p>
+      </div>
+
+      <section class="panel">
+        <h2>Role of ML in Ariadne (Why Statistical &amp; Tabular ML, Not Deep Learning)</h2>
+        <div class="callout callout-blue">
+          <ul>
+            <li><strong>Core vs. ML split:</strong> Ariadne's core is deterministic graph algorithms, BPR congestion simulation, and MILP optimization (<code>P2</code> / <code>P3</code>). Machine learning plays two tightly scoped, verifiable roles: <strong>realistic disruption calibration (<code>ML-1</code>)</strong> and <strong>fast cascade delay screening (<code>ML-2</code>)</strong>.</li>
+            <li><strong>Why Deep Learning / GNNs are intentionally excluded:</strong> AfTS-Db v3 contains no historical cascade ground truth, and the prior PallasNet experiment showed no exploitable spatial signal for forecasting on this graph. Tabular gradient boosting (<code>ML-2</code>) and parametric MLE (<code>ML-1</code>) are interpretable, CPU-fast, and scientifically defensible on 100–500 simulated scenarios.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>1. ML-1 — Delay-Severity Distribution Model (<code>ariadne/disruption.py</code>)</h2>
+        <div class="table-wrap">
+          <table>
+            <tbody>
+              <tr>
+                <th style="width: 24%;">Model &amp; Method</th>
+                <td>Maximum-Likelihood Estimation (<code>scipy.stats</code>) fitting <strong>Log-Normal</strong> and <strong>Weibull</strong> delay distributions on positive US DOT BTS airline delay durations, selecting the best fit by Kolmogorov–Smirnov (KS) statistic, with a frozen parametric log-normal fallback when BTS CSV files are absent locally.</td>
+              </tr>
+              <tr>
+                <th>How It Is Used</th>
+                <td>Powers <code>DelaySeverityModel.sample_duration_and_severity()</code> inside the Disruption Injector (<code>sample_random_disruptions</code>) to sample realistic disruption durations and severities (full closure vs. 25%/50% capacity cut) across the 30-scenario Backtest and 120-scenario ML-2 dataset. Non-air modes apply frozen scaling multipliers (road <code>1.5×</code>, rail <code>2.0×</code>, IWW <code>2.5×</code>, maritime <code>3.0×</code>).</td>
+              </tr>
+              <tr>
+                <th>Evaluation Metrics</th>
+                <td>Held-out <strong>KS test</strong> (statistic &amp; p-value) and <strong>quantile pinball loss</strong> at <code>q50</code>, <code>q80</code>, and <code>q90</code> via <code>validate_held_out()</code>.</td>
+              </tr>
+              <tr>
+                <th>How to Check / Verify</th>
+                <td>
+                  Run the automated ML-1 unit &amp; held-out validation test:<br />
+                  <code>conda run -n ard pytest -v tests/test_cascade.py -k ml1</code><br />
+                  <span style="color: var(--muted); font-size: 0.85rem;">Verifies MLE fitting, held-out <code>ks_pvalue &gt; 0.01</code>, non-negative pinball losses, and deterministic sampling with seed <code>20261201</code>.</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>2. ML-2 — Gradient-Boosted Cascade Surrogate (<code>ariadne/surrogate_ml2.py</code>)</h2>
+        <div class="table-wrap">
+          <table>
+            <tbody>
+              <tr>
+                <th style="width: 24%;">Model &amp; Architecture</th>
+                <td><code>scikit-learn</code> <strong><code>GradientBoostingRegressor</code></strong> (<code>n_estimators=180</code>, <code>max_depth=3</code>, <code>learning_rate=0.06</code>, <code>subsample=0.85</code>, <code>random_state=20261201</code>) trained on <code>log1p(total_delay_hours)</code> and inverted via <code>expm1</code>.</td>
+              </tr>
+              <tr>
+                <th>Input Features (14, Leakage-Free)</th>
+                <td>Computed strictly from the network &amp; undisrupted baseline schedule (never from simulator outputs): <code>is_node</code>, <code>start_time_h</code>, <code>duration_h</code>, <code>capacity_multiplier</code>, <code>severity_cut</code>, 5 mode flags, <code>baseline_shipments_touching</code>, <code>baseline_shipments_in_window</code>, <code>baseline_tonnes_in_window</code>, and <code>target_degree</code>.</td>
+              </tr>
+              <tr>
+                <th>How It Is Used</th>
+                <td>Instant what-if cascade screening: predicts total <code>P0</code> cascade delay-hours in <strong><code>0.0116 ms</code></strong> per scenario compared to <strong><code>140.48 ms</code></strong> for the full time-stepped simulator — a <strong><code>12,155×</code> speedup</strong>.</td>
+              </tr>
+              <tr>
+                <th>Confirmed Held-Out Results<br /><span style="color: var(--muted); font-weight: 400; font-size: 0.82rem;">(90 train / 30 test scenarios)</span></th>
+                <td>
+                  <strong>MAE:</strong> <code>1.10 h</code> &nbsp;·&nbsp; <strong>RMSE:</strong> <code>3.67 h</code> &nbsp;·&nbsp; <strong>Spearman Rank:</strong> <code>0.6136</code> &nbsp;·&nbsp; <strong>R²:</strong> <code>0.1469</code><br />
+                  <strong>Top Feature Importances:</strong> <code>duration_h</code> (<code>43.1%</code>), <code>baseline_tonnes_in_window</code> (<code>28.6%</code>), <code>baseline_shipments_in_window</code> (<code>12.4%</code>), <code>start_time_h</code> (<code>5.0%</code>), <code>capacity_multiplier</code> (<code>5.0%</code>).<br />
+                  <span style="color: var(--muted); font-size: 0.85rem;"><em>Honest note:</em> Random disruptions are zero-inflated (many touch quiet corridors), so point R² is modest while MAE (<code>1.1 h</code>) and Spearman rank correlation (<code>0.61</code>) confirm useful severity ordering.</span>
+                </td>
+              </tr>
+              <tr>
+                <th>How to Check / Verify</th>
+                <td>
+                  1. Fast unit test: <code>conda run -n ard pytest -v tests/test_phase6.py -k ml2</code><br />
+                  2. Full 120-scenario train/test evaluation: <code>conda run -n ard python scripts/run_phase6_stretch.py</code><br />
+                  3. Inspect saved held-out predictions vs. true simulator delays in <code>data/processed/phase6/ml2_held_out_predictions.csv</code> and <code>data/processed/phase6/phase6_summary.json</code>.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 7: HOW TO EXPLAIN ARIADNE TO A PROFESSOR (VIVA)      -->
+    <!-- ========================================================= -->
+    <main id="page-viva" class="page">
+      <div class="page-header">
+        <div class="kicker">Viva &amp; Presentation Guide</div>
+        <h1>How to Explain Ariadne to a Professor</h1>
+        <p class="subtitle">Short, clear, viva-ready talking points separated into topic cards so you can present the architecture, findings, and scientific rigor with confidence.</p>
+      </div>
+
+      <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.15rem;">
+        <div class="card" style="background: var(--surface); box-shadow: var(--shadow-sm); padding: 1.35rem 1.45rem;">
+          <div class="card-label">1 · The 30-Second Elevator Pitch</div>
+          <h3 style="margin-top: 0.1rem;">What Ariadne Is</h3>
+          <p style="margin: 0; font-size: 0.92rem; color: var(--text);">
+            Ariadne is a <strong>reactive, simulation-based digital twin prototype</strong> of a multimodal African freight network spanning road, rail, maritime, air, and inland waterways. When a port or corridor disruption is injected, Ariadne simulates how delays cascade across shared capacity, reroutes affected shipments under four competing policies (<code>P0–P3</code>), verifies every route automatically (<code>V1–V6</code>), and reports an itemised <code>low / base / high</code> cost breakdown.
+          </p>
+        </div>
+
+        <div class="card" style="background: var(--surface); box-shadow: var(--shadow-sm); padding: 1.35rem 1.45rem;">
+          <div class="card-label">2 · Honest Scientific Framing</div>
+          <h3 style="margin-top: 0.1rem;">Why "Simulation-Based Prototype"</h3>
+          <p style="margin: 0; font-size: 0.92rem; color: var(--text);">
+            A true digital twin stays synchronized with live physical telemetry; Ariadne has no live GPS feed and uses synthetic demand over open infrastructure data. Calling it a <strong>simulation-based digital twin prototype</strong> is deliberate academic honesty — it is a perturbable virtual network for policy decision support, not a delay forecaster.
+          </p>
+        </div>
+
+        <div class="card" style="background: var(--surface); box-shadow: var(--shadow-sm); padding: 1.35rem 1.45rem;">
+          <div class="card-label">3 · Data-First Engineering (Phase 0)</div>
+          <h3 style="margin-top: 0.1rem;">Auditing AfTS-Db v3 Before Coding</h3>
+          <p style="margin: 0; font-size: 0.92rem; color: var(--text);">
+            Before writing any simulator code, we ran a three-stage read-only audit on AfTS-Db v3 (<code>2.17M</code> nodes, <code>2.25M</code> road edges, CC BY 4.0). That audit caught a maritime CRS mismatch, proved dropping local roads strands <code>97</code> airports, and confirmed edge capacities and freight tariffs are absent — preventing fragile assumptions downstream.
+          </p>
+        </div>
+
+        <div class="card" style="background: var(--surface); box-shadow: var(--shadow-sm); padding: 1.35rem 1.45rem;">
+          <div class="card-label">4 · Large-Graph Abstraction (Phase 1)</div>
+          <h3 style="margin-top: 0.1rem;">From 2.25M Edges to 0.15s Simulations</h3>
+          <p style="margin: 0; font-size: 0.92rem; color: var(--text);">
+            Running simulations directly on <code>2.25M</code> road edges is infeasible, so we contracted the network once using low-RAM <code>scipy.sparse</code> Dijkstra into a <code>371</code>-hub continental multigraph (<code>100%</code> connected, median road circuity <code>1.46</code>). Using Natural Earth country borders, we selected the 7-country North–West Africa Corridor (<code>111</code> hubs, <code>1,217</code> corridors, all 5 modes) and generated <code>1,000</code> gravity-model shipments.
+          </p>
+        </div>
+
+        <div class="card" style="background: var(--surface); box-shadow: var(--shadow-sm); padding: 1.35rem 1.45rem;">
+          <div class="card-label">5 · Cascade Mechanics (Phase 2)</div>
+          <h3 style="margin-top: 0.1rem;">How One Shock Ripples Across the Network</h3>
+          <p style="margin: 0; font-size: 0.92rem; color: var(--text);">
+            Every 1-hour time step aggregates total freight flow on each corridor and applies the nonlinear US Bureau of Public Roads (BPR) congestion function alongside transfer-hub service queues. When a single maritime corridor closes, diverted or delayed waves slow down completely unrelated shipments sharing alternative corridors — propagating up to <code>5</code> hops away.
+          </p>
+        </div>
+
+        <div class="card" style="background: var(--surface); box-shadow: var(--shadow-sm); padding: 1.35rem 1.45rem;">
+          <div class="card-label">6 · Core Research Discovery (Phases 3–4 &amp; 6)</div>
+          <h3 style="margin-top: 0.1rem;">Herding Under Greedy Rerouting &amp; P2 vs. P3</h3>
+          <p style="margin: 0; font-size: 0.92rem; color: var(--text);">
+            We compared <code>P0</code> (wait), <code>P1</code> (greedy shortest alternative), <code>P2</code> (capacity-aware deadline-slack sequential), and <code>P3</code> (OR-Tools global MILP). Under tight capacity, <code>P1</code> triggers <strong>herding</strong> (secondary overloaded edges jump <code>16 &rarr; 22</code>), whereas <code>P2</code> suppresses herding, cuts delay <code>4.5×</code> further, and stays within <strong><code>~0.5%</code></strong> of global MILP optimality (<code>P3</code>) with zero capacity violations.
+          </p>
+        </div>
+
+        <div class="card" style="background: var(--surface); box-shadow: var(--shadow-sm); padding: 1.35rem 1.45rem;">
+          <div class="card-label">7 · Verification Without Ground Truth</div>
+          <h3 style="margin-top: 0.1rem;">Checks V1–V6, Tests T1–T7 &amp; Sensitivity</h3>
+          <p style="margin: 0; font-size: 0.92rem; color: var(--text);">
+            Because no historical cascade dataset exists for Africa, we validate correctness via <code>23/23</code> automated <code>pytest</code> invariants (<code>T1–T7</code>: zero-disruption invariance, monotonicity, shipment conservation, zero <code>P2/P3</code> capacity violations, determinism, exact cost sums, and mutation testing of <code>V1–V6</code>) plus sensitivity sweeps across capacity and BPR regimes.
+          </p>
+        </div>
+
+        <div class="card" style="background: var(--surface); box-shadow: var(--shadow-sm); padding: 1.35rem 1.45rem;">
+          <div class="card-label">8 · Right-Sized Machine Learning</div>
+          <h3 style="margin-top: 0.1rem;">ML-1, ML-2 &amp; Why No Deep Learning</h3>
+          <p style="margin: 0; font-size: 0.92rem; color: var(--text);">
+            We intentionally avoided forcing a GNN or deep neural network where no real cascade ground truth exists (a lesson from PallasNet). Instead, <code>ML-1</code> fits statistical Log-Normal/Weibull delay distributions for realistic shocks, and <code>ML-2</code> trains a gradient-boosted surrogate on leakage-free features to screen disruption severity <strong><code>12,155×</code> faster</strong> (<code>0.012 ms</code>, MAE <code>1.10 h</code>, Spearman <code>0.61</code>).
+          </p>
+        </div>
+
+        <div class="card" style="background: var(--surface); box-shadow: var(--shadow-sm); padding: 1.35rem 1.45rem;">
+          <div class="card-label">9 · Honest Trade-Offs &amp; Limitations</div>
+          <h3 style="margin-top: 0.1rem;">What We Defend vs. What We Do Not Claim</h3>
+          <p style="margin: 0; font-size: 0.92rem; color: var(--text);">
+            We freeze <code>config/parameters.yaml</code> before running experiments and never tune parameters post-hoc. We do not claim exact real-world freight dollar prices; we defend <strong>relative policy rankings, herding dynamics, and bottleneck vulnerability</strong> — including honestly reporting that <code>P1</code> slightly beats <code>P2</code> on mean cost when <code>P2</code> flags infeasible shipments under saturation.
+          </p>
+        </div>
+
+        <div class="card" style="background: var(--surface); box-shadow: var(--shadow-sm); padding: 1.35rem 1.45rem;">
+          <div class="card-label">10 · 2-Minute Live Viva Demo Script</div>
+          <h3 style="margin-top: 0.1rem;">How to Show the Dashboard Live</h3>
+          <p style="margin: 0; font-size: 0.92rem; color: var(--text);">
+            1. Open <strong>Live Simulator</strong> and hover hubs/corridors on the offline proportional African map.<br />
+            2. Select <strong>Bizerte &rarr; Sfax [maritime]</strong> (Start <code>60h</code>, Duration <code>72h</code>, <code>0%</code>), click <strong>Run Simulation</strong>, and toggle <code>P0 &rarr; P2</code> to show the purple original path diverging from the green/orange reroute and the Expected vs. Actual charts.<br />
+            3. Finish on <strong>Bottlenecks</strong> (Top 10 ports) and <strong>Sensitivity</strong> (<code>P1</code> herding jump).
+          </p>
+        </div>
+      </div>
     </main>
 
   </div>

@@ -407,16 +407,25 @@ def api_simulate(req: SimulateRequest) -> dict[str, Any]:
 
     cand_df = store.shipments_df.copy()
     cand_df["_is_rerouted"] = cand_df["shipment_id"].isin(sel.route_overrides).astype(int)
+    cand_df["_has_hub_detour"] = [
+        1
+        if (
+            str(r.shipment_id) in sel.route_overrides
+            and sel.route_overrides[str(r.shipment_id)][0] != json.loads(r.planned_path_hubs)
+        )
+        else 0
+        for r in cand_df.itertuples(index=False)
+    ]
     cand_df["_is_aff"] = cand_df["shipment_id"].isin(affected_set).astype(int)
     cand_df["_delay"] = cand_df["shipment_id"].map(
         lambda sid: float(out_by_id[sid]["delay_vs_baseline_h"])
         if np.isfinite(out_by_id[sid]["delay_vs_baseline_h"])
         else 999.0
     )
-    # Surface actually rerouted shipments first so user immediately sees planned vs new route difference!
+    # Surface shipments with an actual hub detour FIRST so the map immediately shows original vs new route!
     cand_df = cand_df.sort_values(
-        by=["_is_rerouted", "_is_aff", "_delay", "planned_n_hops"],
-        ascending=[False, False, False, False],
+        by=["_has_hub_detour", "_is_rerouted", "_is_aff", "_delay", "planned_n_hops"],
+        ascending=[False, False, False, False, False],
     ).head(80)
 
     shp_rows: list[dict[str, Any]] = []
@@ -443,7 +452,7 @@ def api_simulate(req: SimulateRequest) -> dict[str, Any]:
                 "status": str(out_rec["status"]).capitalize(),
                 "plannedMode": store._mode_chain_label(planned_m),
                 "reroutedMode": store._mode_chain_label(actual_m),
-                "rerouted": bool(was_rerouted and actual_h != planned_h),
+                "rerouted": bool(was_rerouted and (actual_h != planned_h or actual_m != planned_m)),
                 "delayH": round(delay_h, 1),
                 "cost": round(float(cost_by_id.get(sid, row.planned_total_cost_usd)), 0),
                 "totalHours": max(1, int(round(float(row.planned_transit_time_h) + delay_h))),

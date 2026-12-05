@@ -1,9 +1,37 @@
 <aside>
-⚠️
+✅
 
-**Status: scoping and specification. Nothing is built yet.** This page is the single source of truth for what Ariadne is, what it will and will not do, and which free data and tools it uses. Every number marked *assumed* is a scenario input, not a measured fact.
+**Status: Complete (Phases 0–6 built, tested, and verified — 23/23 `pytest` tests passing).** All core modules (`ariadne/`), frozen configuration (`config/parameters.yaml`), backtest/bottleneck evaluation (`data/processed/phase4/`), interactive offline-map web dashboard (`app/server.py`, `app/static/index.html`), and stretch components (`P3` OR-Tools MILP, `ML-2` surrogate, Multi-OD Cascade Lab) are implemented and verified. Every number marked *assumed* is a scenario input, not a measured fact.
 
 </aside>
+
+## Quick Start (Conda env: `ard`)
+
+```bash
+# 1. Install dependencies
+conda run -n ard python -m pip install -r requirements.txt
+
+# 2. Run full automated verification suite (23 tests: T1–T7, API, P3 MILP, ML-2, Cascade Lab)
+conda run -n ard pytest -v tests/
+
+# 3. Rebuild processed datasets & study reports (optional — already generated under data/processed/)
+conda run -n ard python scripts/build_network.py
+conda run -n ard python scripts/generate_shipments.py
+conda run -n ard python scripts/run_phase4_study.py
+conda run -n ard python scripts/run_phase6_stretch.py
+
+# 4. Launch the interactive Ariadne Digital Twin Dashboard (http://127.0.0.1:8000)
+conda run -n ard uvicorn app.server:app --reload --port 8000
+```
+
+## Confirmed Results Summary (North–West Africa Corridor, Seed `20261201`)
+
+- **Network (Phase 1a/1b):** `371` continental hubs (`4,106` corridors, 100% connected, road circuity median `1.4556`) → locked 7-country study region (`DZA, EGY, LBY, MAR, NER, NGA, TUN`): `111` hubs, `1,217` corridors across all 5 modes, `1,000` synthetic shipments (`17.9%` multimodal), capacities calibrated to `65%` baseline utilization.
+- **34-Scenario Backtest (Phase 4):** Mean delay cut from `258.41 h` (`P0`) to `6.62 h` (`P1`, `-97.4%`) and **`5.56 h` (`P2`, `-97.8%`, lowest delay & overloads, `0` capacity violations)**.
+- **Herding Confirmed (`cap_low = 0.7×`):** `P1` increases secondary overloaded edges `16 → 22` (`177.7 h` delay); `P2` suppresses herding (`18` overloads, `39.0 h` delay).
+- **Top Bottlenecks (48 h closure):** Sfax (`895.0 h → 30.3 h`), Tangier-Mediterranean (`816.5 h → 79.6 h`), Oran (`656.7 h → 0.0 h`).
+- **Phase 6 Stretch (`P3` OR-Tools MILP & `ML-2` Surrogate):** `P3` reaches `OPTIMAL` on all scenarios with `0` capacity violations (`P2` achieves `0.0%` gap on `SCRIPT_MARITIME_CORRIDOR_72H` and `~0.5%` gap on the Multi-OD Cascade Lab); `ML-2` achieves **`12,155×` speedup** (`0.0116 ms` vs. `140.5 ms`, held-out `MAE = 1.10 h`, `Spearman = 0.6136`).
+- **User & Viva Report:** Open `REPORTS/User/user_report.html` for the interactive 7-page progress, ML verification, and Professor/Viva presentation guide.
 
 ## 1. The project in one paragraph
 

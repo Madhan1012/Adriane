@@ -12,7 +12,7 @@ Ariadne is a **reactive, simulation-based digital twin prototype** of an African
 | :--- | :--- | :--- | :--- |
 | **Phase 0** | Read-only AfTS-Db v3 audit, MD5 check, metadata dump, 17 quality flags | **Done** | `REPORTS/Artifacts/AfTS-Db_v3_Phase0/` |
 | **Phase 0b** | Endpoint resolution (`8,435`), full graph (`2.17M` nodes), road Dijkstra benchmark (`0.34s`) | **Done** | `REPORTS/Artifacts/AfTS-Db_v3_Phase0b/` |
-| **Phase 0c** | Freight filters (`V-A`–`V-D`), seaport turnaround coverage (`69.2%`), gauge breaks (`2` nodes) | **Done** | `REPORTS/Claude/ariadne_progress_and_results.txt` |
+| **Phase 0c** | Freight filters (`V-A`–`V-D`), seaport turnaround coverage (`69.2%`), gauge breaks (`2` nodes) | **Done** | `REPORTS/Artifacts/AfTS-Db_v3_Phase0c/` |
 | **Phase 1a** | Continental Network Builder (`371` hubs, `4,106` corridors, 100% connected, circuity median `1.4556`) | **Done** | `data/processed/network/` (`301.9s` on CPU) |
 | **Phase 1b** | Study Region (`111` hubs, `1,217` corridors) + `1,000` synthetic shipments + capacity calibration (`65%`) | **Done** | `data/processed/study_region/` (`0.27s` on CPU) |
 | **Phase 2** | Disruption Injector (`ML-1` + fallback) & Time-Stepped BPR + Queue Cascade Engine | **Done** | `ariadne/disruption.py`, `ariadne/cascade.py` (`T1–T3, T5` passing) |
@@ -75,6 +75,5 @@ Ariadne is a **reactive, simulation-based digital twin prototype** of an African
 ---
 
 ## 5. Clean Report Layout
-- `REPORTS/User/user_report.html` & `REPORTS/User/user_report.md` — Human-readable progress reports.
-- `REPORTS/Claude/ariadne_progress_and_results.txt` — Single consolidated facts-only report for Claude.
+- `REPORTS/User/user_report.html` & `REPORTS/User/user_report.md` — Human-readable progress, ML verification, and Professor/Viva guide.
 - `REPORTS/AGENT/INSTRUCTION.md` & `REPORTS/AGENT/session_log.md` — Operating rules and progress log.

@@ -4197,15 +4197,16 @@
           });
         });
 
-        function populateShipmentDropdown() {
+        function populateShipmentDropdown(selectFirst = false) {
           const el = document.getElementById("shipment-select");
           if (!el || !SHIPMENTS.length) return;
           el.innerHTML = SHIPMENTS.map((s) => {
             const orig = HUBS.find((h) => h.id === s.origin)?.short || s.origin;
             const dst = HUBS.find((h) => h.id === s.dest)?.short || s.dest;
-            return `<option value="${s.id}">${s.id} (${orig} → ${dst})</option>`;
+            const tag = s.rerouted ? " ★ Rerouted" : "";
+            return `<option value="${s.id}">${s.id} (${orig} → ${dst})${tag}</option>`;
           }).join("");
-          if (!SHIPMENTS.some((s) => s.id === state.selectedShipmentId)) {
+          if (selectFirst || !SHIPMENTS.some((s) => s.id === state.selectedShipmentId)) {
             state.selectedShipmentId = SHIPMENTS[0].id;
           }
           el.value = state.selectedShipmentId;
@@ -4265,7 +4266,7 @@
             };
             if (Array.isArray(liveData.shipments) && liveData.shipments.length > 0) {
               SHIPMENTS = liveData.shipments;
-              populateShipmentDropdown();
+              populateShipmentDropdown(true);
             }
             renderSimResults();
             renderSimComparisonCharts();
@@ -5332,7 +5333,7 @@
               state.targetId = HUBS[0].id;
             }
             populateTargetDropdown();
-            populateShipmentDropdown();
+            populateShipmentDropdown(true);
             renderBacktest();
             renderBottlenecks();
             renderSensitivity();
