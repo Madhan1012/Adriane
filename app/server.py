@@ -91,21 +91,58 @@ class TwinStore:
             self.hubs_df, self.corridors_df, self.shipments_df, self.config, disruptions=[]
         )
 
-        # Project real hub lon/lat cleanly across the 920x460 SVG canvas
-        lons = self.hubs_df["lon"].to_numpy(dtype=float)
-        lats = self.hubs_df["lat"].to_numpy(dtype=float)
-        lon_min, lon_max = float(lons.min()), float(lons.max())
-        lat_min, lat_max = float(lats.min()), float(lats.max())
-        lon_span = max(lon_max - lon_min, 1e-6)
-        lat_span = max(lat_max - lat_min, 1e-6)
+        # Load real offline Natural Earth country polygons for the 7 study-region countries
+        reg_cfg = self.config["network_rules"]["region_selection"]
+        study_isos = set(reg_cfg["selected_study_region"]["countries"])
+        plot_shp = root / reg_cfg.get("plot_shapefile", reg_cfg["boundary_shapefile"])
+        if not plot_shp.is_file():
+            plot_shp = root / reg_cfg["boundary_shapefile"]
+
+        boundaries = load_country_boundaries(
+            plot_shp,
+            iso_columns_priority=list(reg_cfg["iso_columns_priority"]),
+            iso_overrides=dict(reg_cfg["iso_overrides"]),
+        )
+        region_gdf = boundaries[boundaries["iso3"].isin(study_isos)].copy()
+
+        # True-aspect proportional equirectangular projection into wide 1100x580 SVG canvas
+        minx, miny, maxx, maxy = region_gdf.total_bounds
+        lon_min = min(float(minx), float(self.hubs_df["lon"].min())) - 1.5
+        lon_max = max(float(maxx), float(self.hubs_df["lon"].max())) + 1.5
+        lat_min = min(float(miny), float(self.hubs_df["lat"].min())) - 1.5
+        lat_max = max(float(maxy), float(self.hubs_df["lat"].max())) + 1.5
+
+        mean_lat_rad = math.radians(0.5 * (lat_min + lat_max))
+        cos_lat = math.cos(mean_lat_rad)
+
+        vb_w, vb_h = 1100.0, 580.0
+        pad_x, pad_y = 32.0, 26.0
+        geo_w = (lon_max - lon_min) * cos_lat
+        geo_h = lat_max - lat_min
+        scale = min((vb_w - 2 * pad_x) / max(geo_w, 1e-6), (vb_h - 2 * pad_y) / max(geo_h, 1e-6))
+        offset_x = (vb_w - geo_w * scale) * 0.5
+        offset_y = (vb_h - geo_h * scale) * 0.5
 
         def project(lon: float, lat: float) -> tuple[float, float]:
-            x = 55.0 + ((lon - lon_min) / lon_span) * 810.0
-            y = 420.0 - ((lat - lat_min) / lat_span) * 380.0
+            x = offset_x + (lon - lon_min) * cos_lat * scale
+            y = offset_y + (lat_max - lat) * scale
             return round(x, 1), round(y, 1)
 
         self.project = project
         self.country_paths: list[dict[str, Any]] = []
+        for row in region_gdf.itertuples(index=False):
+            simp = row.geometry.simplify(0.06, preserve_topology=True)
+            d_str = _geom_to_svg_path(simp, project)
+            pt = simp.representative_point()
+            lx, ly = project(float(pt.x), float(pt.y))
+            self.country_paths.append(
+                {
+                    "iso3": str(row.iso3),
+                    "d": d_str,
+                    "labelX": lx,
+                    "labelY": ly,
+                }
+            )
 
         self.hub_records: list[dict[str, Any]] = []
         self.hub_by_id: dict[str, dict[str, Any]] = {}

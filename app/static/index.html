@@ -237,6 +237,49 @@
       input[type="range"] {
         accent-color: #1d1d1f;
       }
+      .leaflet-container {
+        background: #f5f5f7;
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+      }
+      .ariadne-tip-disrupt {
+        background: #dc2626 !important;
+        color: #ffffff !important;
+        border: none !important;
+        border-radius: 8px !important;
+        font-weight: 600 !important;
+        font-size: 11px !important;
+        padding: 3px 8px !important;
+        box-shadow: 0 2px 8px rgba(220, 38, 38, 0.35) !important;
+      }
+      .ariadne-tip-disrupt::before {
+        border-top-color: #dc2626 !important;
+      }
+      .ariadne-tip-origin {
+        background: #16a34a !important;
+        color: #ffffff !important;
+        border: none !important;
+        border-radius: 8px !important;
+        font-weight: 600 !important;
+        font-size: 10.5px !important;
+        padding: 2px 7px !important;
+        box-shadow: 0 2px 6px rgba(22, 163, 74, 0.3) !important;
+      }
+      .ariadne-tip-origin::before {
+        border-top-color: #16a34a !important;
+      }
+      .ariadne-tip-dest {
+        background: #ea580c !important;
+        color: #ffffff !important;
+        border: none !important;
+        border-radius: 8px !important;
+        font-weight: 600 !important;
+        font-size: 10.5px !important;
+        padding: 2px 7px !important;
+        box-shadow: 0 2px 6px rgba(234, 88, 12, 0.3) !important;
+      }
+      .ariadne-tip-dest::before {
+        border-top-color: #ea580c !important;
+      }
     </style>
   </head>
   <body
@@ -906,7 +949,7 @@
           <!-- Floating Toggleable Sidebar Control Panel on Top of Map -->
           <aside
             id="sim-sidebar"
-            class="absolute top-[74px] left-6 z-30 w-[310px] max-h-[64vh] overflow-y-auto frosted-nav rounded-xl border border-outline p-4 shadow-lg flex flex-col gap-4 transition-all duration-200 ease-state-change"
+            class="absolute top-[74px] left-6 z-[1000] w-[310px] max-h-[64vh] overflow-y-auto frosted-nav rounded-xl border border-outline p-4 shadow-lg flex flex-col gap-4 transition-all duration-200 ease-state-change"
           >
             <div
               class="flex items-center justify-between border-b border-outline-variant pb-2.5"
@@ -1222,92 +1265,58 @@
                 </div>
               </div>
 
-              <!-- Interactive North-West Africa SVG Map -->
+              <!-- 100% Offline Proportional SVG Map (Scroll-Zoom, Drag-Pan, Zero API Keys) -->
               <div
-                class="relative w-full rounded-lg border border-outline-variant bg-surface overflow-hidden"
+                class="relative w-full rounded-lg border border-outline-variant overflow-hidden"
+                style="background: #eef2f6;"
               >
                 <svg
                   id="nwa-map"
-                  viewBox="0 0 920 460"
+                  viewBox="0 0 1100 580"
                   preserveAspectRatio="xMidYMid meet"
-                  class="w-full h-[70vh] min-h-[580px] block"
+                  class="w-full h-[72vh] min-h-[580px] block cursor-grab active:cursor-grabbing select-none"
                   role="img"
-                  aria-label="North-West Africa Multimodal Freight Corridor Map"
+                  aria-label="Proportional North-West Africa Multimodal Freight Corridor Map"
                 >
-                  <!-- Subtle Geographic Grid & Country Polygons (MAR, DZA, TUN, LBY, EGY, NER, NGA) -->
-                  <g
-                    id="map-geography"
-                    fill="#ffffff"
-                    stroke="#d2d2d7"
-                    stroke-width="1"
-                  >
-                    <!-- Morocco (MAR) -->
-                    <path
-                      d="M 85,115 L 155,75 L 195,95 L 185,155 L 130,195 L 70,210 L 65,165 Z"
-                    ></path>
-                    <!-- Algeria (DZA) -->
-                    <path
-                      d="M 195,95 L 330,75 L 355,145 L 350,245 L 255,275 L 185,220 L 185,155 Z"
-                    ></path>
-                    <!-- Tunisia (TUN) -->
-                    <path
-                      d="M 330,75 L 380,68 L 392,132 L 355,155 L 355,145 Z"
-                    ></path>
-                    <!-- Libya (LBY) -->
-                    <path
-                      d="M 392,132 L 495,125 L 555,135 L 555,255 L 445,275 L 355,245 L 355,155 Z"
-                    ></path>
-                    <!-- Egypt (EGY) -->
-                    <path
-                      d="M 555,135 L 690,130 L 725,185 L 710,275 L 555,255 Z"
-                    ></path>
-                    <!-- Niger (NER) -->
-                    <path
-                      d="M 255,275 L 350,245 L 445,275 L 440,355 L 315,365 L 255,335 Z"
-                    ></path>
-                    <!-- Nigeria (NGA) -->
-                    <path
-                      d="M 255,335 L 315,365 L 415,355 L 420,435 L 270,435 L 235,385 Z"
-                    ></path>
-                  </g>
-
-                  <!-- Country ISO3 Labels -->
-                  <g
-                    id="map-country-labels"
-                    font-family="JetBrains Mono, monospace"
-                    font-size="11"
-                    fill="#6e6e73"
-                    opacity="0.75"
-                  >
-                    <text x="120" y="145">MAR</text>
-                    <text x="260" y="175">DZA</text>
-                    <text x="362" y="108">TUN</text>
-                    <text x="455" y="195">LBY</text>
-                    <text x="630" y="205">EGY</text>
-                    <text x="345" y="315">NER</text>
-                    <text x="320" y="405">NGA</text>
-                  </g>
-
-                  <!-- Background Multimodal Corridors (1,217 corridor network representation) -->
-                  <g
-                    id="map-corridors"
-                    stroke="#d2d2d7"
-                    stroke-width="1.2"
-                    opacity="0.7"
-                  ></g>
-
-                  <!-- Active Disrupted Corridor / Hub Pulse -->
-                  <g id="map-disruption-layer"></g>
-
-                  <!-- Selected Shipment Path: Remaining (Orange #ea580c) & Completed (Green #16a34a) -->
+                  <g id="map-geography" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"></g>
+                  <g id="map-country-labels" font-family="JetBrains Mono, monospace" font-size="11" fill="#94a3b8"></g>
+                  <g id="map-corridors" stroke="#94a3b8" stroke-width="0.9" opacity="0.28"></g>
                   <g id="map-route-layer"></g>
-
-                  <!-- Standard Network Hubs (Blue #0071e3) -->
                   <g id="map-hubs-layer"></g>
-
-                  <!-- Origin (Green #16a34a) & Destination (Orange #ea580c) & Live Freight Marker -->
+                  <g id="map-disruption-layer"></g>
                   <g id="map-endpoints-layer"></g>
+                  <g id="map-hover-layer" pointer-events="none"></g>
                 </svg>
+
+                <!-- Map View Quick Actions (Top-Right) -->
+                <div class="absolute top-3 right-3 z-20 flex items-center gap-2">
+                  <button
+                    type="button"
+                    id="btn-zoom-in"
+                    aria-label="Zoom in"
+                    class="frosted-nav w-8 h-8 rounded-full border border-outline text-on-surface font-mono text-sm font-semibold shadow-sm hover:bg-surface-card active:scale-[0.96]"
+                  >+</button>
+                  <button
+                    type="button"
+                    id="btn-zoom-out"
+                    aria-label="Zoom out"
+                    class="frosted-nav w-8 h-8 rounded-full border border-outline text-on-surface font-mono text-sm font-semibold shadow-sm hover:bg-surface-card active:scale-[0.96]"
+                  >&minus;</button>
+                  <button
+                    type="button"
+                    id="btn-fit-route"
+                    class="frosted-nav px-3 py-1.5 rounded-full border border-outline text-on-surface font-label text-label-sm shadow-sm transition-transform duration-state-change hover:-translate-y-0.5 active:scale-[0.98]"
+                  >
+                    Zoom to Route
+                  </button>
+                  <button
+                    type="button"
+                    id="btn-fit-region"
+                    class="frosted-nav px-3 py-1.5 rounded-full border border-outline text-on-surface font-label text-label-sm shadow-sm transition-transform duration-state-change hover:-translate-y-0.5 active:scale-[0.98]"
+                  >
+                    Full Region
+                  </button>
+                </div>
 
                 <!-- Compact Floating Map Legend (bottom-right so it clears the floating sidebar) -->
                 <div
@@ -4002,6 +4011,14 @@
               }
             }
           });
+          if (pageName === "simulator") {
+            setTimeout(() => {
+              if (typeof ensureLeafletMap === "function") {
+                const m = ensureLeafletMap();
+                if (m) m.invalidateSize();
+              }
+            }, 60);
+          }
           document.querySelectorAll(".nav-pill").forEach((btn) => {
             const isMatch = btn.getAttribute("data-nav-page") === pageName;
             btn.setAttribute("aria-current", isMatch ? "page" : "false");
@@ -4620,70 +4637,213 @@
               .join("");
         }
 
-        function renderMap() {
-          // 1. Background Corridors
-          const corridorsSvg = CORRIDORS.map((c) => {
-            const a = HUBS.find((h) => h.id === c.from);
-            const b = HUBS.find((h) => h.id === c.to);
-            if (!a || !b) return "";
-            return `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" />`;
-          }).join("");
-          document.getElementById("map-corridors").innerHTML = corridorsSvg;
+        // Pure Offline Proportional SVG Pan & Zoom Controller (1100x580 base viewBox)
+        const svgView = { x: 0, y: 0, w: 1100, h: 580, dragging: false, lastX: 0, lastY: 0 };
+        let svgPanZoomInit = false;
 
-          // 2. Active Disruption Layer (Red #dc2626) with LIVE Hub / Corridor Name
-          let disruptionSvg = "";
-          if (state.targetType === "hub") {
-            const h = HUBS.find((x) => x.id === state.targetId);
-            if (h) {
-              const labelText = `${h.short} (${h.iso3})`;
-              const boxW = Math.max(90, labelText.length * 6.5 + 18);
-              const bx = Math.min(910 - boxW, Math.max(10, h.x - boxW / 2));
-              const by = Math.max(12, h.y - 34);
-              disruptionSvg = `
-              <circle cx="${h.x}" cy="${h.y}" r="13" fill="#dc2626" opacity="0.22" class="disruption-ring" />
-              <circle cx="${h.x}" cy="${h.y}" r="7.5" fill="#dc2626" stroke="#ffffff" stroke-width="2" />
-              <rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${boxW.toFixed(1)}" height="20" rx="6" fill="#dc2626" opacity="0.95" />
-              <text x="${(bx + boxW / 2).toFixed(1)}" y="${(by + 13.5).toFixed(1)}" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#ffffff">${labelText}</text>
-            `;
-            }
-          } else {
-            const c = CORRIDORS.find((x) => x.id === state.targetId);
-            if (c) {
-              const a = HUBS.find((h) => h.id === c.from);
-              const b = HUBS.find((h) => h.id === c.to);
-              if (a && b) {
-                const mx = (a.x + b.x) / 2;
-                const my = (a.y + b.y) / 2;
-                const labelText = `${a.short} → ${b.short}`;
-                const boxW = Math.max(110, labelText.length * 6.2 + 18);
-                const bx = Math.min(910 - boxW, Math.max(10, mx - boxW / 2));
-                const by = Math.max(12, my - 30);
-                disruptionSvg = `
-                <line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#dc2626" stroke-width="4" stroke-dasharray="5,4" />
-                <circle cx="${mx}" cy="${my}" r="10" fill="#dc2626" opacity="0.25" class="disruption-ring" />
-                <circle cx="${mx}" cy="${my}" r="5.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5" />
-                <rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${boxW.toFixed(1)}" height="20" rx="6" fill="#dc2626" opacity="0.95" />
-                <text x="${(bx + boxW / 2).toFixed(1)}" y="${(by + 13.5).toFixed(1)}" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#ffffff">${labelText}</text>
-              `;
-              }
-            }
-          }
-          document.getElementById("map-disruption-layer").innerHTML =
-            disruptionSvg;
+        function applySvgViewBox() {
+          const svg = document.getElementById("nwa-map");
+          if (!svg) return;
+          svg.setAttribute(
+            "viewBox",
+            `${svgView.x.toFixed(1)} ${svgView.y.toFixed(1)} ${svgView.w.toFixed(1)} ${svgView.h.toFixed(1)}`,
+          );
+        }
 
-          // 3. Selected Shipment Path:
-          //    - Original Planned Route (Purple Dashed #7c3aed) when rerouted
-          //    - New Active Route: Green completed (#16a34a) + Orange remaining (#ea580c)
+        function zoomSvgBy(factor, cx, cy) {
+          const newW = Math.max(180, Math.min(1100, svgView.w * factor));
+          const newH = newW * (580 / 1100);
+          const rx = (cx - svgView.x) / svgView.w;
+          const ry = (cy - svgView.y) / svgView.h;
+          svgView.w = newW;
+          svgView.h = newH;
+          svgView.x = Math.max(-80, Math.min(1100 - newW + 80, cx - rx * newW));
+          svgView.y = Math.max(-60, Math.min(580 - newH + 60, cy - ry * newH));
+          applySvgViewBox();
+          renderMap();
+        }
+
+        function fitMapToAllHubs() {
+          svgView.x = 0;
+          svgView.y = 0;
+          svgView.w = 1100;
+          svgView.h = 580;
+          applySvgViewBox();
+          renderMap();
+        }
+
+        function fitMapToCurrentRoute() {
           const shp =
             SHIPMENTS.find((s) => s.id === state.selectedShipmentId) ||
             SHIPMENTS[0];
-          const pts = shp.path
+          if (!shp) return;
+          const allIds = [...(shp.path || []), ...(shp.plannedPath || [])];
+          const pts = allIds
             .map((pid) => HUBS.find((h) => h.id === pid))
             .filter(Boolean);
+          if (pts.length < 2) return;
+          const minX = Math.min(...pts.map((p) => p.x)) - 65;
+          const maxX = Math.max(...pts.map((p) => p.x)) + 65;
+          const minY = Math.min(...pts.map((p) => p.y)) - 55;
+          const maxY = Math.max(...pts.map((p) => p.y)) + 55;
+          const bw = Math.max(220, maxX - minX);
+          const bh = Math.max(120, maxY - minY);
+          const aspect = 1100 / 580;
+          let w = bw;
+          let h = bw / aspect;
+          if (h < bh) {
+            h = bh;
+            w = bh * aspect;
+          }
+          w = Math.min(1100, w);
+          h = w / aspect;
+          const cx = (minX + maxX) / 2;
+          const cy = (minY + maxY) / 2;
+          svgView.w = w;
+          svgView.h = h;
+          svgView.x = Math.max(-40, Math.min(1100 - w + 40, cx - w / 2));
+          svgView.y = Math.max(-40, Math.min(580 - h + 40, cy - h / 2));
+          applySvgViewBox();
+          renderMap();
+        }
+
+        function initSvgPanZoom() {
+          if (svgPanZoomInit) return;
+          const svg = document.getElementById("nwa-map");
+          if (!svg) return;
+          svgPanZoomInit = true;
+
+          svg.addEventListener("wheel", (e) => {
+            e.preventDefault();
+            const rect = svg.getBoundingClientRect();
+            const cx = svgView.x + ((e.clientX - rect.left) / rect.width) * svgView.w;
+            const cy = svgView.y + ((e.clientY - rect.top) / rect.height) * svgView.h;
+            zoomSvgBy(e.deltaY > 0 ? 1.2 : 0.82, cx, cy);
+          }, { passive: false });
+
+          svg.addEventListener("mousedown", (e) => {
+            svgView.dragging = true;
+            svgView.lastX = e.clientX;
+            svgView.lastY = e.clientY;
+          });
+          window.addEventListener("mousemove", (e) => {
+            if (!svgView.dragging) return;
+            const rect = svg.getBoundingClientRect();
+            const dx = ((e.clientX - svgView.lastX) / rect.width) * svgView.w;
+            const dy = ((e.clientY - svgView.lastY) / rect.height) * svgView.h;
+            svgView.lastX = e.clientX;
+            svgView.lastY = e.clientY;
+            svgView.x -= dx;
+            svgView.y -= dy;
+            applySvgViewBox();
+          });
+          window.addEventListener("mouseup", () => {
+            svgView.dragging = false;
+          });
+
+          const zIn = document.getElementById("btn-zoom-in");
+          if (zIn) zIn.addEventListener("click", () => zoomSvgBy(0.75, svgView.x + svgView.w / 2, svgView.y + svgView.h / 2));
+          const zOut = document.getElementById("btn-zoom-out");
+          if (zOut) zOut.addEventListener("click", () => zoomSvgBy(1.33, svgView.x + svgView.w / 2, svgView.y + svgView.h / 2));
+          const fitR = document.getElementById("btn-fit-route");
+          if (fitR) fitR.addEventListener("click", fitMapToCurrentRoute);
+          const fitAll = document.getElementById("btn-fit-region");
+          if (fitAll) fitAll.addEventListener("click", fitMapToAllHubs);
+        }
+
+        function ensureLeafletMap() {
+          initSvgPanZoom();
+          return null;
+        }
+
+        function renderMap() {
+          initSvgPanZoom();
+          const zScale = svgView.w / 1100; // Shrink strokes/labels smoothly as you zoom in
+
+          // 0. True Offline Natural Earth Proportional Country Polygons
+          if (COUNTRY_PATHS.length > 0) {
+            const geoEl = document.getElementById("map-geography");
+            const lblEl = document.getElementById("map-country-labels");
+            if (geoEl) {
+              geoEl.setAttribute("stroke-width", (1.0 * zScale).toFixed(2));
+              geoEl.innerHTML = COUNTRY_PATHS.map(
+                (c) => `<path d="${c.d}"><title>${c.iso3}</title></path>`,
+              ).join("");
+            }
+            if (lblEl) {
+              lblEl.setAttribute("font-size", (11 * zScale).toFixed(1));
+              lblEl.innerHTML = COUNTRY_PATHS.map(
+                (c) =>
+                  `<text x="${c.labelX}" y="${c.labelY}" text-anchor="middle">${c.iso3}</text>`,
+              ).join("");
+            }
+          }
+
+          // 1. Interactive Background Corridors (hover to highlight & inspect)
+          const corrEl = document.getElementById("map-corridors");
+          const hoverLayer = document.getElementById("map-hover-layer");
+          if (hoverLayer) hoverLayer.innerHTML = "";
+          if (corrEl) {
+            corrEl.setAttribute("stroke-width", (1.0 * zScale).toFixed(2));
+            corrEl.innerHTML = CORRIDORS.map((c) => {
+              const a = HUBS.find((h) => h.id === c.from);
+              const b = HUBS.find((h) => h.id === c.to);
+              if (!a || !b) return "";
+              return `<line data-corridor-hover="${c.id}" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" class="cursor-pointer" style="pointer-events: stroke;" stroke-width="${(4.5 * zScale).toFixed(1)}" stroke="transparent" />` +
+                `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" pointer-events="none" />`;
+            }).join("");
+
+            corrEl.querySelectorAll("[data-corridor-hover]").forEach((lineEl) => {
+              lineEl.addEventListener("mouseenter", () => {
+                const cid = lineEl.getAttribute("data-corridor-hover");
+                const c = CORRIDORS.find((x) => x.id === cid);
+                if (!c || !hoverLayer) return;
+                const a = HUBS.find((h) => h.id === c.from);
+                const b = HUBS.find((h) => h.id === c.to);
+                if (!a || !b) return;
+                const mx = (a.x + b.x) / 2;
+                const my = (a.y + b.y) / 2;
+                const kmStr = c.length_km ? ` · ${c.length_km} km` : "";
+                const txt = `${c.name}${kmStr}`;
+                const bw = Math.max(120, txt.length * 5.8 + 18) * zScale;
+                const bh = 20 * zScale;
+                const bx = mx - bw / 2;
+                const by = my - 26 * zScale;
+                hoverLayer.innerHTML = `
+                  <line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#1d1d1f" stroke-width="${(3.2 * zScale).toFixed(1)}" stroke-linecap="round" opacity="0.95" />
+                  <circle cx="${a.x}" cy="${a.y}" r="${(5.2 * zScale).toFixed(1)}" fill="#1d1d1f" stroke="#ffffff" stroke-width="${(1.4 * zScale).toFixed(1)}" />
+                  <circle cx="${b.x}" cy="${b.y}" r="${(5.2 * zScale).toFixed(1)}" fill="#1d1d1f" stroke="#ffffff" stroke-width="${(1.4 * zScale).toFixed(1)}" />
+                  <rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="${(6 * zScale).toFixed(1)}" fill="#1d1d1f" opacity="0.94" />
+                  <text x="${(bx + bw / 2).toFixed(1)}" y="${(by + 13.5 * zScale).toFixed(1)}" text-anchor="middle" font-family="Inter, sans-serif" font-size="${(10 * zScale).toFixed(1)}" font-weight="600" fill="#ffffff">${txt}</text>
+                `;
+              });
+              lineEl.addEventListener("mouseleave", () => {
+                if (hoverLayer) hoverLayer.innerHTML = "";
+              });
+              lineEl.addEventListener("click", (e) => {
+                e.stopPropagation();
+                state.targetType = "corridor";
+                state.targetId = lineEl.getAttribute("data-corridor-hover");
+                updateTargetTypeButtons();
+                populateTargetDropdown();
+                renderMap();
+              });
+            });
+          }
+
+          // 2. Selected Shipment Route:
+          //    - Original Planned Route (Purple Dashed #7c3aed) when rerouted
+          //    - Active Route: Green Completed (#16a34a) + Orange Remaining (#ea580c)
+          const shp =
+            SHIPMENTS.find((s) => s.id === state.selectedShipmentId) ||
+            SHIPMENTS[0];
+          const pts = shp
+            ? (shp.path || []).map((pid) => HUBS.find((h) => h.id === pid)).filter(Boolean)
+            : [];
           let routeSvg = "";
           let endpointsSvg = "";
 
-          if (shp.rerouted && Array.isArray(shp.plannedPath) && shp.plannedPath.length >= 2) {
+          if (shp && shp.rerouted && Array.isArray(shp.plannedPath) && shp.plannedPath.length >= 2) {
             const origPts = shp.plannedPath
               .map((pid) => HUBS.find((h) => h.id === pid))
               .filter(Boolean);
@@ -4691,22 +4851,19 @@
               const dOrig = origPts
                 .map((p, idx) => `${idx === 0 ? "M" : "L"} ${p.x.toFixed(1)},${p.y.toFixed(1)}`)
                 .join(" ");
-              routeSvg += `<path d="${dOrig}" fill="none" stroke="#7c3aed" stroke-width="2.8" stroke-dasharray="6,5" opacity="0.72" stroke-linecap="round" stroke-linejoin="round" />`;
+              routeSvg += `<path d="${dOrig}" fill="none" stroke="#7c3aed" stroke-width="${(3.2 * zScale).toFixed(2)}" stroke-dasharray="${(7 * zScale).toFixed(1)},${(5 * zScale).toFixed(1)}" opacity="0.82" stroke-linecap="round" stroke-linejoin="round" />`;
             }
           }
 
           if (pts.length >= 2) {
-            // Compute cumulative segment lengths
             const segLens = [];
             let totalLen = 0;
             for (let i = 0; i < pts.length - 1; i++) {
-              const dx = pts[i + 1].x - pts[i].x;
-              const dy = pts[i + 1].y - pts[i].y;
-              const len = Math.hypot(dx, dy);
+              const len = Math.hypot(pts[i + 1].x - pts[i].x, pts[i + 1].y - pts[i].y);
               segLens.push(len);
               totalLen += len;
             }
-            const frac = Math.max(0, Math.min(1, state.timeH / shp.totalHours));
+            const frac = Math.max(0, Math.min(1, state.timeH / Math.max(1, shp.totalHours || 48)));
             let targetDist = totalLen * frac;
 
             const completedPts = [[pts[0].x, pts[0].y]];
@@ -4737,55 +4894,124 @@
 
             if (completedPts.length >= 2) {
               const dComp = completedPts
-                .map(
-                  (p, idx) =>
-                    `${idx === 0 ? "M" : "L"} ${p[0].toFixed(1)},${p[1].toFixed(1)}`,
-                )
+                .map((p, idx) => `${idx === 0 ? "M" : "L"} ${p[0].toFixed(1)},${p[1].toFixed(1)}`)
                 .join(" ");
-              routeSvg += `<path d="${dComp}" fill="none" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />`;
+              routeSvg += `<path d="${dComp}" fill="none" stroke="#16a34a" stroke-width="${(4.2 * zScale).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round" />`;
             }
             if (remainingPts.length >= 2) {
               const dRem = remainingPts
-                .map(
-                  (p, idx) =>
-                    `${idx === 0 ? "M" : "L"} ${p[0].toFixed(1)},${p[1].toFixed(1)}`,
-                )
+                .map((p, idx) => `${idx === 0 ? "M" : "L"} ${p[0].toFixed(1)},${p[1].toFixed(1)}`)
                 .join(" ");
-              routeSvg += `<path d="${dRem}" fill="none" stroke="#ea580c" stroke-width="3" stroke-dasharray="6,4" stroke-linecap="round" stroke-linejoin="round" />`;
+              routeSvg += `<path d="${dRem}" fill="none" stroke="#ea580c" stroke-width="${(3.8 * zScale).toFixed(2)}" stroke-dasharray="${(7 * zScale).toFixed(1)},${(5 * zScale).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round" />`;
             }
 
             const startNode = pts[0];
             const endNode = pts[pts.length - 1];
+            const fs = (10.5 * zScale).toFixed(1);
             endpointsSvg = `
-            <!-- Origin Node (Green #16a34a) -->
-            <circle cx="${startNode.x}" cy="${startNode.y}" r="11" fill="#16a34a" opacity="0.2" />
-            <circle cx="${startNode.x}" cy="${startNode.y}" r="6" fill="#16a34a" stroke="#ffffff" stroke-width="2" />
-            <text x="${startNode.x}" y="${startNode.y - 11}" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#16a34a">ORIGIN: ${startNode.short}</text>
+              <circle cx="${startNode.x}" cy="${startNode.y}" r="${(11 * zScale).toFixed(1)}" fill="#16a34a" opacity="0.2" />
+              <circle cx="${startNode.x}" cy="${startNode.y}" r="${(6.5 * zScale).toFixed(1)}" fill="#16a34a" stroke="#ffffff" stroke-width="${(2 * zScale).toFixed(1)}" />
+              <text x="${startNode.x}" y="${(startNode.y + 18 * zScale).toFixed(1)}" text-anchor="middle" font-family="Inter, sans-serif" font-size="${fs}" font-weight="600" fill="#16a34a">ORIGIN: ${startNode.short}</text>
 
-            <!-- Destination Node (Orange #ea580c) -->
-            <circle cx="${endNode.x}" cy="${endNode.y}" r="11" fill="#ea580c" opacity="0.2" />
-            <circle cx="${endNode.x}" cy="${endNode.y}" r="6" fill="#ea580c" stroke="#ffffff" stroke-width="2" />
-            <text x="${endNode.x}" y="${endNode.y - 11}" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#ea580c">DEST: ${endNode.short}</text>
+              <circle cx="${endNode.x}" cy="${endNode.y}" r="${(11 * zScale).toFixed(1)}" fill="#ea580c" opacity="0.2" />
+              <circle cx="${endNode.x}" cy="${endNode.y}" r="${(6.5 * zScale).toFixed(1)}" fill="#ea580c" stroke="#ffffff" stroke-width="${(2 * zScale).toFixed(1)}" />
+              <text x="${endNode.x}" y="${(endNode.y + 18 * zScale).toFixed(1)}" text-anchor="middle" font-family="Inter, sans-serif" font-size="${fs}" font-weight="600" fill="#ea580c">DEST: ${endNode.short}</text>
 
-            <!-- Live Freight Position -->
-            <circle cx="${curX}" cy="${curY}" r="5" fill="#1d1d1f" stroke="#ffffff" stroke-width="2" />
-          `;
+              <circle cx="${curX}" cy="${curY}" r="${(5.2 * zScale).toFixed(1)}" fill="#1d1d1f" stroke="#ffffff" stroke-width="${(1.8 * zScale).toFixed(1)}" />
+            `;
           }
           document.getElementById("map-route-layer").innerHTML = routeSvg;
 
-          // 4. Standard Network Hubs (Blue #0071e3)
-          document.getElementById("map-hubs-layer").innerHTML = HUBS.map(
+          // 3. Standard Network Hubs (Blue #0071e3) — click any dot to select as disruption target
+          const hubsEl = document.getElementById("map-hubs-layer");
+          hubsEl.innerHTML = HUBS.map(
             (h) => `
-          <g>
-            <circle cx="${h.x}" cy="${h.y}" r="4.2" fill="#0071e3" stroke="#ffffff" stroke-width="1.2">
+            <circle data-hub-click="${h.id}" cx="${h.x}" cy="${h.y}" r="${(4.0 * zScale).toFixed(1)}" fill="#0071e3" stroke="#ffffff" stroke-width="${(1.1 * zScale).toFixed(1)}" class="cursor-pointer">
               <title>${h.name}</title>
             </circle>
-          </g>
-        `,
+          `,
           ).join("");
+          hubsEl.querySelectorAll("[data-hub-click]").forEach((el) => {
+            el.addEventListener("mouseenter", () => {
+              const hid = el.getAttribute("data-hub-click");
+              const h = HUBS.find((x) => x.id === hid);
+              if (!h || !hoverLayer) return;
+              // Highlight incident corridors + enlarged glowing hub + crisp tooltip pill
+              const incidentSvg = CORRIDORS.filter((c) => c.from === hid || c.to === hid)
+                .map((c) => {
+                  const a = HUBS.find((x) => x.id === c.from);
+                  const b = HUBS.find((x) => x.id === c.to);
+                  if (!a || !b) return "";
+                  return `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#0071e3" stroke-width="${(2.0 * zScale).toFixed(1)}" opacity="0.55" />`;
+                })
+                .join("");
+              const txt = h.name;
+              const bw = Math.max(110, txt.length * 5.9 + 18) * zScale;
+              const bh = 20 * zScale;
+              const bx = h.x - bw / 2;
+              const by = h.y - 30 * zScale;
+              hoverLayer.innerHTML = `
+                ${incidentSvg}
+                <circle cx="${h.x}" cy="${h.y}" r="${(11 * zScale).toFixed(1)}" fill="#0071e3" opacity="0.22" />
+                <circle cx="${h.x}" cy="${h.y}" r="${(6.5 * zScale).toFixed(1)}" fill="#0071e3" stroke="#ffffff" stroke-width="${(2 * zScale).toFixed(1)}" />
+                <rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="${(6 * zScale).toFixed(1)}" fill="#1d1d1f" opacity="0.94" />
+                <text x="${(bx + bw / 2).toFixed(1)}" y="${(by + 13.5 * zScale).toFixed(1)}" text-anchor="middle" font-family="Inter, sans-serif" font-size="${(10 * zScale).toFixed(1)}" font-weight="600" fill="#ffffff">${txt}</text>
+              `;
+            });
+            el.addEventListener("mouseleave", () => {
+              if (hoverLayer) hoverLayer.innerHTML = "";
+            });
+            el.addEventListener("click", (e) => {
+              e.stopPropagation();
+              state.targetType = "hub";
+              state.targetId = el.getAttribute("data-hub-click");
+              updateTargetTypeButtons();
+              populateTargetDropdown();
+              renderMap();
+            });
+          });
 
-          document.getElementById("map-endpoints-layer").innerHTML =
-            endpointsSvg;
+          // 4. Active Disruption Layer (Red #dc2626) with LIVE Hub Name Badge
+          let disruptionSvg = "";
+          if (state.targetType === "hub") {
+            const h = HUBS.find((x) => x.id === state.targetId);
+            if (h) {
+              const labelText = `${h.short} (${h.iso3})`;
+              const boxW = Math.max(92, labelText.length * 6.5 + 18) * zScale;
+              const boxH = 20 * zScale;
+              const bx = h.x - boxW / 2;
+              const by = h.y - 30 * zScale;
+              disruptionSvg = `
+                <circle cx="${h.x}" cy="${h.y}" r="${(14 * zScale).toFixed(1)}" fill="#dc2626" opacity="0.22" class="disruption-ring" />
+                <circle cx="${h.x}" cy="${h.y}" r="${(7 * zScale).toFixed(1)}" fill="#dc2626" stroke="#ffffff" stroke-width="${(2 * zScale).toFixed(1)}" />
+                <rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${boxW.toFixed(1)}" height="${boxH.toFixed(1)}" rx="${(6 * zScale).toFixed(1)}" fill="#dc2626" opacity="0.96" />
+                <text x="${(bx + boxW / 2).toFixed(1)}" y="${(by + 13.5 * zScale).toFixed(1)}" text-anchor="middle" font-family="Inter, sans-serif" font-size="${(10.5 * zScale).toFixed(1)}" font-weight="600" fill="#ffffff">${labelText}</text>
+              `;
+            }
+          } else {
+            const c = CORRIDORS.find((x) => x.id === state.targetId);
+            if (c) {
+              const a = HUBS.find((h) => h.id === c.from);
+              const b = HUBS.find((h) => h.id === c.to);
+              if (a && b) {
+                const mx = (a.x + b.x) / 2;
+                const my = (a.y + b.y) / 2;
+                const labelText = `${a.short} → ${b.short}`;
+                const boxW = Math.max(110, labelText.length * 6.2 + 18) * zScale;
+                const boxH = 20 * zScale;
+                const bx = mx - boxW / 2;
+                const by = my - 28 * zScale;
+                disruptionSvg = `
+                  <line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#dc2626" stroke-width="${(4.5 * zScale).toFixed(1)}" stroke-dasharray="${(6 * zScale).toFixed(1)},${(4 * zScale).toFixed(1)}" />
+                  <circle cx="${mx}" cy="${my}" r="${(6 * zScale).toFixed(1)}" fill="#dc2626" stroke="#ffffff" stroke-width="${(1.8 * zScale).toFixed(1)}" />
+                  <rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${boxW.toFixed(1)}" height="${boxH.toFixed(1)}" rx="${(6 * zScale).toFixed(1)}" fill="#dc2626" opacity="0.96" />
+                  <text x="${(bx + boxW / 2).toFixed(1)}" y="${(by + 13.5 * zScale).toFixed(1)}" text-anchor="middle" font-family="Inter, sans-serif" font-size="${(10 * zScale).toFixed(1)}" font-weight="600" fill="#ffffff">${labelText}</text>
+                `;
+              }
+            }
+          }
+          document.getElementById("map-disruption-layer").innerHTML = disruptionSvg;
+          document.getElementById("map-endpoints-layer").innerHTML = endpointsSvg;
         }
 
         // =========================================================================

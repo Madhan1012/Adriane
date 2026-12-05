@@ -101,8 +101,8 @@
   - Consolidated `REPORTS/Claude/` to a single facts-only report: `REPORTS/Claude/ariadne_progress_and_results.txt`.
   - Consolidated `REPORTS/AGENT/` to strictly `INSTRUCTION.md` and `session_log.md`.
   - Updated `REPORTS/User/user_report.md` and added a dedicated `Results (Ph 2–4)` nav-bar page to `REPORTS/User/user_report.html`.
-- **Phase 5 Interactive Web Dashboard Implemented (2026-12-05):**
-  - Integrated Google Stitch UI (`app/static/index.html`, `docs/DESIGN.md`) with a live FastAPI backend (`app/server.py`) serving `/` and 8 real `/api/*` endpoints (`/api/network`, `/api/shipments`, `/api/shipment/{id}/track`, `POST /api/simulate`, `/api/phase4/backtest`, `/api/phase4/bottlenecks`, `/api/phase4/sensitivity`, `/api/config`).
-  - Wired `app/static/index.html` to hydrate all 111 real hubs, real corridors, real Phase 4 backtest/bottleneck/sensitivity tables, frozen config, and live `POST /api/simulate` responses (preserving 100% of the light macOS Stitch design, blue hubs, green start/completed path, orange end/remaining path, and red disruption markers).
-  - Created `tests/test_api.py` and added `fastapi`, `uvicorn`, `httpx` to `requirements.txt`.
-- **Next milestone:** User installs `requirements.txt`, runs `pytest -v tests/`, and launches the live dashboard via `conda run -n ard uvicorn app.server:app --reload --port 8000`.
+- **Phase 5 Interactive Web Dashboard Completed (2026-12-05):**
+  - Integrated Google Stitch UI (`app/static/index.html`, `docs/DESIGN.md`) with live FastAPI backend (`app/server.py`) serving `/` and 8 live `/api/*` endpoints over the real 111-hub / 1,000-shipment study region.
+  - Added full-width layout, floating toggleable Disruption Parameters drawer, 100% offline proportional Natural Earth SVG map with scroll-zoom/drag-pan (`Zoom to Route` / `Full Region`), hover highlighting for hubs & corridors, live hub-name badge on selection, purple dashed pre-cascade route vs. green/orange active path, Expected vs. Actual & Cost charts, 15-run Backtest (`5 x P0/P1/P2`), and Top 10 Bottlenecks table.
+  - Updated `tests/test_api.py` and `requirements.txt` (`fastapi`, `uvicorn`, `httpx`).
+- **Next milestone:** Phase 6 (Stretch Goals) — `P3` OR-Tools global min-cost / capacity-constrained optimiser and `ML-2` gradient-boosted cascade surrogate.

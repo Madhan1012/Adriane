@@ -14,8 +14,8 @@ Project framing: Reactive, simulation-based digital twin prototype (NOT a live t
 - Phase 2 (Disruption Injector ML-1 & Cascade Engine): COMPLETE
 - Phase 3 (Rerouting P0-P2, Verifier V1-V6, Cost Engine & Sensitivity): COMPLETE
 - Phase 4 (Backtest-Style Suite, Bottleneck Ranking, Figures & Exports): COMPLETE
-- Phase 5 (Streamlit Interactive Dashboard): NEXT UP
-- Phase 6 (Stretch: P3 OR-Tools, ML-2 Surrogate): NOT STARTED (post-core)
+- Phase 5 (Interactive Web Dashboard: FastAPI + Stitch UI): COMPLETE
+- Phase 6 (Stretch: P3 OR-Tools, ML-2 Surrogate): NEXT UP
 
 Automated pytest suite: 19 / 19 PASSED (11.58s, all T1-T7 behavioral & mutation tests passing).
 
