@@ -84,4 +84,16 @@
     - **Herding confirmed under `cap_low` (`0.7×`):** `P1` increases secondary overloaded edges from `16 -> 22` (`177.7 h` delay), whereas `P2` cuts delay to `39.0 h` and reduces secondary overloads to `18`. Under `cap_high` (`1.3×`), `P1` and `P2` converge (`64.7 h`, `0` overloads).
     - `SCRIPT_SEAPORT_CLOSURE_48H`: `P1`/`P2` cut delay `895.0 h -> 30.2 h` (`27 -> 11` late) and explicitly flag `6` infeasible shipments originating/terminating at closed `port_733`.
 - **Phase 3 Status:** **100% COMPLETE.**
-- **Next milestone:** Phase 4 — Full Backtest-Style Evaluation (30 seeded ML-1 random disruptions + scripted suite), Bottleneck Ranking, Publication Figures, and Exportable Final Report (`ariadne/evaluation.py`, `scripts/run_phase4_study.py`).
+- **Phase 4 Implemented (2026-12-05):**
+  - Created `ariadne/evaluation.py` (`run_backtest_suite` over scripted + 30 seeded ML-1 random scenarios, `rank_network_bottlenecks` with P0 vs P2 residual delay, `generate_study_figures` producing 4 Matplotlib PNGs, and `export_phase4_study` exporting CSV/JSON/Markdown report).
+  - Created `scripts/run_phase4_study.py` and `tests/test_evaluation.py`; added `matplotlib` to `requirements.txt`.
+- **Phase 4 Executed & Verified (2026-12-05):**
+  - `pytest -v tests/`: **19/19 PASSED** (`11.58s`); guarded Matplotlib log-scale warning for zero-delay toy tests.
+  - `scripts/run_phase4_study.py` completed in `45.2s`, saving all CSV/JSON/Markdown exports and 4 publication PNGs to `data/processed/phase4/`.
+  - **Aggregate 34-scenario results (4 scripted + 30 ML-1 random, `0` P2 capacity violations):**
+    - `P0`: `7.74` mean late, `258.41 h` mean delay, `4.21` mean secondary overloads.
+    - `P1`: `5.50` mean late, `6.62 h` mean delay (`-97.4%`), `4.00` overloads, mean net saving `+$3,860` (`+$1,808–$8,247` low–high).
+    - `P2`: `5.56` mean late, `5.56 h` mean delay (`-97.8%`, lowest), `3.91` overloads (lowest), mean net saving `+$1,127` (`+$449–$2,537` low–high), strictly lower delay than `P1` on `4` affected scenarios.
+  - **Top 3 Bottlenecks (48h closure):** Sfax (TUN, `895.0 h -> 30.25 h`), Tangier-Mediterranean (MAR, `816.5 h -> 79.6 h`), Oran (DZA, `656.7 h -> 0.0 h`); highest residual delay: Alger (DZA, `130.1 h`); highest local captivity: Alexandria (EGY, `12` infeasible).
+- **Phase 4 Status:** **100% COMPLETE.**
+- **Next milestone:** Phase 5 — Interactive Streamlit Dashboard (`app/dashboard.py`) built on the exported Phase 4 results + live scenario explorer.

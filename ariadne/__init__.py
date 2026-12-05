@@ -20,6 +20,12 @@ from ariadne.disruption import (
     parse_edge_key,
     sample_random_disruptions,
 )
+from ariadne.evaluation import (
+    export_phase4_study,
+    generate_study_figures,
+    rank_network_bottlenecks,
+    run_backtest_suite,
+)
 from ariadne.rerouter import PolicyRunResult, compare_policies_on_scenario, run_policy
 from ariadne.sensitivity import run_sensitivity_sweep
 from ariadne.shipment_generator import (
